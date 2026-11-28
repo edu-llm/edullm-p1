@@ -34,7 +34,7 @@ come from closed-form OLS and we keep the grid point with the lowest SSE.
     differ by 0.0251 bpb on average (absolute difference) over steps 125-875
     against 0.0106 bpb inside the window.
   * Alpha grid: ``np.linspace(0.05, 6.0, 1192)``.
-  * 10,000 i.i.d. residual bootstrap draws. Residuals are resampled with
+  * 20,000 i.i.d. residual bootstrap draws. Residuals are resampled with
     replacement from the fit-window residuals and added back to the fitted
     curve. The residuals are first inflated by ``sqrt(n / (n - p))`` with
     ``p = 3`` (the small-sample rescaling): OLS residuals are shrunk relative
@@ -62,8 +62,8 @@ the grid, not determined by the data. That matters for the interval as well as
 the point estimate: a clipped exponent truncates the bootstrap, because draws
 that "want" a shallower exponent pile up at the same boundary value and
 artificially shrink the spread, so Perplexity's interval is probably too narrow.
-(Attention's exponent is the least certain: its bootstrap 95% range is 0.86 to
-5.90, and 2.3% of draws reach the upper bound.)
+(Attention's exponent is the least certain: its bootstrap 95% range is 0.85 to
+5.93, and 2.3% of draws reach the upper bound.)
 
 WHY ALPHA IS RE-ESTIMATED PER DRAW (ALPHA-FREE)
 -----------------------------------------------
@@ -71,10 +71,10 @@ Freezing ``alpha`` at its point estimate treats a quantity that was estimated
 from the same 12 points as if it were known exactly, so it understates
 uncertainty. Re-estimating it per draw propagates that uncertainty. It is also
 the more conservative of the two variants: mean CI width over the seven
-reported arms is 0.01620 bpb alpha-free vs 0.01213 bpb alpha-fixed, so every
+reported arms is 0.01617 bpb alpha-free vs 0.01216 bpb alpha-fixed, so every
 interval reported here is the WIDER of the two. That is the basis on which the
 protocol was chosen. (Both figures are measured with the small-sample rescaling
-on; without it they are 0.01422 and 0.01061.)
+on; without it they are 0.01419 and 0.01063.)
 
 Data source
 -----------
@@ -110,7 +110,7 @@ FIG_DIR = ROOT / "figures"
 
 # ---------------------------------------------------------------- protocol ---
 MIN_STEP = 1000
-N_BOOT = 10_000
+N_BOOT = 20_000
 SEED = 0
 # Free parameters of the fitted model (alpha, a, b). Used for the small-sample
 # residual rescaling below.
@@ -455,8 +455,14 @@ def print_table1(results: dict[str, dict]) -> None:
         print("  (none)")
 
 
-def delta_stats(arm_boot: np.ndarray, base_boot: np.ndarray) -> dict:
+def delta_stats(arm_boot: np.ndarray, base_boot: np.ndarray, point: float | None = None) -> dict:
     """Paired bootstrap difference (arm - base).
+
+    ``delta`` is ``point`` when given. Callers pass the difference of the two
+    fitted finals (see ``paired_delta``), the same point estimates Table 1
+    reports, so ``delta`` does not move with the number of draws; without it,
+    ``delta`` falls back to the mean of the paired draws. The CI and p-values
+    always come from the paired draws.
 
     ``p_one_sided`` is the bootstrap mass on the side OPPOSITE the point
     estimate, i.e. the probability the effect does not have the observed sign.
@@ -466,7 +472,7 @@ def delta_stats(arm_boot: np.ndarray, base_boot: np.ndarray) -> dict:
     """
     d = arm_boot - base_boot
     lo, hi = np.percentile(d, [2.5, 97.5])
-    point = float(d.mean())
+    point = float(d.mean()) if point is None else float(point)
     p_one = float((d <= 0).mean()) if point > 0 else float((d >= 0).mean())
     return {
         "delta": point,
@@ -477,6 +483,11 @@ def delta_stats(arm_boot: np.ndarray, base_boot: np.ndarray) -> dict:
     }
 
 
+def paired_delta(arm: dict, base: dict) -> dict:
+    """delta_stats for two fitted arms, with delta = difference of their fitted finals."""
+    return delta_stats(arm["boot"], base["boot"], arm["fitted_final"] - base["fitted_final"])
+
+
 def print_deltas(results: dict[str, dict]) -> None:
     """Paired difference CIs; bootstrap draws are paired by index."""
 
@@ -485,28 +496,27 @@ def print_deltas(results: dict[str, dict]) -> None:
         print("=" * 94)
         print(title)
         print("=" * 94)
-        base = results[base_key]["boot"]
         for key in ORDER:
             if key == base_key:
                 continue
-            st = delta_stats(results[key]["boot"], base)
+            st = paired_delta(results[key], results[base_key])
             flag = "" if st["ci_lo"] < 0 < st["ci_hi"] else "  significant"
             print(
                 f"  {results[key]['label']:<20} delta={st['delta']:+.4f}  "
                 f"95% CI [{st['ci_lo']:+.4f}, {st['ci_hi']:+.4f}]  "
-                f"one-sided p={st['p_one_sided']:.4f}{flag}"
+                f"one-sided p={st['p_one_sided']:.5f}{flag}"
             )
 
-    report("control", "Paired difference vs FULL-LOSS CONTROL (10k paired draws)")
-    report("random_control", "Paired difference vs RANDOM CONTROL (10k paired draws)")
+    report("control", "Paired difference vs FULL-LOSS CONTROL (20k paired draws)")
+    report("random_control", "Paired difference vs RANDOM CONTROL (20k paired draws)")
 
     # The headline null result: token selection vs a random mask of the same rate.
-    st = delta_stats(results["rho_1"]["boot"], results["random_control"]["boot"])
+    st = paired_delta(results["rho_1"], results["random_control"])
     print()
     print(
         f"RHO-1 vs Random control: delta={st['delta']:+.4f}  "
         f"95% CI [{st['ci_lo']:+.4f}, {st['ci_hi']:+.4f}]  "
-        f"one-sided p={st['p_one_sided']:.4f}  two-sided p={st['p_two_sided']:.4f}"
+        f"one-sided p={st['p_one_sided']:.5f}  two-sided p={st['p_two_sided']:.5f}"
     )
 
 
@@ -796,14 +806,14 @@ METHOD_STRING = (
     "Fit y = a + b*step^(-alpha) on steps >= 1000, profiling alpha over "
     "np.linspace(0.05, 6.0, 1192) with (a, b) from closed-form OLS at each grid "
     "point. Fitted final is evaluated at each arm's own final logged step. "
-    "95% CI = 2.5/97.5 percentile of 10,000 i.i.d. residual bootstrap draws with "
+    "95% CI = 2.5/97.5 percentile of 20,000 i.i.d. residual bootstrap draws with "
     "alpha RE-ESTIMATED on every draw (alpha-free), numpy default_rng seed 0. "
     "Residuals are inflated by sqrt(n/(n-p)) with p=3 before resampling "
     "(1.155 at n=12, 1.069 at n=24 for the pooled random control). Perplexity's "
     "profiled optimum sits on the grid's lower bound (0.05); the other arms range "
     "from 0.999 (full-loss control) to 3.027 (Attention). Alpha-free was chosen over "
     "alpha-fixed because it is the more conservative of the two (mean CI width "
-    "0.01620 vs 0.01213 bpb)."
+    "0.01617 vs 0.01216 bpb)."
 )
 
 FINAL_NUMBERS_PATH = ROOT / "token_selection_370m_final_numbers.json"
@@ -877,12 +887,13 @@ def write_final_numbers_json(results: dict[str, dict]) -> None:
         return row
 
     def delta_row(arm: str, base: str) -> dict:
-        st = delta_stats(results[arm]["boot"], results[base]["boot"])
+        st = paired_delta(results[arm], results[base])
         return {
             "delta": r4(st["delta"]),
             "ci": [r4(st["ci_lo"]), r4(st["ci_hi"])],
-            "p_one_sided": r4(st["p_one_sided"]),
-            "p_two_sided": r4(st["p_two_sided"]),
+            # 5 decimals: one draw in 20,000 is a one-sided share of 0.00005.
+            "p_one_sided": round(float(st["p_one_sided"]), 5),
+            "p_two_sided": round(float(st["p_two_sided"]), 5),
         }
 
     table1: dict[str, dict] = {}
@@ -908,9 +919,9 @@ def write_final_numbers_json(results: dict[str, dict]) -> None:
         "source": SOURCE_STRING,
         "method": METHOD_STRING,
         "p_value_note": (
-            "p_one_sided is the share of the 10,000 paired bootstrap draws on the side "
-            "opposite the point estimate; 0.0 means no draw crossed zero (p < 0.0001); "
-            "p_two_sided = 2 * p_one_sided"
+            "p_one_sided is the share of the 20,000 paired bootstrap draws on the side "
+            "opposite the point estimate; p_two_sided = 2 * p_one_sided. 0.0 means no draw "
+            "crossed zero (p_one_sided < 0.00005, so p_two_sided < 0.0001)"
         ),
         "table1": table1,
         "deltas_vs_control": {

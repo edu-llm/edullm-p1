@@ -1,0 +1,187 @@
+{
+ "generated_by": "experiments/token-selection/followup_stats.py",
+ "method": "Fit y = a + b*step^(-alpha) on steps >= 1000, profiling alpha over np.linspace(0.05, 6.0, 1192) with (a, b) from closed-form OLS at each grid point. Fitted final is evaluated at each arm's own final logged step. 95% CI = 2.5/97.5 percentile of 20,000 i.i.d. residual bootstrap draws with alpha RE-ESTIMATED on every draw (alpha-free), numpy default_rng seed 0. Residuals are inflated by sqrt(n/(n-p)) with p=3 before resampling (1.155 at n=12, 1.069 at n=24 for the pooled random control). Perplexity's profiled optimum sits on the grid's lower bound (0.05); the other arms range from 0.999 (full-loss control) to 3.027 (Attention). Alpha-free was chosen over alpha-fixed because it is the more conservative of the two (mean CI width 0.01617 vs 0.01216 bpb).",
+ "p_value_note": "delta = difference of the fitted finals; CI and p from the paired draws. p_two_sided is twice the share of the 20,000 paired draws on the side opposite delta; 0.0 means no draw crossed zero (p_two_sided < 0.0001)",
+ "arms": {
+  "sw625": {
+   "label": "Step-625 switch",
+   "fitted_final": 1.6659,
+   "observed": 1.6717,
+   "ci": [
+    1.6567,
+    1.6727
+   ],
+   "alpha": 1.6037,
+   "deltas": {
+    "control": {
+     "delta": -0.013,
+     "ci": [
+      -0.0234,
+      -0.0026
+     ],
+     "p_two_sided": 0.0123
+    },
+    "random_control": {
+     "delta": -0.0264,
+     "ci": [
+      -0.0376,
+      -0.0165
+     ],
+     "p_two_sided": 0.0
+    },
+    "rho_1": {
+     "delta": -0.0276,
+     "ci": [
+      -0.0365,
+      -0.0192
+     ],
+     "p_two_sided": 0.0
+    }
+   }
+  },
+  "sw1000": {
+   "label": "Step-1000 switch",
+   "fitted_final": 1.6725,
+   "observed": 1.6793,
+   "ci": [
+    1.6645,
+    1.6795
+   ],
+   "alpha": 0.6195,
+   "deltas": {
+    "control": {
+     "delta": -0.0064,
+     "ci": [
+      -0.0151,
+      0.0035
+     ],
+     "p_two_sided": 0.2044
+    },
+    "random_control": {
+     "delta": -0.0199,
+     "ci": [
+      -0.0301,
+      -0.0098
+     ],
+     "p_two_sided": 0.0
+    },
+    "rho_1": {
+     "delta": -0.021,
+     "ci": [
+      -0.029,
+      -0.0124
+     ],
+     "p_two_sided": 0.0
+    }
+   }
+  },
+  "ref190m": {
+   "label": "RHO-1, 190M reference",
+   "fitted_final": 1.7193,
+   "observed": 1.7233,
+   "ci": [
+    1.7135,
+    1.7251
+   ],
+   "alpha": 0.7444,
+   "deltas": {
+    "control": {
+     "delta": 0.0404,
+     "ci": [
+      0.0329,
+      0.0504
+     ],
+     "p_two_sided": 0.0
+    },
+    "random_control": {
+     "delta": 0.027,
+     "ci": [
+      0.0181,
+      0.0362
+     ],
+     "p_two_sided": 0.0
+    },
+    "rho_1": {
+     "delta": 0.0258,
+     "ci": [
+      0.0211,
+      0.0304
+     ],
+     "p_two_sided": 0.0
+    }
+   }
+  },
+  "ref375": {
+   "label": "RHO-1, 370M step-375 reference",
+   "fitted_final": 1.7755,
+   "observed": 1.7753,
+   "ci": [
+    1.7688,
+    1.7833
+   ],
+   "alpha": 1.0791,
+   "deltas": {
+    "control": {
+     "delta": 0.0966,
+     "ci": [
+      0.0915,
+      0.1025
+     ],
+     "p_two_sided": 0.0
+    },
+    "random_control": {
+     "delta": 0.0832,
+     "ci": [
+      0.0736,
+      0.0936
+     ],
+     "p_two_sided": 0.0
+    },
+    "rho_1": {
+     "delta": 0.082,
+     "ci": [
+      0.0743,
+      0.0888
+     ],
+     "p_two_sided": 0.0
+    }
+   }
+  },
+  "ref60m": {
+   "label": "RHO-1, 60M reference",
+   "fitted_final": 1.7742,
+   "observed": 1.7751,
+   "ci": [
+    1.7686,
+    1.7804
+   ],
+   "alpha": 0.8044,
+   "deltas": {
+    "control": {
+     "delta": 0.0953,
+     "ci": [
+      0.0845,
+      0.1068
+     ],
+     "p_two_sided": 0.0
+    },
+    "random_control": {
+     "delta": 0.0819,
+     "ci": [
+      0.073,
+      0.0911
+     ],
+     "p_two_sided": 0.0
+    },
+    "rho_1": {
+     "delta": 0.0807,
+     "ci": [
+      0.0745,
+      0.0862
+     ],
+     "p_two_sided": 0.0
+    }
+   }
+  }
+ }
+}

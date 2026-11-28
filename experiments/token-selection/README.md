@@ -2,7 +2,7 @@
 
 **Question.** Under a matched one-epoch Mixing Laws Dataset budget, can selecting a subset of tokens per sequence beat full-token CE on macro task-loss?
 
-**Answer.** No. Every selection arm finished **worse** than the full-CE control. RHO-1 (excess loss against a frozen Instruct reference) came closest, 0.0146 bpb behind full CE (95% CI [0.0061, 0.0260], two-sided p < 0.0001), and it is indistinguishable from a random-60% keep-rate control (+0.0012 bpb, 95% CI [−0.0073, 0.0097], two-sided p = 0.784). BLADE, Perplexity, Attention and REL-EMA are all significantly worse than both controls.
+**Answer.** No. Every selection arm finished **worse** than the full-CE control. RHO-1 (excess loss against a frozen Instruct reference) came closest, 0.0146 bpb behind full CE (95% CI [0.0061, 0.0259], two-sided p = 0.0001), and it is indistinguishable from a random-60% keep-rate control (+0.0012 bpb, 95% CI [−0.0075, 0.0096], two-sided p = 0.779). BLADE, Perplexity, Attention and REL-EMA are all significantly worse than both controls.
 
 ---
 
@@ -28,7 +28,10 @@ to 3 ([`figures/`](figures/)) from the committed curve cache; `python flops.py` 
 Table 2's FLOPs. `python figure4_switch.py` and `python figure5_reference_sweep.py` draw
 Figures 4 and 5 (the switch runs, Section 4.2, and the reference sweep, Section 4.4) from
 [`token_selection_370m_followup_curves.json`](token_selection_370m_followup_curves.json),
-the five follow-up runs' on-disk task-loss evaluations.
+the five follow-up runs' on-disk task-loss evaluations; `python followup_stats.py` fits the
+same five runs under the Table 1 protocol (Tables 4 and 5: fitted finals, 95% CIs, paired
+differences and p-values) into
+[`token_selection_370m_followup_stats.json`](token_selection_370m_followup_stats.json).
 
 **Data availability.** We do not redistribute these datasets or our derived subsets. Each
 corpus can be rebuilt byte for byte from its public Hugging Face sources with the document
@@ -139,16 +142,16 @@ procedure (`fit_and_plot.py`).
    `alpha` sits on the grid's lower bound (0.05)**, as do about half of its bootstrap
    draws, so its exponent is clipped rather than data-determined and its interval is
    probably too narrow.
-4. **Bootstrap.** 10,000 i.i.d. residual bootstrap draws: residuals from the point fit
+4. **Bootstrap.** 20,000 i.i.d. residual bootstrap draws: residuals from the point fit
    are rescaled by `sqrt(n/(n-p))` with `p=3` (1.155 at `n=12`, 1.069 at `n=24`),
    then resampled with replacement and added back to the fitted curve. OLS residuals
    are shrunk relative to the true errors by that factor on average, so resampling
    them raw understates the spread. Without the rescaling the mean interval width over
-   the seven arms would be 0.01422 bpb rather than 0.01620.
+   the seven arms would be 0.01419 bpb rather than 0.01617.
 5. **alpha re-estimated on every draw.** Each bootstrap replicate re-runs the full
    `alpha` grid search rather than holding `alpha` at its point estimate. This was
-   chosen deliberately **because it yields the wider intervals** (mean width 0.01620 vs
-   0.01213 bpb alpha-fixed) -- it propagates curvature uncertainty instead of
+   chosen deliberately **because it yields the wider intervals** (mean width 0.01617 vs
+   0.01216 bpb alpha-fixed) -- it propagates curvature uncertainty instead of
    conditioning it away.
 6. **Interval.** 95% CI = the 2.5 / 97.5 percentiles of the bootstrap distribution of
    the fitted final.
@@ -159,7 +162,7 @@ procedure (`fit_and_plot.py`).
 **The random control is fitted across two runs.** It was run at seeds 42 and 69. Rather
 than picking one, it is reported as a single **two-run fit**: one power law fitted by
 least squares to the union of both runs' fit-window points (12 each, 24 total), with
-`alpha` profiled on the same grid and the same 10,000-draw residual bootstrap taken over
+`alpha` profiled on the same grid and the same 20,000-draw residual bootstrap taken over
 the **pooled** residuals. Because the two runs are offset from one another, that offset
 enters the residual pool, so this arm's interval carries seed-to-seed spread as well as
 within-run noise. Every comparison involving the random control uses that fit.
@@ -168,18 +171,21 @@ within-run noise. Every comparison involving the random control uses that fit.
 for a SINGLE run**, quantifying only how well a power law pins down the endpoint of one
 observed trajectory, with **no seed-to-seed variance**. The one direct measurement we
 have of that variance is the random control's two seeds: seed 69 finishes **0.0076 bpb**
-above seed 42 (95% CI [−0.0022, 0.0169], two-sided p = 0.1214), not separated from
+above seed 42 (95% CI [−0.0022, 0.0170], two-sided p = 0.1279), not separated from
 within-run noise. Their per-checkpoint difference varies from −0.008 to +0.030 bpb inside
 the fit window and shrinks over training. Treat any single-seed gap of that order as
 unresolved.
 
-**Pairwise significance.** Paired bootstrap on the fitted finals: both arms' 10k draws
+**Pairwise significance.** Paired bootstrap on the fitted finals: both arms' 20k draws
 are generated with `default_rng(0)`, so the resample index matrices are identical and the
 draws are **paired by index**; `delta_stats` then forms the empirical distribution of
-`fitted_final(A) - fitted_final(B)`. The **one-sided** p-value in the tables below is the
+`fitted_final(A) - fitted_final(B)`. The reported delta is the difference of the two
+point-estimate fitted finals (so it matches Table 1); the CI and p-value come from the
+paired draws. The **one-sided** p-value in the tables below is the
 bootstrap mass on the side opposite the point estimate. The paper reports **two-sided**
 p-values, twice the one-sided value, because the direction of each comparison was not
-pre-specified. "< 0.0001" means no draw fell on the other side of zero.
+pre-specified. "< 0.00005" means none of the 20,000 draws fell on the other side of zero (two-sided
+p < 0.0001).
 
 ---
 
@@ -193,13 +199,13 @@ Matched-protocol Table 1. Lower is better.
 | ----------------------- | ------------ | -------- | ---------------- |
 | Full-loss control       | **1.6789**   | 1.6793   | [1.6695, 1.6877] |
 | Random control seed 42  | 1.6885       | 1.6897   | [1.6825, 1.6931] |
-| Random control seed 69  | 1.6961       | 1.6934   | [1.6887, 1.7028] |
-| **Random control (two-run fit)** | **1.6923** | 1.6915 | **[1.6851, 1.6991]** |
+| Random control seed 69  | 1.6961       | 1.6934   | [1.6887, 1.7029] |
+| **Random control (two-run fit)** | **1.6923** | 1.6915 | **[1.6853, 1.6991]** |
 | RHO-1                   | 1.6935       | 1.6943   | [1.6879, 1.6981] |
 | BLADE                   | 1.7487       | 1.7537   | [1.7429, 1.7544] |
 | Perplexity              | 1.8492       | 1.8499   | [1.8429, 1.8581] |
-| Attention top-k         | 1.9163       | 1.9171   | [1.8939, 1.9328] |
-| REL-EMA (exponential)   | 1.9435       | 1.9449   | [1.9408, 1.9463] |
+| Attention top-k         | 1.9163       | 1.9171   | [1.8938, 1.9327] |
+| REL-EMA (exponential)   | 1.9435       | 1.9449   | [1.9409, 1.9463] |
 
 The only overlapping pairs at 95% are full-loss control↔random control and random
 control↔RHO-1. No selection arm's interval overlaps the full-loss control's.
@@ -210,29 +216,29 @@ Against the full-loss control:
 
 | Arm | Delta | 95% CI | One-sided p |
 | --- | --- | --- | --- |
-| Random control (two-run) | +0.0134 | [+0.0022, +0.0249] | 0.0082 |
-| RHO-1 | +0.0146 | [+0.0061, +0.0260] | < 0.0001 |
-| BLADE | +0.0698 | [+0.0592, +0.0822] | < 0.0001 |
-| Perplexity | +0.1716 | [+0.1638, +0.1792] | < 0.0001 |
-| Attention top-k | +0.2368 | [+0.2213, +0.2505] | < 0.0001 |
-| REL-EMA | +0.2647 | [+0.2559, +0.2738] | < 0.0001 |
+| Random control (two-run) | +0.0134 | [+0.0022, +0.0250] | 0.0084 |
+| RHO-1 | +0.0146 | [+0.0061, +0.0259] | 0.00005 |
+| BLADE | +0.0698 | [+0.0593, +0.0823] | < 0.00005 |
+| Perplexity | +0.1703 | [+0.1640, +0.1792] | < 0.00005 |
+| Attention top-k | +0.2374 | [+0.2212, +0.2506] | < 0.00005 |
+| REL-EMA | +0.2646 | [+0.2560, +0.2738] | < 0.00005 |
 
 Against the two-run random control:
 
 | Arm | Delta | 95% CI | One-sided p |
 | --- | --- | --- | --- |
-| Full-loss control | −0.0134 | [−0.0249, −0.0022] | 0.0082 |
-| **RHO-1** | **+0.0012** | **[−0.0073, +0.0097]** | **0.3920** |
-| BLADE | +0.0564 | [+0.0475, +0.0656] | < 0.0001 |
-| Perplexity | +0.1582 | [+0.1479, +0.1684] | < 0.0001 |
-| Attention top-k | +0.2234 | [+0.2007, +0.2420] | < 0.0001 |
-| REL-EMA | +0.2513 | [+0.2440, +0.2589] | < 0.0001 |
+| Full-loss control | −0.0134 | [−0.0250, −0.0022] | 0.0084 |
+| **RHO-1** | **+0.0012** | **[−0.0075, +0.0096]** | **0.3895** |
+| BLADE | +0.0564 | [+0.0475, +0.0654] | < 0.00005 |
+| Perplexity | +0.1569 | [+0.1479, +0.1683] | < 0.00005 |
+| Attention top-k | +0.2240 | [+0.2004, +0.2419] | < 0.00005 |
+| REL-EMA | +0.2512 | [+0.2439, +0.2587] | < 0.00005 |
 
-**RHO-1 does not beat random token masking** (two-sided p = 0.784). It sits between the
-two random-control runs: 0.0026 bpb better than seed 69 (95% CI [−0.0037, 0.0092],
-two-sided p = 0.4468) and 0.0050 bpb worse than seed 42 (95% CI [−0.0035, 0.0136],
-two-sided p = 0.2532). Random masking itself costs 0.0134 bpb against full CE
-(two-sided p = 0.0164), the expected price of dropping 40% of the gradient signal.
+**RHO-1 does not beat random token masking** (two-sided p = 0.779). It sits between the
+two random-control runs: 0.0026 bpb better than seed 69 (95% CI [−0.0036, 0.0092],
+two-sided p = 0.4467) and 0.0050 bpb worse than seed 42 (95% CI [−0.0036, 0.0136],
+two-sided p = 0.2576). Random masking itself costs 0.0134 bpb against full CE
+(two-sided p = 0.0168), the expected price of dropping 40% of the gradient signal.
 
 ### Realized keep rate
 
@@ -310,13 +316,13 @@ pre-scoring and parity forwards above (20.16e18).
 
 1. **Full-token CE wins.** Dropping 40% of tokens never improved macro task-loss at this
    budget. RHO-1, the closest selection arm, still trails full CE by 0.0146 bpb
-   (two-sided p < 0.0001).
+   (two-sided p = 0.0001).
 2. **Ranking.** Full-loss control < Random control ≈ RHO-1 < BLADE << Perplexity <
    Attention < REL-EMA. Excess loss against a frozen Instruct reference is the least
    damaging scorer; BLADE is clearly worse, and Perplexity, Attention and REL-EMA form a
    far-worse tier, 0.17 to 0.26 bpb above full CE.
 3. **RHO-1 is indistinguishable from random masking** (+0.0012 bpb, two-sided
-   p = 0.784), and it falls between the two random-control seeds. The scoring rule adds
+   p = 0.779), and it falls between the two random-control seeds. The scoring rule adds
    nothing measurable over a random mask of the same rate.
 4. **BLADE's extra machinery did not pay off** -- worse than both RHO-1 and random
    masking despite 3,774,873,600 extra tokens of K-update forward+backward (2.16x
@@ -324,7 +330,7 @@ pre-scoring and parity forwards above (20.16e18).
 5. **Cost.** Token selection was the most expensive lever and the weakest scientific
    return: up to **2.16x** the control's analytic FLOPs for a strictly worse result.
 6. **Seed variance.** The random control's two seeds differ by 0.0076 bpb in fitted
-   final, not separated from within-run noise (p = 0.1214). Only the random control has
+   final, not separated from within-run noise (p = 0.1279). Only the random control has
    a seed replicate; the other arms are single runs, so their intervals bound within-run
    noise only. The gaps from BLADE, Perplexity, Attention and REL-EMA to either control
    are 7 to 35 times the measured seed difference; the gaps among the full-loss control,
@@ -334,7 +340,7 @@ pre-scoring and parity forwards above (20.16e18).
 
 ## Conclusions
 
-Under the P1 Mixing Laws Dataset × 370M one-epoch contract, **token selection is a negative result**: every tested scorer underperforms full CE. The best scorer (RHO-1) is statistically indistinguishable from a random-60% keep-rate control (delta +0.0012, 95% CI [−0.0073, 0.0097], **two-sided p = 0.784**), and it loses to full CE by 0.0146 bpb (two-sided p < 0.0001), so selection does not pay for itself here. Prefer mixture optimization (MixLaw) over token masking for this setup.
+Under the P1 Mixing Laws Dataset × 370M one-epoch contract, **token selection is a negative result**: every tested scorer underperforms full CE. The best scorer (RHO-1) is statistically indistinguishable from a random-60% keep-rate control (delta +0.0012, 95% CI [−0.0075, 0.0096], **two-sided p = 0.779**), and it loses to full CE by 0.0146 bpb (two-sided p = 0.0001), so selection does not pay for itself here. Prefer mixture optimization (MixLaw) over token masking for this setup.
 
 Two caveats a reader should carry out of this page. First, only the random control has a
 seed replicate; the other arms are single runs whose intervals contain **no seed-to-seed

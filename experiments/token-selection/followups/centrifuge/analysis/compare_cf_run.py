@@ -2,7 +2,7 @@
 """Treat the Centrifuge run (rho-1-cf32k) as one more arm under the paper's protocol.
 
 Imports experiments/token-selection/fit_and_plot.py and flops.py unchanged and adds the arm:
-  * Table 1 row (fitted final + 95% CI, alpha-free, steps >= 1000, 10k draws, seed 0),
+  * Table 1 row (fitted final + 95% CI, alpha-free, steps >= 1000, 20k draws, seed 0),
     paired deltas vs the full-loss control, the pooled random control and RHO-1, and the
     overlapping-CI pairs with every arm; Figures 1 and 2 with the arm (written to --out-dir);
   * per-task differences against RHO-1 at step 2360 (on-disk task-loss files);
@@ -106,7 +106,7 @@ def main() -> None:
         k: {kk: float(res[k][kk]) for kk in ("fitted_final", "ci_lo", "ci_hi", "observed", "alpha")} for k in fp.ORDER
     }
     report["deltas"] = {
-        f"{CF} - {b}": fp.delta_stats(res[CF]["boot"], res[b]["boot"]) for b in ("rho_1", "control", "random_control")
+        f"{CF} - {b}": fp.paired_delta(res[CF], res[b]) for b in ("rho_1", "control", "random_control")
     }
     report["overlapping_ci_with"] = [
         k for k in fp.ORDER if k != CF and not (res[k]["ci_hi"] < res[CF]["ci_lo"] or res[CF]["ci_hi"] < res[k]["ci_lo"])
@@ -139,7 +139,7 @@ def main() -> None:
         st_, v = macro_wo(k)
         m = st_ >= fp.MIN_STEP
         sens[k] = fp.bootstrap_arm(st_[m], v[m], float(st_[-1]))
-    dd = fp.delta_stats(sens[CF]["boot"], sens["rho_1"]["boot"])
+    dd = fp.paired_delta(sens[CF], sens["rho_1"])
     report["sensitivity_without_boolq"] = {
         **{k: {kk: float(sens[k][kk]) for kk in ("fitted_final", "ci_lo", "ci_hi")} for k in sens},
         f"{CF} - rho_1": dd,

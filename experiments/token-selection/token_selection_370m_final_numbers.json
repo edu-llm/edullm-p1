@@ -1,8 +1,8 @@
 {
  "generated_by": "experiments/token-selection/fit_and_plot.py --write-json (flops from flops.py)",
  "source": "wandb eduLLM/token-selection, the eight runs in WANDB_RUNS, all trained under the vendored token-selection code (olmo_core_token_selection/, fork revision 64c28145); curves cached in token_selection_370m_wandb_curves.json",
- "method": "Fit y = a + b*step^(-alpha) on steps >= 1000, profiling alpha over np.linspace(0.05, 6.0, 1192) with (a, b) from closed-form OLS at each grid point. Fitted final is evaluated at each arm's own final logged step. 95% CI = 2.5/97.5 percentile of 10,000 i.i.d. residual bootstrap draws with alpha RE-ESTIMATED on every draw (alpha-free), numpy default_rng seed 0. Residuals are inflated by sqrt(n/(n-p)) with p=3 before resampling (1.155 at n=12, 1.069 at n=24 for the pooled random control). Perplexity's profiled optimum sits on the grid's lower bound (0.05); the other arms range from 0.999 (full-loss control) to 3.027 (Attention). Alpha-free was chosen over alpha-fixed because it is the more conservative of the two (mean CI width 0.01620 vs 0.01213 bpb).",
- "p_value_note": "p_one_sided is the share of the 10,000 paired bootstrap draws on the side opposite the point estimate; 0.0 means no draw crossed zero (p < 0.0001); p_two_sided = 2 * p_one_sided",
+ "method": "Fit y = a + b*step^(-alpha) on steps >= 1000, profiling alpha over np.linspace(0.05, 6.0, 1192) with (a, b) from closed-form OLS at each grid point. Fitted final is evaluated at each arm's own final logged step. 95% CI = 2.5/97.5 percentile of 20,000 i.i.d. residual bootstrap draws with alpha RE-ESTIMATED on every draw (alpha-free), numpy default_rng seed 0. Residuals are inflated by sqrt(n/(n-p)) with p=3 before resampling (1.155 at n=12, 1.069 at n=24 for the pooled random control). Perplexity's profiled optimum sits on the grid's lower bound (0.05); the other arms range from 0.999 (full-loss control) to 3.027 (Attention). Alpha-free was chosen over alpha-fixed because it is the more conservative of the two (mean CI width 0.01617 vs 0.01216 bpb).",
+ "p_value_note": "p_one_sided is the share of the 20,000 paired bootstrap draws on the side opposite the point estimate; p_two_sided = 2 * p_one_sided. 0.0 means no draw crossed zero (p_one_sided < 0.00005, so p_two_sided < 0.0001)",
  "table1": {
   "Full-loss control": {
    "fitted_final": 1.6789,
@@ -31,7 +31,7 @@
    "observed": 1.6934,
    "ci": [
     1.6887,
-    1.7028
+    1.7029
    ],
    "alpha": 1.8335,
    "final_step": 2360,
@@ -41,7 +41,7 @@
    "fitted_final": 1.6923,
    "observed": 1.6915,
    "ci": [
-    1.6851,
+    1.6853,
     1.6991
    ],
    "alpha": 1.3339,
@@ -86,8 +86,8 @@
    "fitted_final": 1.9163,
    "observed": 1.9171,
    "ci": [
-    1.8939,
-    1.9328
+    1.8938,
+    1.9327
    ],
    "alpha": 3.0275,
    "final_step": 2360,
@@ -97,7 +97,7 @@
    "fitted_final": 1.9435,
    "observed": 1.9449,
    "ci": [
-    1.9408,
+    1.9409,
     1.9463
    ],
    "alpha": 2.9326,
@@ -110,51 +110,51 @@
    "delta": 0.0134,
    "ci": [
     0.0022,
-    0.0249
+    0.025
    ],
-   "p_one_sided": 0.0082,
-   "p_two_sided": 0.0164
+   "p_one_sided": 0.0084,
+   "p_two_sided": 0.0168
   },
   "RHO-1": {
    "delta": 0.0146,
    "ci": [
     0.0061,
-    0.026
+    0.0259
    ],
-   "p_one_sided": 0.0,
-   "p_two_sided": 0.0
+   "p_one_sided": 5e-05,
+   "p_two_sided": 0.0001
   },
   "BLADE": {
    "delta": 0.0698,
    "ci": [
-    0.0592,
-    0.0822
+    0.0593,
+    0.0823
    ],
    "p_one_sided": 0.0,
    "p_two_sided": 0.0
   },
   "Perplexity": {
-   "delta": 0.1716,
+   "delta": 0.1703,
    "ci": [
-    0.1638,
+    0.164,
     0.1792
    ],
    "p_one_sided": 0.0,
    "p_two_sided": 0.0
   },
   "Attention": {
-   "delta": 0.2368,
+   "delta": 0.2374,
    "ci": [
-    0.2213,
-    0.2505
+    0.2212,
+    0.2506
    ],
    "p_one_sided": 0.0,
    "p_two_sided": 0.0
   },
   "REL-EMA": {
-   "delta": 0.2647,
+   "delta": 0.2646,
    "ci": [
-    0.2559,
+    0.256,
     0.2738
    ],
    "p_one_sided": 0.0,
@@ -165,53 +165,53 @@
   "Full-loss control": {
    "delta": -0.0134,
    "ci": [
-    -0.0249,
+    -0.025,
     -0.0022
    ],
-   "p_one_sided": 0.0082,
-   "p_two_sided": 0.0164
+   "p_one_sided": 0.0084,
+   "p_two_sided": 0.0168
   },
   "RHO-1": {
    "delta": 0.0012,
    "ci": [
-    -0.0073,
-    0.0097
+    -0.0075,
+    0.0096
    ],
-   "p_one_sided": 0.392,
-   "p_two_sided": 0.784
+   "p_one_sided": 0.3895,
+   "p_two_sided": 0.779
   },
   "BLADE": {
    "delta": 0.0564,
    "ci": [
     0.0475,
-    0.0656
+    0.0654
    ],
    "p_one_sided": 0.0,
    "p_two_sided": 0.0
   },
   "Perplexity": {
-   "delta": 0.1582,
+   "delta": 0.1569,
    "ci": [
     0.1479,
-    0.1684
+    0.1683
    ],
    "p_one_sided": 0.0,
    "p_two_sided": 0.0
   },
   "Attention": {
-   "delta": 0.2234,
+   "delta": 0.224,
    "ci": [
-    0.2007,
-    0.242
+    0.2004,
+    0.2419
    ],
    "p_one_sided": 0.0,
    "p_two_sided": 0.0
   },
   "REL-EMA": {
-   "delta": 0.2513,
+   "delta": 0.2512,
    "ci": [
-    0.244,
-    0.2589
+    0.2439,
+    0.2587
    ],
    "p_one_sided": 0.0,
    "p_two_sided": 0.0
@@ -221,30 +221,30 @@
   "Random control seed 42": {
    "delta": 0.005,
    "ci": [
-    -0.0035,
+    -0.0036,
     0.0136
    ],
-   "p_one_sided": 0.1266,
-   "p_two_sided": 0.2532
+   "p_one_sided": 0.1288,
+   "p_two_sided": 0.2576
   },
   "Random control seed 69": {
    "delta": -0.0026,
    "ci": [
     -0.0092,
-    0.0037
+    0.0036
    ],
-   "p_one_sided": 0.2234,
-   "p_two_sided": 0.4468
+   "p_one_sided": 0.22335,
+   "p_two_sided": 0.4467
   }
  },
  "random_seed_69_minus_seed_42": {
   "delta": 0.0076,
   "ci": [
    -0.0022,
-   0.0169
+   0.017
   ],
-  "p_one_sided": 0.0607,
-  "p_two_sided": 0.1214
+  "p_one_sided": 0.06395,
+  "p_two_sided": 0.1279
  },
  "overlapping_pairs": [
   [

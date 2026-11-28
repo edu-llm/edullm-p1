@@ -60,7 +60,9 @@ Every 4×L40S run was launched like a reported arm (`train_job.sbatch` with `ARM
 and the three `rho-1-ref*` runs are in
 [`../token_selection_370m_followup_curves.json`](../token_selection_370m_followup_curves.json),
 drawn by [`../figure4_switch.py`](../figure4_switch.py) and
-[`../figure5_reference_sweep.py`](../figure5_reference_sweep.py).
+[`../figure5_reference_sweep.py`](../figure5_reference_sweep.py) and scored under the paper
+protocol (fitted finals, 95% CIs, paired differences) by
+[`../followup_stats.py`](../followup_stats.py).
 
 ## Sections 4.1 and 4.2: switch runs (`switch/`)
 

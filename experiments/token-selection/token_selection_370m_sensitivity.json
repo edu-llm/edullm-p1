@@ -1,0 +1,186 @@
+{
+ "generated_by": "experiments/token-selection/sensitivity.py",
+ "n_boot": 20000,
+ "windows": [
+  750,
+  1000,
+  1250
+ ],
+ "last_steps": [
+  2000,
+  2125,
+  2250,
+  2360
+ ],
+ "comparisons": {
+  "RHO-1 - full-loss control": {
+   "fit_from_750": {
+    "delta": 0.0141,
+    "ci": [
+     0.0068,
+     0.0241
+    ],
+    "p_two_sided": 0.0
+   },
+   "fit_from_1000": {
+    "delta": 0.0146,
+    "ci": [
+     0.0061,
+     0.0259
+    ],
+    "p_two_sided": 0.0001
+   },
+   "fit_from_1250": {
+    "delta": 0.0144,
+    "ci": [
+     0.0091,
+     0.0202
+    ],
+    "p_two_sided": 0.0
+   },
+   "last_four_mean_delta": 0.0115
+  },
+  "RHO-1 - random control (two-run)": {
+   "fit_from_750": {
+    "delta": -0.0005,
+    "ci": [
+     -0.009,
+     0.0077
+    ],
+    "p_two_sided": 0.9286
+   },
+   "fit_from_1000": {
+    "delta": 0.0012,
+    "ci": [
+     -0.0075,
+     0.0096
+    ],
+    "p_two_sided": 0.779
+   },
+   "fit_from_1250": {
+    "delta": 0.0033,
+    "ci": [
+     -0.0047,
+     0.0104
+    ],
+    "p_two_sided": 0.3961
+   },
+   "last_four_mean_delta": 0.0004
+  },
+  "Random control (two-run) - full-loss control": {
+   "fit_from_750": {
+    "delta": 0.0146,
+    "ci": [
+     0.0045,
+     0.0247
+    ],
+    "p_two_sided": 0.0027
+   },
+   "fit_from_1000": {
+    "delta": 0.0134,
+    "ci": [
+     0.0022,
+     0.025
+    ],
+    "p_two_sided": 0.0168
+   },
+   "fit_from_1250": {
+    "delta": 0.0111,
+    "ci": [
+     0.0018,
+     0.0198
+    ],
+    "p_two_sided": 0.0191
+   },
+   "last_four_mean_delta": 0.0111
+  },
+  "Step-625 switch - full-loss control": {
+   "fit_from_750": {
+    "delta": -0.014,
+    "ci": [
+     -0.0233,
+     -0.0047
+    ],
+    "p_two_sided": 0.0022
+   },
+   "fit_from_1000": {
+    "delta": -0.013,
+    "ci": [
+     -0.0234,
+     -0.0026
+    ],
+    "p_two_sided": 0.0123
+   },
+   "fit_from_1250": {
+    "delta": -0.0131,
+    "ci": [
+     -0.0247,
+     -0.0022
+    ],
+    "p_two_sided": 0.0179
+   },
+   "last_four_mean_delta": -0.0129
+  },
+  "Step-1000 switch - full-loss control": {
+   "fit_from_750": {
+    "delta": -0.0056,
+    "ci": [
+     -0.0131,
+     0.0032
+    ],
+    "p_two_sided": 0.2184
+   },
+   "fit_from_1000": {
+    "delta": -0.0064,
+    "ci": [
+     -0.0151,
+     0.0035
+    ],
+    "p_two_sided": 0.2044
+   },
+   "fit_from_1250": {
+    "delta": -0.0054,
+    "ci": [
+     -0.0144,
+     0.0046
+    ],
+    "p_two_sided": 0.2799
+   },
+   "last_four_mean_delta": -0.0043
+  }
+ },
+ "switch625_lead_by_benchmark": {
+  "step_2360": {
+   "macro_margin": 0.0076,
+   "labels_ahead": 16,
+   "contribution_to_macro": {
+    "arc_challenge": 0.0013,
+    "arc_easy": 0.0057,
+    "boolq": -0.0027,
+    "csqa": -0.0028,
+    "hellaswag": 0.0003,
+    "openbookqa": 0.0012,
+    "piqa": 0.0001,
+    "socialiqa": -0.0057,
+    "winogrande": -0.0019,
+    "mmlu": 0.012
+   }
+  },
+  "last_four_mean": {
+   "macro_margin": 0.0129,
+   "labels_ahead": 16,
+   "contribution_to_macro": {
+    "arc_challenge": 0.0013,
+    "arc_easy": 0.0066,
+    "boolq": -0.0014,
+    "csqa": -0.0022,
+    "hellaswag": 0.0004,
+    "openbookqa": 0.0019,
+    "piqa": 0.0001,
+    "socialiqa": -0.0052,
+    "winogrande": -0.0022,
+    "mmlu": 0.0135
+   }
+  }
+ }
+}

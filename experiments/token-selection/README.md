@@ -31,7 +31,12 @@ Figures 4 and 5 (the switch runs, Section 4.2, and the reference sweep, Section 
 the five follow-up runs' on-disk task-loss evaluations; `python followup_stats.py` fits the
 same five runs under the Table 1 protocol (Tables 4 and 5: fitted finals, 95% CIs, paired
 differences and p-values) into
-[`token_selection_370m_followup_stats.json`](token_selection_370m_followup_stats.json).
+[`token_selection_370m_followup_stats.json`](token_selection_370m_followup_stats.json). `python sensitivity.py` refits the headline comparisons with
+the fit window starting at step 750 or 1250, adds the fit-free mean of the last four
+evaluations, and splits the step-625 switch's lead by benchmark (paper Appendix C), into
+[`token_selection_370m_sensitivity.json`](token_selection_370m_sensitivity.json); the
+per-label scores it splits are in
+[`token_selection_370m_switch_per_task.json`](token_selection_370m_switch_per_task.json).
 
 **Data availability.** We do not redistribute these datasets or our derived subsets. Each
 corpus can be rebuilt byte for byte from its public Hugging Face sources with the document

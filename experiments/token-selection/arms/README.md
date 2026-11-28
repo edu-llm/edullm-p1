@@ -51,6 +51,10 @@ paper reports for that arm.
 | [`attention`](attention.yaml) | `attention_topk` (top target-aligned attention received, z-scored per position against the model's own immediately preceding step) | `pretrain/regmix-10b` | 60% | 6198 / 42 | — | 2360 steps |
 | [`blade`](blade.yaml) | `blade` (top `L_proxy - L_ref`, selection-weighted reference update) | `pretrain/regmix-10b` | 60% | 6198 / 42 | dynamic, synced from the proxy at steps 0/400/800/1200/1600/2000 (`tau=400`, `K=75`); second stream `pretrain/refhq-instruct` | 2360 steps |
 
+The paper's Section 4 follow-up arms (the switch runs, the Centrifuge run and the
+reference sweep) are defined in the trees described in
+[`../followups/README.md`](../followups/README.md), not here.
+
 Every arm above except the Instruct reference is trained under the one commit pinned in
 `../olmo_core_token_selection/PROVENANCE.md`. The Instruct reference recorded the earlier
 commit `765ae838`; its method (full loss) and its checkpoint ladder are unchanged in every

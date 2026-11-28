@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# usage: chain_submit.sh SEQ [DEPENDS_ON_JOBID]   -> prints the new job id
+set -Eeuo pipefail
+SEQ="$1"; DEP="${2:-}"
+dep=(); [[ -z "${DEP}" ]] || dep=(--dependency="afterany:${DEP}")
+exec sbatch --parsable "${dep[@]}" --exclude=wheat-01 --partition=normal,gpu --qos=normal \
+  --nodes=1 --ntasks=1 --gpus-per-node=1 --cpus-per-task=2 --mem=12000M --constraint=GPU_SKU:L40S \
+  --chdir=__E__ __NICE__ --time=__TIME__ --job-name=__NAME__ \
+  --output="__OUT__/job-seq${SEQ}-%j.out" --error="__OUT__/job-seq${SEQ}-%j.err" \
+  --export=ALL,RUN_DIR=__E__,OUT_DIR=__OUT__,REF_PATH=__REF__,SEQ="${SEQ}",SCRIPTS_DIR=__E__/scripts-smallref,REPO_DIR=__E__/OLMo-core-smallref \
+  "__OUT__/score_chunk_job.sbatch"

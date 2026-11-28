@@ -95,6 +95,26 @@ scoring signal) was run at **two seeds**; the data seed sets both the data order
 random token selection, drawn per instance so the two runs never share a mask. It is
 reported as a single two-run fit; see Results below.
 
+### Follow-up experiments (Section 4)
+
+The follow-ups ran under the same contract, from OLMo-core trees that are the vendored
+code above plus a few files. [`followups/`](followups/) holds those files, how each tree
+is rebuilt, the W&B runs and Slurm jobs, and how each piece was run:
+
+- **Sections 4.1 and 4.2, switch runs** (`rho1-switch625`, `rho1-switch1000`):
+  [`followups/switch/`](followups/switch/), the arms plus the branch start from RHO-1's
+  checkpoint (`--branch-checkpoint`, `RECOVERY_MODE=branch`) and the per-step switch to
+  full loss.
+- **Section 4.3, Centrifuge-style sparse backward** (`rho-1-cf32k`):
+  [`followups/centrifuge/`](followups/centrifuge/), the `centrifuge.py` module with its
+  Triton kernels, the arm and recipe hooks, tests, and the gradient checks and
+  paper-protocol comparison in `analysis/`.
+- **Section 4.4, reference sweep** (`instruct-reference-190m`, `instruct-reference-60m`,
+  `rho-1-ref190m`, `rho-1-ref375`, `rho-1-ref60m`):
+  [`followups/reference-sweep/`](followups/reference-sweep/), the smaller reference arms,
+  the offline scoring wrappers, the three RHO-1 arms, and the mask-match script behind the
+  0.804 / 0.809 / 0.760 agreement figures.
+
 ---
 
 ## Evaluation and uncertainty

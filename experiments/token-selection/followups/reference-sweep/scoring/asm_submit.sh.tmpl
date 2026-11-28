@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# usage: asm_submit.sh   -> prints the assemble job id
+set -Eeuo pipefail
+exec sbatch --parsable --exclude=wheat-01 --partition=normal,gpu --qos=normal \
+  --nodes=1 --ntasks=1 --gpus-per-node=1 --cpus-per-task=2 --mem=16000M --constraint=GPU_SKU:L40S \
+  --chdir=__E__ --time=01:00:00 --job-name=__ASMNAME__ \
+  --output="__OUT__/parallel/logs/asm-%j.out" --error="__OUT__/parallel/logs/asm-%j.err" \
+  --export=ALL,RUN_DIR=__E__,OUT_DIR=__OUT__,REF_PATH=__REF__,SCRIPTS_DIR=__E__/scripts-smallref,REPO_DIR=__E__/OLMo-core-smallref \
+  "__OUT__/asm_job.sbatch"

@@ -1,0 +1,5209 @@
+{
+  "tag": "all4b",
+  "steps": {
+    "125": {
+      "batch": 125,
+      "floor_batch": 126,
+      "info": {
+        "reg": {
+          "train/CE loss": 5.395593166351318,
+          "train/CE loss (all tokens)": 4.9859209060668945,
+          "train/selected token fraction": 0.599609375,
+          "train/Z loss": 0.0015349226305261254,
+          "seconds": 97.43967723846436,
+          "max_memory_reserved_gib": 25.6640625,
+          "finite": true
+        },
+        "opt": {
+          "train/CE loss": 5.3955912590026855,
+          "train/CE loss (all tokens)": 4.985918998718262,
+          "train/selected token fraction": 0.599609375,
+          "train/Z loss": 0.0015349220484495163,
+          "seconds": 64.83513832092285,
+          "max_memory_reserved_gib": 37.181640625,
+          "finite": true,
+          "centrifuge": {
+            "backwards": 128,
+            "kept_row_fraction": 0.599609375,
+            "block_backwards": 2048,
+            "head_backwards": 128,
+            "triton_attention_calls": 2048,
+            "checked": false,
+            "max_attention_kernel_rel_err": 0.0
+          }
+        },
+        "floor": {
+          "train/CE loss": 5.394692897796631,
+          "train/CE loss (all tokens)": 4.986618518829346,
+          "train/selected token fraction": 0.599609375,
+          "train/Z loss": 0.00153665232937783,
+          "seconds": 85.27202248573303,
+          "max_memory_reserved_gib": 25.6640625,
+          "finite": true
+        },
+        "rep": {
+          "train/CE loss": 5.395593166351318,
+          "train/CE loss (all tokens)": 4.9859209060668945,
+          "train/selected token fraction": 0.599609375,
+          "train/Z loss": 0.0015349226305261254,
+          "seconds": 81.97851777076721,
+          "max_memory_reserved_gib": 25.6640625,
+          "finite": true
+        }
+      },
+      "opt_vs_reg": {
+        "cosine": 0.9393614531153238,
+        "rel_err": 0.36804564835515474,
+        "norm_a": 0.429907332466612,
+        "norm_b": 0.5335629541671493
+      },
+      "floor_vs_reg": {
+        "cosine": 0.970051644584444,
+        "rel_err": 0.24534570793450833,
+        "norm_a": 0.5360259957486861,
+        "norm_b": 0.5335629541671493
+      },
+      "rep_vs_reg": {
+        "cosine": 0.9999998545136894,
+        "rel_err": 0.0005394188934442676,
+        "norm_a": 0.5335627954833211,
+        "norm_b": 0.5335629541671493
+      },
+      "by_kind": {
+        "attention.k_norm.weight": {
+          "rel_err": 0.5977831896054829,
+          "floor_rel_err": 0.22794219428506846,
+          "ratio": 2.6225209925718485
+        },
+        "attention.q_norm.weight": {
+          "rel_err": 0.2315022609709059,
+          "floor_rel_err": 0.2297227112333616,
+          "ratio": 1.0077465119926108
+        },
+        "attention.w_k.weight": {
+          "rel_err": 0.5096675064155136,
+          "floor_rel_err": 0.2603007503666829,
+          "ratio": 1.9579947645081717
+        },
+        "attention.w_out.weight": {
+          "rel_err": 0.2814833562722174,
+          "floor_rel_err": 0.22892376125271413,
+          "ratio": 1.2295943187893086
+        },
+        "attention.w_q.weight": {
+          "rel_err": 0.2395541656494731,
+          "floor_rel_err": 0.42670678914995736,
+          "ratio": 0.5614022831150378
+        },
+        "attention.w_v.weight": {
+          "rel_err": 0.5367893570174399,
+          "floor_rel_err": 0.20445694197977524,
+          "ratio": 2.625439624693882
+        },
+        "attention_norm.weight": {
+          "rel_err": 0.2575285636836829,
+          "floor_rel_err": 0.1886511536480966,
+          "ratio": 1.3651046320345748
+        },
+        "embeddings.weight": {
+          "rel_err": 0.5765629017708901,
+          "floor_rel_err": 0.2583967245485487,
+          "ratio": 2.2313088634471567
+        },
+        "feed_forward.w1.weight": {
+          "rel_err": 0.2665834673667637,
+          "floor_rel_err": 0.3341959463193691,
+          "ratio": 0.7976861188854978
+        },
+        "feed_forward.w2.weight": {
+          "rel_err": 0.2597694606270441,
+          "floor_rel_err": 0.27365973092424284,
+          "ratio": 0.9492425493137534
+        },
+        "feed_forward.w3.weight": {
+          "rel_err": 0.2649065355869356,
+          "floor_rel_err": 0.2960220017020201,
+          "ratio": 0.8948879950267828
+        },
+        "feed_forward_norm.weight": {
+          "rel_err": 0.25130476762834325,
+          "floor_rel_err": 0.21896456628213137,
+          "ratio": 1.147696049161407
+        },
+        "lm_head.norm.weight": {
+          "rel_err": 0.0002869373425986267,
+          "floor_rel_err": 0.12907166328658592,
+          "ratio": 0.0022230854960125653
+        },
+        "lm_head.w_out.weight": {
+          "rel_err": 0.0005313162417433147,
+          "floor_rel_err": 0.22215428387271907,
+          "ratio": 0.0023916542705416685
+        }
+      },
+      "by_depth": {
+        "-1": {
+          "rel_err": 0.34120847519743536,
+          "floor_rel_err": 0.23542069593284337,
+          "ratio": 1.4493563271717165
+        },
+        "0": {
+          "rel_err": 0.4505524865611659,
+          "floor_rel_err": 0.25467605880373845,
+          "ratio": 1.7691199113002458
+        },
+        "1": {
+          "rel_err": 0.3801019985952631,
+          "floor_rel_err": 0.22592985868608623,
+          "ratio": 1.682389396451526
+        },
+        "10": {
+          "rel_err": 0.22446668805537065,
+          "floor_rel_err": 0.2950015253720674,
+          "ratio": 0.7609000928800775
+        },
+        "11": {
+          "rel_err": 0.2074281654355716,
+          "floor_rel_err": 0.2803980708219926,
+          "ratio": 0.739763168938687
+        },
+        "12": {
+          "rel_err": 0.1940570269641531,
+          "floor_rel_err": 0.2757378603792286,
+          "ratio": 0.7037736011197812
+        },
+        "13": {
+          "rel_err": 0.22322914642652517,
+          "floor_rel_err": 0.24981423969612276,
+          "ratio": 0.8935805528862724
+        },
+        "14": {
+          "rel_err": 0.183384949799888,
+          "floor_rel_err": 0.23518031517628812,
+          "ratio": 0.7797631772983425
+        },
+        "15": {
+          "rel_err": 0.1773366471192736,
+          "floor_rel_err": 0.21038052118944917,
+          "ratio": 0.8429328253235987
+        },
+        "2": {
+          "rel_err": 0.3543959423563905,
+          "floor_rel_err": 0.24388405024427096,
+          "ratio": 1.4531329211624637
+        },
+        "3": {
+          "rel_err": 0.32987319432665885,
+          "floor_rel_err": 0.26319606427750675,
+          "ratio": 1.2533363492048635
+        },
+        "4": {
+          "rel_err": 0.30769015838162234,
+          "floor_rel_err": 0.2750600410048198,
+          "ratio": 1.1186290718840939
+        },
+        "5": {
+          "rel_err": 0.280140792709305,
+          "floor_rel_err": 0.28194939583187983,
+          "ratio": 0.993585362659712
+        },
+        "6": {
+          "rel_err": 0.28012795671107654,
+          "floor_rel_err": 0.2773568010627071,
+          "ratio": 1.0099913023143894
+        },
+        "7": {
+          "rel_err": 0.2763909989937084,
+          "floor_rel_err": 0.28549582332189183,
+          "ratio": 0.9681087302005189
+        },
+        "8": {
+          "rel_err": 0.2551303946621084,
+          "floor_rel_err": 0.29528841511609183,
+          "ratio": 0.8640040773756892
+        },
+        "9": {
+          "rel_err": 0.213035597730299,
+          "floor_rel_err": 0.290538643635758,
+          "ratio": 0.7332435887508898
+        }
+      },
+      "per_tensor": {
+        "embeddings.weight": {
+          "cosine": 0.9233949184417725,
+          "rel_err": 0.5776654481887817,
+          "floor_rel_err": 0.25629922747612,
+          "norm": 0.21745197474956512
+        },
+        "blocks.0.attention.w_q.weight": {
+          "cosine": 0.9734851717948914,
+          "rel_err": 0.2543454170227051,
+          "floor_rel_err": 0.45361071825027466,
+          "norm": 0.0693606287240982
+        },
+        "blocks.0.attention.w_k.weight": {
+          "cosine": 0.9400560259819031,
+          "rel_err": 0.5729907155036926,
+          "floor_rel_err": 0.2998811602592468,
+          "norm": 0.06559853255748749
+        },
+        "blocks.0.attention.w_v.weight": {
+          "cosine": 0.9368451833724976,
+          "rel_err": 0.6006895303726196,
+          "floor_rel_err": 0.2050303965806961,
+          "norm": 0.1528628170490265
+        },
+        "blocks.0.attention.w_out.weight": {
+          "cosine": 0.9631174206733704,
+          "rel_err": 0.3179246187210083,
+          "floor_rel_err": 0.2258310765028,
+          "norm": 0.15518547594547272
+        },
+        "blocks.0.attention.q_norm.weight": {
+          "cosine": 0.9786581993103027,
+          "rel_err": 0.2391320765018463,
+          "floor_rel_err": 0.23424023389816284,
+          "norm": 0.003490475472062826
+        },
+        "blocks.0.attention.k_norm.weight": {
+          "cosine": 0.9279139637947083,
+          "rel_err": 0.5910794138908386,
+          "floor_rel_err": 0.23367621004581451,
+          "norm": 0.003500255523249507
+        },
+        "blocks.0.attention_norm.weight": {
+          "cosine": 0.9677482843399048,
+          "rel_err": 0.3071472644805908,
+          "floor_rel_err": 0.20873376727104187,
+          "norm": 0.003957659937441349
+        },
+        "blocks.0.feed_forward.w1.weight": {
+          "cosine": 0.9550957679748535,
+          "rel_err": 0.3408079743385315,
+          "floor_rel_err": 0.28618913888931274,
+          "norm": 0.05872926115989685
+        },
+        "blocks.0.feed_forward.w2.weight": {
+          "cosine": 0.9531488418579102,
+          "rel_err": 0.35313117504119873,
+          "floor_rel_err": 0.2538168132305145,
+          "norm": 0.07746942341327667
+        },
+        "blocks.0.feed_forward.w3.weight": {
+          "cosine": 0.9560332894325256,
+          "rel_err": 0.33967453241348267,
+          "floor_rel_err": 0.267631471157074,
+          "norm": 0.061890099197626114
+        },
+        "blocks.0.feed_forward_norm.weight": {
+          "cosine": 0.9482857584953308,
+          "rel_err": 0.3684185743331909,
+          "floor_rel_err": 0.20821018517017365,
+          "norm": 0.0025004888884723186
+        },
+        "blocks.1.attention.w_q.weight": {
+          "cosine": 0.9676584005355835,
+          "rel_err": 0.25976061820983887,
+          "floor_rel_err": 0.3335226774215698,
+          "norm": 0.019313964992761612
+        },
+        "blocks.1.attention.w_k.weight": {
+          "cosine": 0.9468961954116821,
+          "rel_err": 0.4841555953025818,
+          "floor_rel_err": 0.23565314710140228,
+          "norm": 0.03398417681455612
+        },
+        "blocks.1.attention.w_v.weight": {
+          "cosine": 0.9532266855239868,
+          "rel_err": 0.5044859051704407,
+          "floor_rel_err": 0.17969545722007751,
+          "norm": 0.0923314020037651
+        },
+        "blocks.1.attention.w_out.weight": {
+          "cosine": 0.9669414162635803,
+          "rel_err": 0.2909485697746277,
+          "floor_rel_err": 0.20782282948493958,
+          "norm": 0.09339682012796402
+        },
+        "blocks.1.attention.q_norm.weight": {
+          "cosine": 0.9470124840736389,
+          "rel_err": 0.32124507427215576,
+          "floor_rel_err": 0.24182827770709991,
+          "norm": 0.0010636685183271766
+        },
+        "blocks.1.attention.k_norm.weight": {
+          "cosine": 0.8908427953720093,
+          "rel_err": 0.544579267501831,
+          "floor_rel_err": 0.23355896770954132,
+          "norm": 0.0011510067852213979
+        },
+        "blocks.1.attention_norm.weight": {
+          "cosine": 0.9658603668212891,
+          "rel_err": 0.2959194481372833,
+          "floor_rel_err": 0.1636853814125061,
+          "norm": 0.003177525708451867
+        },
+        "blocks.1.feed_forward.w1.weight": {
+          "cosine": 0.9704551696777344,
+          "rel_err": 0.27105581760406494,
+          "floor_rel_err": 0.30767232179641724,
+          "norm": 0.043643269687891006
+        },
+        "blocks.1.feed_forward.w2.weight": {
+          "cosine": 0.968870222568512,
+          "rel_err": 0.2793405055999756,
+          "floor_rel_err": 0.27019819617271423,
+          "norm": 0.05506634712219238
+        },
+        "blocks.1.feed_forward.w3.weight": {
+          "cosine": 0.96992427110672,
+          "rel_err": 0.27532288432121277,
+          "floor_rel_err": 0.2719177305698395,
+          "norm": 0.047327619045972824
+        },
+        "blocks.1.feed_forward_norm.weight": {
+          "cosine": 0.9704799056053162,
+          "rel_err": 0.27038055658340454,
+          "floor_rel_err": 0.23468369245529175,
+          "norm": 0.00152833410538733
+        },
+        "blocks.2.attention.w_q.weight": {
+          "cosine": 0.982406497001648,
+          "rel_err": 0.19235704839229584,
+          "floor_rel_err": 0.3348836600780487,
+          "norm": 0.01573706604540348
+        },
+        "blocks.2.attention.w_k.weight": {
+          "cosine": 0.9606473445892334,
+          "rel_err": 0.4362397789955139,
+          "floor_rel_err": 0.21624016761779785,
+          "norm": 0.030425816774368286
+        },
+        "blocks.2.attention.w_v.weight": {
+          "cosine": 0.9595470428466797,
+          "rel_err": 0.4674058258533478,
+          "floor_rel_err": 0.1905170977115631,
+          "norm": 0.07144565880298615
+        },
+        "blocks.2.attention.w_out.weight": {
+          "cosine": 0.9697543382644653,
+          "rel_err": 0.2613863945007324,
+          "floor_rel_err": 0.23436518013477325,
+          "norm": 0.06297659128904343
+        },
+        "blocks.2.attention.q_norm.weight": {
+          "cosine": 0.9831916689872742,
+          "rel_err": 0.19584709405899048,
+          "floor_rel_err": 0.1896878331899643,
+          "norm": 0.0010201388504356146
+        },
+        "blocks.2.attention.k_norm.weight": {
+          "cosine": 0.9179256558418274,
+          "rel_err": 0.5176607966423035,
+          "floor_rel_err": 0.1908779740333557,
+          "norm": 0.0010800521122291684
+        },
+        "blocks.2.attention_norm.weight": {
+          "cosine": 0.9693383574485779,
+          "rel_err": 0.2605220377445221,
+          "floor_rel_err": 0.17613054811954498,
+          "norm": 0.0019974042661488056
+        },
+        "blocks.2.feed_forward.w1.weight": {
+          "cosine": 0.975193440914154,
+          "rel_err": 0.2362937182188034,
+          "floor_rel_err": 0.3461746275424957,
+          "norm": 0.03229789435863495
+        },
+        "blocks.2.feed_forward.w2.weight": {
+          "cosine": 0.9748885035514832,
+          "rel_err": 0.2413969337940216,
+          "floor_rel_err": 0.2749462425708771,
+          "norm": 0.044769901782274246
+        },
+        "blocks.2.feed_forward.w3.weight": {
+          "cosine": 0.9733663201332092,
+          "rel_err": 0.24408821761608124,
+          "floor_rel_err": 0.30637040734291077,
+          "norm": 0.034114912152290344
+        },
+        "blocks.2.feed_forward_norm.weight": {
+          "cosine": 0.9744755625724792,
+          "rel_err": 0.24128083884716034,
+          "floor_rel_err": 0.244097501039505,
+          "norm": 0.0011912191985175014
+        },
+        "blocks.3.attention.w_q.weight": {
+          "cosine": 0.9881709814071655,
+          "rel_err": 0.1564769744873047,
+          "floor_rel_err": 0.3581570088863373,
+          "norm": 0.013335168361663818
+        },
+        "blocks.3.attention.w_k.weight": {
+          "cosine": 0.9630671143531799,
+          "rel_err": 0.4011179804801941,
+          "floor_rel_err": 0.23014362156391144,
+          "norm": 0.02490924298763275
+        },
+        "blocks.3.attention.w_v.weight": {
+          "cosine": 0.9628906846046448,
+          "rel_err": 0.4508262276649475,
+          "floor_rel_err": 0.20897236466407776,
+          "norm": 0.05658513307571411
+        },
+        "blocks.3.attention.w_out.weight": {
+          "cosine": 0.9761750102043152,
+          "rel_err": 0.2260390967130661,
+          "floor_rel_err": 0.2595130503177643,
+          "norm": 0.04799370840191841
+        },
+        "blocks.3.attention.q_norm.weight": {
+          "cosine": 0.9888638854026794,
+          "rel_err": 0.15320426225662231,
+          "floor_rel_err": 0.2612023651599884,
+          "norm": 0.0007113125757314265
+        },
+        "blocks.3.attention.k_norm.weight": {
+          "cosine": 0.7762538194656372,
+          "rel_err": 0.6339725255966187,
+          "floor_rel_err": 0.2752871811389923,
+          "norm": 0.0007312934612855315
+        },
+        "blocks.3.attention_norm.weight": {
+          "cosine": 0.9776870608329773,
+          "rel_err": 0.22231847047805786,
+          "floor_rel_err": 0.20883704721927643,
+          "norm": 0.0013689539628103375
+        },
+        "blocks.3.feed_forward.w1.weight": {
+          "cosine": 0.9819392561912537,
+          "rel_err": 0.19865915179252625,
+          "floor_rel_err": 0.3658643960952759,
+          "norm": 0.025907384231686592
+        },
+        "blocks.3.feed_forward.w2.weight": {
+          "cosine": 0.9797030091285706,
+          "rel_err": 0.212675541639328,
+          "floor_rel_err": 0.28801092505455017,
+          "norm": 0.03631505370140076
+        },
+        "blocks.3.feed_forward.w3.weight": {
+          "cosine": 0.9812044501304626,
+          "rel_err": 0.20229969918727875,
+          "floor_rel_err": 0.31483688950538635,
+          "norm": 0.02876746468245983
+        },
+        "blocks.3.feed_forward_norm.weight": {
+          "cosine": 0.9808260202407837,
+          "rel_err": 0.20858457684516907,
+          "floor_rel_err": 0.2437729686498642,
+          "norm": 0.0009893574751913548
+        },
+        "blocks.4.attention.w_q.weight": {
+          "cosine": 0.9848123788833618,
+          "rel_err": 0.17574872076511383,
+          "floor_rel_err": 0.3080712556838989,
+          "norm": 0.012538476847112179
+        },
+        "blocks.4.attention.w_k.weight": {
+          "cosine": 0.9589661955833435,
+          "rel_err": 0.4025472104549408,
+          "floor_rel_err": 0.22675755620002747,
+          "norm": 0.02022796869277954
+        },
+        "blocks.4.attention.w_v.weight": {
+          "cosine": 0.9643964171409607,
+          "rel_err": 0.4325707256793976,
+          "floor_rel_err": 0.22340719401836395,
+          "norm": 0.04380708187818527
+        },
+        "blocks.4.attention.w_out.weight": {
+          "cosine": 0.9785005450248718,
+          "rel_err": 0.20968051254749298,
+          "floor_rel_err": 0.2665625810623169,
+          "norm": 0.039344672113657
+        },
+        "blocks.4.attention.q_norm.weight": {
+          "cosine": 0.9856168627738953,
+          "rel_err": 0.169158473610878,
+          "floor_rel_err": 0.20554977655410767,
+          "norm": 0.0006855655228719115
+        },
+        "blocks.4.attention.k_norm.weight": {
+          "cosine": 0.7459564208984375,
+          "rel_err": 0.671649158000946,
+          "floor_rel_err": 0.19167910516262054,
+          "norm": 0.0007517405319958925
+        },
+        "blocks.4.attention_norm.weight": {
+          "cosine": 0.9749346375465393,
+          "rel_err": 0.22692276537418365,
+          "floor_rel_err": 0.23328818380832672,
+          "norm": 0.0010627210140228271
+        },
+        "blocks.4.feed_forward.w1.weight": {
+          "cosine": 0.9847878813743591,
+          "rel_err": 0.17928558588027954,
+          "floor_rel_err": 0.3894025981426239,
+          "norm": 0.02095424197614193
+        },
+        "blocks.4.feed_forward.w2.weight": {
+          "cosine": 0.983177125453949,
+          "rel_err": 0.18971845507621765,
+          "floor_rel_err": 0.29609057307243347,
+          "norm": 0.031054092571139336
+        },
+        "blocks.4.feed_forward.w3.weight": {
+          "cosine": 0.9837576150894165,
+          "rel_err": 0.18485821783542633,
+          "floor_rel_err": 0.33201363682746887,
+          "norm": 0.0231619980186224
+        },
+        "blocks.4.feed_forward_norm.weight": {
+          "cosine": 0.9828618764877319,
+          "rel_err": 0.18801617622375488,
+          "floor_rel_err": 0.25535884499549866,
+          "norm": 0.000861826294567436
+        },
+        "blocks.5.attention.w_q.weight": {
+          "cosine": 0.9915527105331421,
+          "rel_err": 0.13074927031993866,
+          "floor_rel_err": 0.3414723575115204,
+          "norm": 0.009443230926990509
+        },
+        "blocks.5.attention.w_k.weight": {
+          "cosine": 0.9648391008377075,
+          "rel_err": 0.399640291929245,
+          "floor_rel_err": 0.20968328416347504,
+          "norm": 0.017558619379997253
+        },
+        "blocks.5.attention.w_v.weight": {
+          "cosine": 0.9660031199455261,
+          "rel_err": 0.42379987239837646,
+          "floor_rel_err": 0.24547931551933289,
+          "norm": 0.03224067762494087
+        },
+        "blocks.5.attention.w_out.weight": {
+          "cosine": 0.9812007546424866,
+          "rel_err": 0.1948239654302597,
+          "floor_rel_err": 0.25333184003829956,
+          "norm": 0.03467297926545143
+        },
+        "blocks.5.attention.q_norm.weight": {
+          "cosine": 0.9889711737632751,
+          "rel_err": 0.15183010697364807,
+          "floor_rel_err": 0.2511862516403198,
+          "norm": 0.00042223569471389055
+        },
+        "blocks.5.attention.k_norm.weight": {
+          "cosine": 0.6748337149620056,
+          "rel_err": 0.7500120997428894,
+          "floor_rel_err": 0.23001159727573395,
+          "norm": 0.0004461466451175511
+        },
+        "blocks.5.attention_norm.weight": {
+          "cosine": 0.9806346893310547,
+          "rel_err": 0.1972029209136963,
+          "floor_rel_err": 0.18199791014194489,
+          "norm": 0.0012054805411025882
+        },
+        "blocks.5.feed_forward.w1.weight": {
+          "cosine": 0.9872070550918579,
+          "rel_err": 0.16380617022514343,
+          "floor_rel_err": 0.39820271730422974,
+          "norm": 0.018100818619132042
+        },
+        "blocks.5.feed_forward.w2.weight": {
+          "cosine": 0.9857391119003296,
+          "rel_err": 0.1741863191127777,
+          "floor_rel_err": 0.29669320583343506,
+          "norm": 0.028044525533914566
+        },
+        "blocks.5.feed_forward.w3.weight": {
+          "cosine": 0.9868205189704895,
+          "rel_err": 0.16632431745529175,
+          "floor_rel_err": 0.3346286416053772,
+          "norm": 0.020408648997545242
+        },
+        "blocks.5.feed_forward_norm.weight": {
+          "cosine": 0.9864616990089417,
+          "rel_err": 0.16808104515075684,
+          "floor_rel_err": 0.2434624284505844,
+          "norm": 0.0008334399899467826
+        },
+        "blocks.6.attention.w_q.weight": {
+          "cosine": 0.9948012828826904,
+          "rel_err": 0.10296138375997543,
+          "floor_rel_err": 0.27967414259910583,
+          "norm": 0.01004792656749487
+        },
+        "blocks.6.attention.w_k.weight": {
+          "cosine": 0.9605944156646729,
+          "rel_err": 0.40001052618026733,
+          "floor_rel_err": 0.18391206860542297,
+          "norm": 0.016529429703950882
+        },
+        "blocks.6.attention.w_v.weight": {
+          "cosine": 0.9728446006774902,
+          "rel_err": 0.4305034279823303,
+          "floor_rel_err": 0.22865772247314453,
+          "norm": 0.03067183680832386
+        },
+        "blocks.6.attention.w_out.weight": {
+          "cosine": 0.9847730398178101,
+          "rel_err": 0.174723282456398,
+          "floor_rel_err": 0.2577248811721802,
+          "norm": 0.030201105400919914
+        },
+        "blocks.6.attention.q_norm.weight": {
+          "cosine": 0.9959105253219604,
+          "rel_err": 0.09076638519763947,
+          "floor_rel_err": 0.17264266312122345,
+          "norm": 0.00049896928248927
+        },
+        "blocks.6.attention.k_norm.weight": {
+          "cosine": 0.7542927265167236,
+          "rel_err": 0.6576104760169983,
+          "floor_rel_err": 0.18098193407058716,
+          "norm": 0.0005194039549678564
+        },
+        "blocks.6.attention_norm.weight": {
+          "cosine": 0.984148383140564,
+          "rel_err": 0.1778339445590973,
+          "floor_rel_err": 0.20790347456932068,
+          "norm": 0.0009546980727463961
+        },
+        "blocks.6.feed_forward.w1.weight": {
+          "cosine": 0.9900903105735779,
+          "rel_err": 0.14384350180625916,
+          "floor_rel_err": 0.3958388566970825,
+          "norm": 0.016694851219654083
+        },
+        "blocks.6.feed_forward.w2.weight": {
+          "cosine": 0.9884978532791138,
+          "rel_err": 0.15530981123447418,
+          "floor_rel_err": 0.30397728085517883,
+          "norm": 0.02565339021384716
+        },
+        "blocks.6.feed_forward.w3.weight": {
+          "cosine": 0.9895210862159729,
+          "rel_err": 0.1479443609714508,
+          "floor_rel_err": 0.33234283328056335,
+          "norm": 0.018960515037178993
+        },
+        "blocks.6.feed_forward_norm.weight": {
+          "cosine": 0.9870909452438354,
+          "rel_err": 0.16104060411453247,
+          "floor_rel_err": 0.2620716392993927,
+          "norm": 0.0007435328443534672
+        },
+        "blocks.7.attention.w_q.weight": {
+          "cosine": 0.9925709366798401,
+          "rel_err": 0.12424442917108536,
+          "floor_rel_err": 0.2791605293750763,
+          "norm": 0.009808293543756008
+        },
+        "blocks.7.attention.w_k.weight": {
+          "cosine": 0.9644366502761841,
+          "rel_err": 0.41043519973754883,
+          "floor_rel_err": 0.17646516859531403,
+          "norm": 0.017381368204951286
+        },
+        "blocks.7.attention.w_v.weight": {
+          "cosine": 0.9767524600028992,
+          "rel_err": 0.41082072257995605,
+          "floor_rel_err": 0.23786935210227966,
+          "norm": 0.029562031850218773
+        },
+        "blocks.7.attention.w_out.weight": {
+          "cosine": 0.9889805316925049,
+          "rel_err": 0.14827889204025269,
+          "floor_rel_err": 0.2839130759239197,
+          "norm": 0.02686740644276142
+        },
+        "blocks.7.attention.q_norm.weight": {
+          "cosine": 0.9925369024276733,
+          "rel_err": 0.13176743686199188,
+          "floor_rel_err": 0.20424973964691162,
+          "norm": 0.00047147212899290025
+        },
+        "blocks.7.attention.k_norm.weight": {
+          "cosine": 0.7761290669441223,
+          "rel_err": 0.6306913495063782,
+          "floor_rel_err": 0.18856197595596313,
+          "norm": 0.0005388769786804914
+        },
+        "blocks.7.attention_norm.weight": {
+          "cosine": 0.9883885979652405,
+          "rel_err": 0.15196511149406433,
+          "floor_rel_err": 0.247160866856575,
+          "norm": 0.0007919921190477908
+        },
+        "blocks.7.feed_forward.w1.weight": {
+          "cosine": 0.9926080107688904,
+          "rel_err": 0.12391496449708939,
+          "floor_rel_err": 0.4120875597000122,
+          "norm": 0.014855990186333656
+        },
+        "blocks.7.feed_forward.w2.weight": {
+          "cosine": 0.9914150238037109,
+          "rel_err": 0.13357548415660858,
+          "floor_rel_err": 0.3103833794593811,
+          "norm": 0.023615360260009766
+        },
+        "blocks.7.feed_forward.w3.weight": {
+          "cosine": 0.9920830726623535,
+          "rel_err": 0.12830597162246704,
+          "floor_rel_err": 0.34221112728118896,
+          "norm": 0.016985973343253136
+        },
+        "blocks.7.feed_forward_norm.weight": {
+          "cosine": 0.990291178226471,
+          "rel_err": 0.13906529545783997,
+          "floor_rel_err": 0.26791226863861084,
+          "norm": 0.0007079464267008007
+        },
+        "blocks.8.attention.w_q.weight": {
+          "cosine": 0.9972413182258606,
+          "rel_err": 0.07722672820091248,
+          "floor_rel_err": 0.28675732016563416,
+          "norm": 0.007569536101073027
+        },
+        "blocks.8.attention.w_k.weight": {
+          "cosine": 0.9193540811538696,
+          "rel_err": 0.520227313041687,
+          "floor_rel_err": 0.20026864111423492,
+          "norm": 0.011391493491828442
+        },
+        "blocks.8.attention.w_v.weight": {
+          "cosine": 0.9763385057449341,
+          "rel_err": 0.4175828993320465,
+          "floor_rel_err": 0.2589541971683502,
+          "norm": 0.023152867332100868
+        },
+        "blocks.8.attention.w_out.weight": {
+          "cosine": 0.9911855459213257,
+          "rel_err": 0.13283415138721466,
+          "floor_rel_err": 0.259223610162735,
+          "norm": 0.025845967233181
+        },
+        "blocks.8.attention.q_norm.weight": {
+          "cosine": 0.9975405931472778,
+          "rel_err": 0.0822516605257988,
+          "floor_rel_err": 0.18992774188518524,
+          "norm": 0.0003337909874971956
+        },
+        "blocks.8.attention.k_norm.weight": {
+          "cosine": 0.40489959716796875,
+          "rel_err": 0.9499687552452087,
+          "floor_rel_err": 0.19671137630939484,
+          "norm": 0.00034049164969474077
+        },
+        "blocks.8.attention_norm.weight": {
+          "cosine": 0.9878203272819519,
+          "rel_err": 0.15748727321624756,
+          "floor_rel_err": 0.19872525334358215,
+          "norm": 0.0008912003831937909
+        },
+        "blocks.8.feed_forward.w1.weight": {
+          "cosine": 0.9945860505104065,
+          "rel_err": 0.10653910785913467,
+          "floor_rel_err": 0.41003796458244324,
+          "norm": 0.014317400753498077
+        },
+        "blocks.8.feed_forward.w2.weight": {
+          "cosine": 0.9934523701667786,
+          "rel_err": 0.11673283576965332,
+          "floor_rel_err": 0.318450391292572,
+          "norm": 0.021929139271378517
+        },
+        "blocks.8.feed_forward.w3.weight": {
+          "cosine": 0.9942237138748169,
+          "rel_err": 0.11003731191158295,
+          "floor_rel_err": 0.33697280287742615,
+          "norm": 0.01650485396385193
+        },
+        "blocks.8.feed_forward_norm.weight": {
+          "cosine": 0.9930567741394043,
+          "rel_err": 0.11766345053911209,
+          "floor_rel_err": 0.25696077942848206,
+          "norm": 0.0006884322501718998
+        },
+        "blocks.9.attention.w_q.weight": {
+          "cosine": 0.995633602142334,
+          "rel_err": 0.09370924532413483,
+          "floor_rel_err": 0.27245163917541504,
+          "norm": 0.00634792959317565
+        },
+        "blocks.9.attention.w_k.weight": {
+          "cosine": 0.9738848805427551,
+          "rel_err": 0.41571730375289917,
+          "floor_rel_err": 0.20743905007839203,
+          "norm": 0.0078439861536026
+        },
+        "blocks.9.attention.w_v.weight": {
+          "cosine": 0.9841706156730652,
+          "rel_err": 0.4107712209224701,
+          "floor_rel_err": 0.24766577780246735,
+          "norm": 0.01818920113146305
+        },
+        "blocks.9.attention.w_out.weight": {
+          "cosine": 0.9927881360054016,
+          "rel_err": 0.12040025740861893,
+          "floor_rel_err": 0.22802650928497314,
+          "norm": 0.022903766483068466
+        },
+        "blocks.9.attention.q_norm.weight": {
+          "cosine": 0.9953905344009399,
+          "rel_err": 0.10028719902038574,
+          "floor_rel_err": 0.18670327961444855,
+          "norm": 0.00026066257851198316
+        },
+        "blocks.9.attention.k_norm.weight": {
+          "cosine": 0.9289441704750061,
+          "rel_err": 0.49100199341773987,
+          "floor_rel_err": 0.18967673182487488,
+          "norm": 0.0002711279084905982
+        },
+        "blocks.9.attention_norm.weight": {
+          "cosine": 0.9927037954330444,
+          "rel_err": 0.12122869491577148,
+          "floor_rel_err": 0.1599176973104477,
+          "norm": 0.0010888234246522188
+        },
+        "blocks.9.feed_forward.w1.weight": {
+          "cosine": 0.9957138299942017,
+          "rel_err": 0.09554202854633331,
+          "floor_rel_err": 0.40225034952163696,
+          "norm": 0.013647962361574173
+        },
+        "blocks.9.feed_forward.w2.weight": {
+          "cosine": 0.9949229955673218,
+          "rel_err": 0.1034827008843422,
+          "floor_rel_err": 0.3174780607223511,
+          "norm": 0.021002691239118576
+        },
+        "blocks.9.feed_forward.w3.weight": {
+          "cosine": 0.9956205487251282,
+          "rel_err": 0.09650230407714844,
+          "floor_rel_err": 0.3300793766975403,
+          "norm": 0.01568661257624626
+        },
+        "blocks.9.feed_forward_norm.weight": {
+          "cosine": 0.9944952726364136,
+          "rel_err": 0.1048048809170723,
+          "floor_rel_err": 0.25094690918922424,
+          "norm": 0.0006774706998839974
+        },
+        "blocks.10.attention.w_q.weight": {
+          "cosine": 0.9962909817695618,
+          "rel_err": 0.08757097274065018,
+          "floor_rel_err": 0.3663727641105652,
+          "norm": 0.006261773873120546
+        },
+        "blocks.10.attention.w_k.weight": {
+          "cosine": 0.9701336622238159,
+          "rel_err": 0.4330078959465027,
+          "floor_rel_err": 0.20679646730422974,
+          "norm": 0.011206687428057194
+        },
+        "blocks.10.attention.w_v.weight": {
+          "cosine": 0.9826256036758423,
+          "rel_err": 0.393879234790802,
+          "floor_rel_err": 0.263330340385437,
+          "norm": 0.01976701244711876
+        },
+        "blocks.10.attention.w_out.weight": {
+          "cosine": 0.9955630302429199,
+          "rel_err": 0.09459653496742249,
+          "floor_rel_err": 0.2564986050128937,
+          "norm": 0.022858336567878723
+        },
+        "blocks.10.attention.q_norm.weight": {
+          "cosine": 0.9973084330558777,
+          "rel_err": 0.07332299649715424,
+          "floor_rel_err": 0.20526087284088135,
+          "norm": 0.0003062316100113094
+        },
+        "blocks.10.attention.k_norm.weight": {
+          "cosine": 0.8536461591720581,
+          "rel_err": 0.5763610601425171,
+          "floor_rel_err": 0.18229873478412628,
+          "norm": 0.0003417493135202676
+        },
+        "blocks.10.attention_norm.weight": {
+          "cosine": 0.9955615997314453,
+          "rel_err": 0.09421592950820923,
+          "floor_rel_err": 0.19060108065605164,
+          "norm": 0.0009115858701989055
+        },
+        "blocks.10.feed_forward.w1.weight": {
+          "cosine": 0.9968697428703308,
+          "rel_err": 0.08274596929550171,
+          "floor_rel_err": 0.40988314151763916,
+          "norm": 0.012731657363474369
+        },
+        "blocks.10.feed_forward.w2.weight": {
+          "cosine": 0.9965704083442688,
+          "rel_err": 0.08626852929592133,
+          "floor_rel_err": 0.3076443672180176,
+          "norm": 0.02071623131632805
+        },
+        "blocks.10.feed_forward.w3.weight": {
+          "cosine": 0.9969062209129333,
+          "rel_err": 0.08238485455513,
+          "floor_rel_err": 0.335016667842865,
+          "norm": 0.014608892612159252
+        },
+        "blocks.10.feed_forward_norm.weight": {
+          "cosine": 0.9963968992233276,
+          "rel_err": 0.0849265605211258,
+          "floor_rel_err": 0.24585013091564178,
+          "norm": 0.0006869001663289964
+        },
+        "blocks.11.attention.w_q.weight": {
+          "cosine": 0.9988396167755127,
+          "rel_err": 0.049338895827531815,
+          "floor_rel_err": 0.26819494366645813,
+          "norm": 0.0050469678826630116
+        },
+        "blocks.11.attention.w_k.weight": {
+          "cosine": 0.958779513835907,
+          "rel_err": 0.4801533818244934,
+          "floor_rel_err": 0.1667652428150177,
+          "norm": 0.008496451191604137
+        },
+        "blocks.11.attention.w_v.weight": {
+          "cosine": 0.9848020672798157,
+          "rel_err": 0.39625370502471924,
+          "floor_rel_err": 0.23229192197322845,
+          "norm": 0.01703254133462906
+        },
+        "blocks.11.attention.w_out.weight": {
+          "cosine": 0.9969536066055298,
+          "rel_err": 0.07921804487705231,
+          "floor_rel_err": 0.22379106283187866,
+          "norm": 0.021690644323825836
+        },
+        "blocks.11.attention.q_norm.weight": {
+          "cosine": 0.9993234276771545,
+          "rel_err": 0.03854129835963249,
+          "floor_rel_err": 0.17131772637367249,
+          "norm": 0.0002803651150316
+        },
+        "blocks.11.attention.k_norm.weight": {
+          "cosine": 0.8023602366447449,
+          "rel_err": 0.6324296593666077,
+          "floor_rel_err": 0.1578594595193863,
+          "norm": 0.00029645441100001335
+        },
+        "blocks.11.attention_norm.weight": {
+          "cosine": 0.9960377812385559,
+          "rel_err": 0.0918479710817337,
+          "floor_rel_err": 0.18238160014152527,
+          "norm": 0.0009492032113485038
+        },
+        "blocks.11.feed_forward.w1.weight": {
+          "cosine": 0.9981385469436646,
+          "rel_err": 0.06537705659866333,
+          "floor_rel_err": 0.4116138815879822,
+          "norm": 0.011893185786902905
+        },
+        "blocks.11.feed_forward.w2.weight": {
+          "cosine": 0.9978905916213989,
+          "rel_err": 0.06977427750825882,
+          "floor_rel_err": 0.29784727096557617,
+          "norm": 0.020380888134241104
+        },
+        "blocks.11.feed_forward.w3.weight": {
+          "cosine": 0.9981338977813721,
+          "rel_err": 0.06648018956184387,
+          "floor_rel_err": 0.34672313928604126,
+          "norm": 0.013384702615439892
+        },
+        "blocks.11.feed_forward_norm.weight": {
+          "cosine": 0.9978897571563721,
+          "rel_err": 0.06506018340587616,
+          "floor_rel_err": 0.22394460439682007,
+          "norm": 0.0007737381383776665
+        },
+        "blocks.12.attention.w_q.weight": {
+          "cosine": 0.9991447329521179,
+          "rel_err": 0.04341457784175873,
+          "floor_rel_err": 0.31177133321762085,
+          "norm": 0.0036501875147223473
+        },
+        "blocks.12.attention.w_k.weight": {
+          "cosine": 0.9530990123748779,
+          "rel_err": 0.4875473380088806,
+          "floor_rel_err": 0.2192784547805786,
+          "norm": 0.005795959383249283
+        },
+        "blocks.12.attention.w_v.weight": {
+          "cosine": 0.9851585030555725,
+          "rel_err": 0.42028528451919556,
+          "floor_rel_err": 0.2380385398864746,
+          "norm": 0.014858968555927277
+        },
+        "blocks.12.attention.w_out.weight": {
+          "cosine": 0.9982047080993652,
+          "rel_err": 0.061400070786476135,
+          "floor_rel_err": 0.2137117087841034,
+          "norm": 0.020478446036577225
+        },
+        "blocks.12.attention.q_norm.weight": {
+          "cosine": 0.9994614124298096,
+          "rel_err": 0.0337713360786438,
+          "floor_rel_err": 0.20786359906196594,
+          "norm": 0.00019298218830954283
+        },
+        "blocks.12.attention.k_norm.weight": {
+          "cosine": 0.900059163570404,
+          "rel_err": 0.49644944071769714,
+          "floor_rel_err": 0.17784647643566132,
+          "norm": 0.00022028785315342247
+        },
+        "blocks.12.attention_norm.weight": {
+          "cosine": 0.9979797601699829,
+          "rel_err": 0.06497520953416824,
+          "floor_rel_err": 0.15623800456523895,
+          "norm": 0.0010464516235515475
+        },
+        "blocks.12.feed_forward.w1.weight": {
+          "cosine": 0.9987309575080872,
+          "rel_err": 0.055183954536914825,
+          "floor_rel_err": 0.4178832471370697,
+          "norm": 0.010421634651720524
+        },
+        "blocks.12.feed_forward.w2.weight": {
+          "cosine": 0.9988177418708801,
+          "rel_err": 0.05605336278676987,
+          "floor_rel_err": 0.2765581011772156,
+          "norm": 0.020401259884238243
+        },
+        "blocks.12.feed_forward.w3.weight": {
+          "cosine": 0.998752236366272,
+          "rel_err": 0.05595358461141586,
+          "floor_rel_err": 0.3581021726131439,
+          "norm": 0.011458679102361202
+        },
+        "blocks.12.feed_forward_norm.weight": {
+          "cosine": 0.9985533356666565,
+          "rel_err": 0.05413178354501724,
+          "floor_rel_err": 0.19617412984371185,
+          "norm": 0.0008279149769805372
+        },
+        "blocks.13.attention.w_q.weight": {
+          "cosine": 0.9997404217720032,
+          "rel_err": 0.025633227080106735,
+          "floor_rel_err": 0.26209768652915955,
+          "norm": 0.005159985274076462
+        },
+        "blocks.13.attention.w_k.weight": {
+          "cosine": 0.9351505637168884,
+          "rel_err": 0.55072021484375,
+          "floor_rel_err": 0.15577371418476105,
+          "norm": 0.01029249932616949
+        },
+        "blocks.13.attention.w_v.weight": {
+          "cosine": 0.9812559485435486,
+          "rel_err": 0.40982332825660706,
+          "floor_rel_err": 0.22037114202976227,
+          "norm": 0.015242429450154305
+        },
+        "blocks.13.attention.w_out.weight": {
+          "cosine": 0.9992762207984924,
+          "rel_err": 0.039705902338027954,
+          "floor_rel_err": 0.20326001942157745,
+          "norm": 0.02114611305296421
+        },
+        "blocks.13.attention.q_norm.weight": {
+          "cosine": 0.9998906850814819,
+          "rel_err": 0.017381886020302773,
+          "floor_rel_err": 0.17244866490364075,
+          "norm": 0.00038154152571223676
+        },
+        "blocks.13.attention.k_norm.weight": {
+          "cosine": 0.552496075630188,
+          "rel_err": 0.8464205265045166,
+          "floor_rel_err": 0.16354580223560333,
+          "norm": 0.0003965999057982117
+        },
+        "blocks.13.attention_norm.weight": {
+          "cosine": 0.9992683529853821,
+          "rel_err": 0.03888897970318794,
+          "floor_rel_err": 0.15929199755191803,
+          "norm": 0.0010784257901832461
+        },
+        "blocks.13.feed_forward.w1.weight": {
+          "cosine": 0.9996297359466553,
+          "rel_err": 0.03669055178761482,
+          "floor_rel_err": 0.4066392183303833,
+          "norm": 0.00972057320177555
+        },
+        "blocks.13.feed_forward.w2.weight": {
+          "cosine": 0.9998306035995483,
+          "rel_err": 0.036443039774894714,
+          "floor_rel_err": 0.2500155568122864,
+          "norm": 0.021149812266230583
+        },
+        "blocks.13.feed_forward.w3.weight": {
+          "cosine": 0.9996415972709656,
+          "rel_err": 0.037661079317331314,
+          "floor_rel_err": 0.35653573274612427,
+          "norm": 0.010279325768351555
+        },
+        "blocks.13.feed_forward_norm.weight": {
+          "cosine": 0.9994686245918274,
+          "rel_err": 0.03287656605243683,
+          "floor_rel_err": 0.16913844645023346,
+          "norm": 0.0009655978064984083
+        },
+        "blocks.14.attention.w_q.weight": {
+          "cosine": 0.9999474287033081,
+          "rel_err": 0.015555153600871563,
+          "floor_rel_err": 0.31670844554901123,
+          "norm": 0.002743018791079521
+        },
+        "blocks.14.attention.w_k.weight": {
+          "cosine": 0.9507017135620117,
+          "rel_err": 0.4770408570766449,
+          "floor_rel_err": 0.22104395925998688,
+          "norm": 0.006032747682183981
+        },
+        "blocks.14.attention.w_v.weight": {
+          "cosine": 0.9817531704902649,
+          "rel_err": 0.414084792137146,
+          "floor_rel_err": 0.2150561362504959,
+          "norm": 0.013007069006562233
+        },
+        "blocks.14.attention.w_out.weight": {
+          "cosine": 0.9997754693031311,
+          "rel_err": 0.023786168545484543,
+          "floor_rel_err": 0.18814776837825775,
+          "norm": 0.020253801718354225
+        },
+        "blocks.14.attention.q_norm.weight": {
+          "cosine": 0.9999368190765381,
+          "rel_err": 0.011917446739971638,
+          "floor_rel_err": 0.24658094346523285,
+          "norm": 0.0001878521143225953
+        },
+        "blocks.14.attention.k_norm.weight": {
+          "cosine": 0.7382433414459229,
+          "rel_err": 0.6754287481307983,
+          "floor_rel_err": 0.2616463601589203,
+          "norm": 0.00020199785649310797
+        },
+        "blocks.14.attention_norm.weight": {
+          "cosine": 0.9997564554214478,
+          "rel_err": 0.023090343922376633,
+          "floor_rel_err": 0.143487811088562,
+          "norm": 0.0011187680065631866
+        },
+        "blocks.14.feed_forward.w1.weight": {
+          "cosine": 0.9999252557754517,
+          "rel_err": 0.02705535665154457,
+          "floor_rel_err": 0.40474382042884827,
+          "norm": 0.007620071526616812
+        },
+        "blocks.14.feed_forward.w2.weight": {
+          "cosine": 1.0003247261047363,
+          "rel_err": 0.023396169766783714,
+          "floor_rel_err": 0.22868137061595917,
+          "norm": 0.019511781632900238
+        },
+        "blocks.14.feed_forward.w3.weight": {
+          "cosine": 0.9999686479568481,
+          "rel_err": 0.027988389134407043,
+          "floor_rel_err": 0.3605667054653168,
+          "norm": 0.007779680658131838
+        },
+        "blocks.14.feed_forward_norm.weight": {
+          "cosine": 0.9997503161430359,
+          "rel_err": 0.022738691419363022,
+          "floor_rel_err": 0.1641504466533661,
+          "norm": 0.0010479867924004793
+        },
+        "blocks.15.attention.w_q.weight": {
+          "cosine": 1.0001049041748047,
+          "rel_err": 0.001008855178952217,
+          "floor_rel_err": 0.28156259655952454,
+          "norm": 0.0031235869973897934
+        },
+        "blocks.15.attention.w_k.weight": {
+          "cosine": 0.9602066874504089,
+          "rel_err": 0.450622022151947,
+          "floor_rel_err": 0.1827709972858429,
+          "norm": 0.005976840853691101
+        },
+        "blocks.15.attention.w_v.weight": {
+          "cosine": 0.9824501872062683,
+          "rel_err": 0.4352031946182251,
+          "floor_rel_err": 0.21034441888332367,
+          "norm": 0.011758478358387947
+        },
+        "blocks.15.attention.w_out.weight": {
+          "cosine": 1.0000524520874023,
+          "rel_err": 0.0007464294321835041,
+          "floor_rel_err": 0.18414944410324097,
+          "norm": 0.019607799127697945
+        },
+        "blocks.15.attention.q_norm.weight": {
+          "cosine": 1.0,
+          "rel_err": 0.0003725977148860693,
+          "floor_rel_err": 0.16999828815460205,
+          "norm": 0.000268125586444512
+        },
+        "blocks.15.attention.k_norm.weight": {
+          "cosine": 0.5096909999847412,
+          "rel_err": 0.8840681910514832,
+          "floor_rel_err": 0.20169185101985931,
+          "norm": 0.00022854251437820494
+        },
+        "blocks.15.attention_norm.weight": {
+          "cosine": 1.0000001192092896,
+          "rel_err": 0.0003476243291515857,
+          "floor_rel_err": 0.14471885561943054,
+          "norm": 0.0011827456764876842
+        },
+        "blocks.15.feed_forward.w1.weight": {
+          "cosine": 1.0004159212112427,
+          "rel_err": 0.0006085936329327524,
+          "floor_rel_err": 0.3463677167892456,
+          "norm": 0.006888276431709528
+        },
+        "blocks.15.feed_forward.w2.weight": {
+          "cosine": 1.0007572174072266,
+          "rel_err": 0.0006811807979829609,
+          "floor_rel_err": 0.197477787733078,
+          "norm": 0.02008829079568386
+        },
+        "blocks.15.feed_forward.w3.weight": {
+          "cosine": 1.0005489587783813,
+          "rel_err": 0.0005776688922196627,
+          "floor_rel_err": 0.32627809047698975,
+          "norm": 0.006500610150396824
+        },
+        "blocks.15.feed_forward_norm.weight": {
+          "cosine": 1.0,
+          "rel_err": 0.0003095184511039406,
+          "floor_rel_err": 0.14984673261642456,
+          "norm": 0.001169888535514474
+        },
+        "lm_head.norm.weight": {
+          "cosine": 1.0000001192092896,
+          "rel_err": 0.00028693737112917006,
+          "floor_rel_err": 0.1290716826915741,
+          "norm": 0.011021503247320652
+        },
+        "lm_head.w_out.weight": {
+          "cosine": 1.0056096315383911,
+          "rel_err": 0.0005285901133902371,
+          "floor_rel_err": 0.22017307579517365,
+          "norm": 0.29595521092414856
+        }
+      },
+      "ce_abs_diff": 1.9073486328125e-06,
+      "rel_err_over_floor": 1.500110401170741,
+      "gate": {
+        "ce_matches": true,
+        "finite": true,
+        "under_half_floor": false,
+        "pass": false
+      }
+    },
+    "625": {
+      "batch": 625,
+      "floor_batch": 626,
+      "info": {
+        "reg": {
+          "train/CE loss": 2.7909860610961914,
+          "train/CE loss (all tokens)": 3.1902668476104736,
+          "train/selected token fraction": 0.599609375,
+          "train/Z loss": 0.002161699114367366,
+          "seconds": 85.65138125419617,
+          "max_memory_reserved_gib": 25.6640625,
+          "finite": true
+        },
+        "opt": {
+          "train/CE loss": 2.7909865379333496,
+          "train/CE loss (all tokens)": 3.190267562866211,
+          "train/selected token fraction": 0.599609375,
+          "train/Z loss": 0.002161698415875435,
+          "seconds": 62.018152475357056,
+          "max_memory_reserved_gib": 37.181640625,
+          "finite": true,
+          "centrifuge": {
+            "backwards": 128,
+            "kept_row_fraction": 0.599609375,
+            "block_backwards": 2048,
+            "head_backwards": 128,
+            "triton_attention_calls": 2048,
+            "checked": false,
+            "max_attention_kernel_rel_err": 0.0
+          }
+        },
+        "floor": {
+          "train/CE loss": 2.80427885055542,
+          "train/CE loss (all tokens)": 3.2065317630767822,
+          "train/selected token fraction": 0.599609375,
+          "train/Z loss": 0.0021560480818152428,
+          "seconds": 85.27854681015015,
+          "max_memory_reserved_gib": 25.6640625,
+          "finite": true
+        }
+      },
+      "opt_vs_reg": {
+        "cosine": 0.9351586493316716,
+        "rel_err": 0.3829043972533643,
+        "norm_a": 0.22504512018353742,
+        "norm_b": 0.2849497263117295
+      },
+      "floor_vs_reg": {
+        "cosine": 0.9594410107413267,
+        "rel_err": 0.2864622279818915,
+        "norm_a": 0.2878875778330582,
+        "norm_b": 0.2849497263117295
+      },
+      "by_kind": {
+        "attention.k_norm.weight": {
+          "rel_err": 1.0288921895286782,
+          "floor_rel_err": 0.2568298758118156,
+          "ratio": 4.006123455366884
+        },
+        "attention.q_norm.weight": {
+          "rel_err": 0.3157453954825473,
+          "floor_rel_err": 0.28174609459894345,
+          "ratio": 1.120673548046871
+        },
+        "attention.w_k.weight": {
+          "rel_err": 0.5203500662351328,
+          "floor_rel_err": 0.3671325429650706,
+          "ratio": 1.417335717592977
+        },
+        "attention.w_out.weight": {
+          "rel_err": 0.36587902347994233,
+          "floor_rel_err": 0.2627433002013241,
+          "ratio": 1.3925341700419827
+        },
+        "attention.w_q.weight": {
+          "rel_err": 0.32717983122579186,
+          "floor_rel_err": 0.39648618385600776,
+          "ratio": 0.8251985681917585
+        },
+        "attention.w_v.weight": {
+          "rel_err": 0.5314618142643478,
+          "floor_rel_err": 0.21377687287078503,
+          "ratio": 2.486058511041948
+        },
+        "attention_norm.weight": {
+          "rel_err": 0.35319574572925777,
+          "floor_rel_err": 0.17828462034301265,
+          "ratio": 1.9810780371841548
+        },
+        "embeddings.weight": {
+          "rel_err": 0.5999248531163162,
+          "floor_rel_err": 0.3004145685777219,
+          "ratio": 1.9969898795407661
+        },
+        "feed_forward.w1.weight": {
+          "rel_err": 0.33203882280702784,
+          "floor_rel_err": 0.5054483021534355,
+          "ratio": 0.6569194542595042
+        },
+        "feed_forward.w2.weight": {
+          "rel_err": 0.3450801368687102,
+          "floor_rel_err": 0.38888063863091943,
+          "ratio": 0.8873677488382763
+        },
+        "feed_forward.w3.weight": {
+          "rel_err": 0.3219719251641964,
+          "floor_rel_err": 0.39833271053331165,
+          "ratio": 0.8082989838648229
+        },
+        "feed_forward_norm.weight": {
+          "rel_err": 0.3820767195337492,
+          "floor_rel_err": 0.25942428423736047,
+          "ratio": 1.4727870239941292
+        },
+        "lm_head.norm.weight": {
+          "rel_err": 0.0003606237310071566,
+          "floor_rel_err": 0.1726330043799581,
+          "ratio": 0.002088961680892946
+        },
+        "lm_head.w_out.weight": {
+          "rel_err": 0.0004893605197796183,
+          "floor_rel_err": 0.19578423523431773,
+          "ratio": 0.002499488884761042
+        }
+      },
+      "by_depth": {
+        "-1": {
+          "rel_err": 0.2802384922017484,
+          "floor_rel_err": 0.22283573882117488,
+          "ratio": 1.2576011984623303
+        },
+        "0": {
+          "rel_err": 0.4518725461362217,
+          "floor_rel_err": 0.3149418353359156,
+          "ratio": 1.4347809513914098
+        },
+        "1": {
+          "rel_err": 0.46803393080379396,
+          "floor_rel_err": 0.29521183506143406,
+          "ratio": 1.585417233378856
+        },
+        "10": {
+          "rel_err": 0.23146419159343523,
+          "floor_rel_err": 0.398871298823767,
+          "ratio": 0.5802979363920162
+        },
+        "11": {
+          "rel_err": 0.24321573393495752,
+          "floor_rel_err": 0.3975124256029152,
+          "ratio": 0.611844355723138
+        },
+        "12": {
+          "rel_err": 0.21532759135270857,
+          "floor_rel_err": 0.4020707939259396,
+          "ratio": 0.5355464624778774
+        },
+        "13": {
+          "rel_err": 0.16484986930691534,
+          "floor_rel_err": 0.37744464076796874,
+          "ratio": 0.43675244393854185
+        },
+        "14": {
+          "rel_err": 0.12040974115547007,
+          "floor_rel_err": 0.3451379540917859,
+          "ratio": 0.3488742392076889
+        },
+        "15": {
+          "rel_err": 0.11191673468084225,
+          "floor_rel_err": 0.2733250472893489,
+          "ratio": 0.40946388115818866
+        },
+        "2": {
+          "rel_err": 0.4757839774830836,
+          "floor_rel_err": 0.3029407050838023,
+          "ratio": 1.570551495717513
+        },
+        "3": {
+          "rel_err": 0.45642470999034185,
+          "floor_rel_err": 0.30757745625906524,
+          "ratio": 1.483934211374406
+        },
+        "4": {
+          "rel_err": 0.43121761403267816,
+          "floor_rel_err": 0.31067854423595365,
+          "ratio": 1.387986463929024
+        },
+        "5": {
+          "rel_err": 0.39720455948695743,
+          "floor_rel_err": 0.31780630818124256,
+          "ratio": 1.249832206793185
+        },
+        "6": {
+          "rel_err": 0.38912997384902115,
+          "floor_rel_err": 0.30623592781221054,
+          "ratio": 1.270686874100686
+        },
+        "7": {
+          "rel_err": 0.3696863703637376,
+          "floor_rel_err": 0.32720574791422813,
+          "ratio": 1.129828472514013
+        },
+        "8": {
+          "rel_err": 0.36182138391274704,
+          "floor_rel_err": 0.30944868202888925,
+          "ratio": 1.1692451929039676
+        },
+        "9": {
+          "rel_err": 0.3094689116133648,
+          "floor_rel_err": 0.34296802808136634,
+          "ratio": 0.9023258329489123
+        }
+      },
+      "per_tensor": {
+        "embeddings.weight": {
+          "cosine": 0.9436383843421936,
+          "rel_err": 0.6005731225013733,
+          "floor_rel_err": 0.2972002625465393,
+          "norm": 0.077018603682518
+        },
+        "blocks.0.attention.w_q.weight": {
+          "cosine": 0.9705157279968262,
+          "rel_err": 0.3486621379852295,
+          "floor_rel_err": 0.3486500382423401,
+          "norm": 0.04025689885020256
+        },
+        "blocks.0.attention.w_k.weight": {
+          "cosine": 0.9626668095588684,
+          "rel_err": 0.6046758890151978,
+          "floor_rel_err": 0.25818872451782227,
+          "norm": 0.026042291894555092
+        },
+        "blocks.0.attention.w_v.weight": {
+          "cosine": 0.9319177865982056,
+          "rel_err": 0.6143466234207153,
+          "floor_rel_err": 0.2576483488082886,
+          "norm": 0.04525414854288101
+        },
+        "blocks.0.attention.w_out.weight": {
+          "cosine": 0.9494730234146118,
+          "rel_err": 0.3876844644546509,
+          "floor_rel_err": 0.30278071761131287,
+          "norm": 0.0655815526843071
+        },
+        "blocks.0.attention.q_norm.weight": {
+          "cosine": 0.982264518737793,
+          "rel_err": 0.32516637444496155,
+          "floor_rel_err": 0.21983659267425537,
+          "norm": 0.0017610429786145687
+        },
+        "blocks.0.attention.k_norm.weight": {
+          "cosine": 0.961033821105957,
+          "rel_err": 0.613233745098114,
+          "floor_rel_err": 0.21839021146297455,
+          "norm": 0.001782494829967618
+        },
+        "blocks.0.attention_norm.weight": {
+          "cosine": 0.9501656293869019,
+          "rel_err": 0.3953526020050049,
+          "floor_rel_err": 0.26632624864578247,
+          "norm": 0.002037510508671403
+        },
+        "blocks.0.feed_forward.w1.weight": {
+          "cosine": 0.9354038238525391,
+          "rel_err": 0.4126632809638977,
+          "floor_rel_err": 0.4033516049385071,
+          "norm": 0.023390691727399826
+        },
+        "blocks.0.feed_forward.w2.weight": {
+          "cosine": 0.9331803917884827,
+          "rel_err": 0.41594821214675903,
+          "floor_rel_err": 0.3461694121360779,
+          "norm": 0.0403311587870121
+        },
+        "blocks.0.feed_forward.w3.weight": {
+          "cosine": 0.9436162710189819,
+          "rel_err": 0.3998461067676544,
+          "floor_rel_err": 0.35480156540870667,
+          "norm": 0.025711504742503166
+        },
+        "blocks.0.feed_forward_norm.weight": {
+          "cosine": 0.916804850101471,
+          "rel_err": 0.44503769278526306,
+          "floor_rel_err": 0.22538603842258453,
+          "norm": 0.0020732171833515167
+        },
+        "blocks.1.attention.w_q.weight": {
+          "cosine": 0.9288951754570007,
+          "rel_err": 0.41254130005836487,
+          "floor_rel_err": 0.4614331126213074,
+          "norm": 0.0064038909040391445
+        },
+        "blocks.1.attention.w_k.weight": {
+          "cosine": 0.7958827018737793,
+          "rel_err": 0.6478217840194702,
+          "floor_rel_err": 0.32854515314102173,
+          "norm": 0.013570401817560196
+        },
+        "blocks.1.attention.w_v.weight": {
+          "cosine": 0.8931351900100708,
+          "rel_err": 0.5919861793518066,
+          "floor_rel_err": 0.2051379233598709,
+          "norm": 0.04443150386214256
+        },
+        "blocks.1.attention.w_out.weight": {
+          "cosine": 0.9299614429473877,
+          "rel_err": 0.41346365213394165,
+          "floor_rel_err": 0.24006079137325287,
+          "norm": 0.05498078465461731
+        },
+        "blocks.1.attention.q_norm.weight": {
+          "cosine": 0.8769066333770752,
+          "rel_err": 0.49547192454338074,
+          "floor_rel_err": 0.6480021476745605,
+          "norm": 0.0006465789047069848
+        },
+        "blocks.1.attention.k_norm.weight": {
+          "cosine": -0.22619205713272095,
+          "rel_err": 2.9441792964935303,
+          "floor_rel_err": 0.3660160303115845,
+          "norm": 0.0006173134315758944
+        },
+        "blocks.1.attention_norm.weight": {
+          "cosine": 0.9227326512336731,
+          "rel_err": 0.42341747879981995,
+          "floor_rel_err": 0.1710011214017868,
+          "norm": 0.002622714964672923
+        },
+        "blocks.1.feed_forward.w1.weight": {
+          "cosine": 0.9332422018051147,
+          "rel_err": 0.40333080291748047,
+          "floor_rel_err": 0.44842612743377686,
+          "norm": 0.02360350638628006
+        },
+        "blocks.1.feed_forward.w2.weight": {
+          "cosine": 0.9359900951385498,
+          "rel_err": 0.39655232429504395,
+          "floor_rel_err": 0.389727920293808,
+          "norm": 0.033845458179712296
+        },
+        "blocks.1.feed_forward.w3.weight": {
+          "cosine": 0.9455428123474121,
+          "rel_err": 0.3852371275424957,
+          "floor_rel_err": 0.36413389444351196,
+          "norm": 0.026472240686416626
+        },
+        "blocks.1.feed_forward_norm.weight": {
+          "cosine": 0.9403285980224609,
+          "rel_err": 0.3985266089439392,
+          "floor_rel_err": 0.27370819449424744,
+          "norm": 0.0013576167402788997
+        },
+        "blocks.2.attention.w_q.weight": {
+          "cosine": 0.9505451321601868,
+          "rel_err": 0.37143704295158386,
+          "floor_rel_err": 0.45919138193130493,
+          "norm": 0.010131253860890865
+        },
+        "blocks.2.attention.w_k.weight": {
+          "cosine": 0.753067672252655,
+          "rel_err": 0.6699722409248352,
+          "floor_rel_err": 0.3833070993423462,
+          "norm": 0.015584784559905529
+        },
+        "blocks.2.attention.w_v.weight": {
+          "cosine": 0.8985283374786377,
+          "rel_err": 0.5870783925056458,
+          "floor_rel_err": 0.20407074689865112,
+          "norm": 0.04674088582396507
+        },
+        "blocks.2.attention.w_out.weight": {
+          "cosine": 0.9310027360916138,
+          "rel_err": 0.4023054540157318,
+          "floor_rel_err": 0.262513667345047,
+          "norm": 0.04541599750518799
+        },
+        "blocks.2.attention.q_norm.weight": {
+          "cosine": 0.9602811336517334,
+          "rel_err": 0.34117135405540466,
+          "floor_rel_err": 0.22828368842601776,
+          "norm": 0.0008745127124711871
+        },
+        "blocks.2.attention.k_norm.weight": {
+          "cosine": -0.028086738660931587,
+          "rel_err": 1.7122855186462402,
+          "floor_rel_err": 0.241933211684227,
+          "norm": 0.0009272222523577511
+        },
+        "blocks.2.attention_norm.weight": {
+          "cosine": 0.9311089515686035,
+          "rel_err": 0.3995480537414551,
+          "floor_rel_err": 0.18316209316253662,
+          "norm": 0.0020756288431584835
+        },
+        "blocks.2.feed_forward.w1.weight": {
+          "cosine": 0.940186083316803,
+          "rel_err": 0.382551372051239,
+          "floor_rel_err": 0.49023979902267456,
+          "norm": 0.01992007903754711
+        },
+        "blocks.2.feed_forward.w2.weight": {
+          "cosine": 0.9472270011901855,
+          "rel_err": 0.37236645817756653,
+          "floor_rel_err": 0.35639089345932007,
+          "norm": 0.033290162682533264
+        },
+        "blocks.2.feed_forward.w3.weight": {
+          "cosine": 0.9465205669403076,
+          "rel_err": 0.3779672384262085,
+          "floor_rel_err": 0.39552390575408936,
+          "norm": 0.022724181413650513
+        },
+        "blocks.2.feed_forward_norm.weight": {
+          "cosine": 0.9471801519393921,
+          "rel_err": 0.37642809748649597,
+          "floor_rel_err": 0.2522706687450409,
+          "norm": 0.0013540240470319986
+        },
+        "blocks.3.attention.w_q.weight": {
+          "cosine": 0.9683772921562195,
+          "rel_err": 0.307027667760849,
+          "floor_rel_err": 0.4195599853992462,
+          "norm": 0.0169106125831604
+        },
+        "blocks.3.attention.w_k.weight": {
+          "cosine": 0.9011954069137573,
+          "rel_err": 0.5292428135871887,
+          "floor_rel_err": 0.4557613730430603,
+          "norm": 0.0250342208892107
+        },
+        "blocks.3.attention.w_v.weight": {
+          "cosine": 0.8979373574256897,
+          "rel_err": 0.5753487348556519,
+          "floor_rel_err": 0.23229791224002838,
+          "norm": 0.04512676224112511
+        },
+        "blocks.3.attention.w_out.weight": {
+          "cosine": 0.938662052154541,
+          "rel_err": 0.3866889476776123,
+          "floor_rel_err": 0.21626386046409607,
+          "norm": 0.04992252215743065
+        },
+        "blocks.3.attention.q_norm.weight": {
+          "cosine": 0.9742716550827026,
+          "rel_err": 0.33911892771720886,
+          "floor_rel_err": 0.2485913634300232,
+          "norm": 0.001594369881786406
+        },
+        "blocks.3.attention.k_norm.weight": {
+          "cosine": 0.56090247631073,
+          "rel_err": 0.8318325281143188,
+          "floor_rel_err": 0.25314220786094666,
+          "norm": 0.001607622834853828
+        },
+        "blocks.3.attention_norm.weight": {
+          "cosine": 0.9299066066741943,
+          "rel_err": 0.39846616983413696,
+          "floor_rel_err": 0.14429965615272522,
+          "norm": 0.00208738399669528
+        },
+        "blocks.3.feed_forward.w1.weight": {
+          "cosine": 0.945870578289032,
+          "rel_err": 0.35901764035224915,
+          "floor_rel_err": 0.4974859058856964,
+          "norm": 0.017799649387598038
+        },
+        "blocks.3.feed_forward.w2.weight": {
+          "cosine": 0.9500522613525391,
+          "rel_err": 0.35463517904281616,
+          "floor_rel_err": 0.3778332471847534,
+          "norm": 0.0262948926538229
+        },
+        "blocks.3.feed_forward.w3.weight": {
+          "cosine": 0.9480364918708801,
+          "rel_err": 0.3625943064689636,
+          "floor_rel_err": 0.39300647377967834,
+          "norm": 0.021078184247016907
+        },
+        "blocks.3.feed_forward_norm.weight": {
+          "cosine": 0.9449028968811035,
+          "rel_err": 0.3723885416984558,
+          "floor_rel_err": 0.25419196486473083,
+          "norm": 0.0010796603746712208
+        },
+        "blocks.4.attention.w_q.weight": {
+          "cosine": 0.9666523337364197,
+          "rel_err": 0.2629661560058594,
+          "floor_rel_err": 0.653209924697876,
+          "norm": 0.007652657572180033
+        },
+        "blocks.4.attention.w_k.weight": {
+          "cosine": 0.9307836294174194,
+          "rel_err": 0.45688411593437195,
+          "floor_rel_err": 0.4260687530040741,
+          "norm": 0.020264165475964546
+        },
+        "blocks.4.attention.w_v.weight": {
+          "cosine": 0.9343999028205872,
+          "rel_err": 0.5078988075256348,
+          "floor_rel_err": 0.20793618261814117,
+          "norm": 0.047309763729572296
+        },
+        "blocks.4.attention.w_out.weight": {
+          "cosine": 0.9457200765609741,
+          "rel_err": 0.35459280014038086,
+          "floor_rel_err": 0.26993516087532043,
+          "norm": 0.03524213656783104
+        },
+        "blocks.4.attention.q_norm.weight": {
+          "cosine": 0.9377028942108154,
+          "rel_err": 0.34771230816841125,
+          "floor_rel_err": 0.45955607295036316,
+          "norm": 0.000482286763144657
+        },
+        "blocks.4.attention.k_norm.weight": {
+          "cosine": 0.6579437851905823,
+          "rel_err": 1.0065014362335205,
+          "floor_rel_err": 0.4430139660835266,
+          "norm": 0.0005173941608518362
+        },
+        "blocks.4.attention_norm.weight": {
+          "cosine": 0.9497454762458801,
+          "rel_err": 0.3492550849914551,
+          "floor_rel_err": 0.1767885982990265,
+          "norm": 0.001434780191630125
+        },
+        "blocks.4.feed_forward.w1.weight": {
+          "cosine": 0.9573925733566284,
+          "rel_err": 0.3156508505344391,
+          "floor_rel_err": 0.5219874382019043,
+          "norm": 0.015462012961506844
+        },
+        "blocks.4.feed_forward.w2.weight": {
+          "cosine": 0.9576491713523865,
+          "rel_err": 0.3237563371658325,
+          "floor_rel_err": 0.39333075284957886,
+          "norm": 0.02238616906106472
+        },
+        "blocks.4.feed_forward.w3.weight": {
+          "cosine": 0.9564101696014404,
+          "rel_err": 0.32887518405914307,
+          "floor_rel_err": 0.40245750546455383,
+          "norm": 0.018848741427063942
+        },
+        "blocks.4.feed_forward_norm.weight": {
+          "cosine": 0.9538167715072632,
+          "rel_err": 0.34735894203186035,
+          "floor_rel_err": 0.2900840938091278,
+          "norm": 0.0008106610621325672
+        },
+        "blocks.5.attention.w_q.weight": {
+          "cosine": 0.979994535446167,
+          "rel_err": 0.20576147735118866,
+          "floor_rel_err": 0.6526309847831726,
+          "norm": 0.00834095012396574
+        },
+        "blocks.5.attention.w_k.weight": {
+          "cosine": 0.953068733215332,
+          "rel_err": 0.44144079089164734,
+          "floor_rel_err": 0.44694337248802185,
+          "norm": 0.019679907709360123
+        },
+        "blocks.5.attention.w_v.weight": {
+          "cosine": 0.9484542608261108,
+          "rel_err": 0.47802916169166565,
+          "floor_rel_err": 0.20928142964839935,
+          "norm": 0.039499614387750626
+        },
+        "blocks.5.attention.w_out.weight": {
+          "cosine": 0.953163743019104,
+          "rel_err": 0.32005468010902405,
+          "floor_rel_err": 0.23336035013198853,
+          "norm": 0.03213949128985405
+        },
+        "blocks.5.attention.q_norm.weight": {
+          "cosine": 0.984558641910553,
+          "rel_err": 0.18110378086566925,
+          "floor_rel_err": 0.34637054800987244,
+          "norm": 0.0006595636950805783
+        },
+        "blocks.5.attention.k_norm.weight": {
+          "cosine": 0.8252582550048828,
+          "rel_err": 0.5719417333602905,
+          "floor_rel_err": 0.34155407547950745,
+          "norm": 0.0006712457980029285
+        },
+        "blocks.5.attention_norm.weight": {
+          "cosine": 0.9465652704238892,
+          "rel_err": 0.33990293741226196,
+          "floor_rel_err": 0.13474197685718536,
+          "norm": 0.0016882416093721986
+        },
+        "blocks.5.feed_forward.w1.weight": {
+          "cosine": 0.9649761319160461,
+          "rel_err": 0.2814260721206665,
+          "floor_rel_err": 0.5309640765190125,
+          "norm": 0.014085289090871811
+        },
+        "blocks.5.feed_forward.w2.weight": {
+          "cosine": 0.9620674252510071,
+          "rel_err": 0.3033199608325958,
+          "floor_rel_err": 0.4148761034011841,
+          "norm": 0.018550565466284752
+        },
+        "blocks.5.feed_forward.w3.weight": {
+          "cosine": 0.9623864889144897,
+          "rel_err": 0.2973232567310333,
+          "floor_rel_err": 0.3930281698703766,
+          "norm": 0.017475053668022156
+        },
+        "blocks.5.feed_forward_norm.weight": {
+          "cosine": 0.9646325707435608,
+          "rel_err": 0.3004031181335449,
+          "floor_rel_err": 0.2846042811870575,
+          "norm": 0.0006718004588037729
+        },
+        "blocks.6.attention.w_q.weight": {
+          "cosine": 0.9830325245857239,
+          "rel_err": 0.19346700608730316,
+          "floor_rel_err": 0.4614333510398865,
+          "norm": 0.005684786010533571
+        },
+        "blocks.6.attention.w_k.weight": {
+          "cosine": 0.959425687789917,
+          "rel_err": 0.42939281463623047,
+          "floor_rel_err": 0.3061918020248413,
+          "norm": 0.010556903667747974
+        },
+        "blocks.6.attention.w_v.weight": {
+          "cosine": 0.9512695670127869,
+          "rel_err": 0.4745425581932068,
+          "floor_rel_err": 0.17800359427928925,
+          "norm": 0.03339099511504173
+        },
+        "blocks.6.attention.w_out.weight": {
+          "cosine": 0.9548470973968506,
+          "rel_err": 0.30682918429374695,
+          "floor_rel_err": 0.2693677246570587,
+          "norm": 0.023835424333810806
+        },
+        "blocks.6.attention.q_norm.weight": {
+          "cosine": 0.9887883067131042,
+          "rel_err": 0.15789707005023956,
+          "floor_rel_err": 0.2428320348262787,
+          "norm": 0.00046106669469736516
+        },
+        "blocks.6.attention.k_norm.weight": {
+          "cosine": 0.9220283627510071,
+          "rel_err": 0.44924789667129517,
+          "floor_rel_err": 0.2464139461517334,
+          "norm": 0.00046716758515685797
+        },
+        "blocks.6.attention_norm.weight": {
+          "cosine": 0.9528530836105347,
+          "rel_err": 0.31384116411209106,
+          "floor_rel_err": 0.16810312867164612,
+          "norm": 0.0012340949615463614
+        },
+        "blocks.6.feed_forward.w1.weight": {
+          "cosine": 0.967357337474823,
+          "rel_err": 0.2655060291290283,
+          "floor_rel_err": 0.5646876692771912,
+          "norm": 0.012170291505753994
+        },
+        "blocks.6.feed_forward.w2.weight": {
+          "cosine": 0.9653217196464539,
+          "rel_err": 0.28151243925094604,
+          "floor_rel_err": 0.43745705485343933,
+          "norm": 0.016358526423573494
+        },
+        "blocks.6.feed_forward.w3.weight": {
+          "cosine": 0.9641207456588745,
+          "rel_err": 0.2822478711605072,
+          "floor_rel_err": 0.4059666693210602,
+          "norm": 0.0159579049795866
+        },
+        "blocks.6.feed_forward_norm.weight": {
+          "cosine": 0.9604875445365906,
+          "rel_err": 0.301460325717926,
+          "floor_rel_err": 0.3328617513179779,
+          "norm": 0.0005363972159102559
+        },
+        "blocks.7.attention.w_q.weight": {
+          "cosine": 0.980779767036438,
+          "rel_err": 0.1955467015504837,
+          "floor_rel_err": 0.4998044967651367,
+          "norm": 0.005091002676635981
+        },
+        "blocks.7.attention.w_k.weight": {
+          "cosine": 0.9601821899414062,
+          "rel_err": 0.3825438320636749,
+          "floor_rel_err": 0.2947166860103607,
+          "norm": 0.011143391951918602
+        },
+        "blocks.7.attention.w_v.weight": {
+          "cosine": 0.9479045867919922,
+          "rel_err": 0.44781482219696045,
+          "floor_rel_err": 0.1920534372329712,
+          "norm": 0.030846718698740005
+        },
+        "blocks.7.attention.w_out.weight": {
+          "cosine": 0.9617705345153809,
+          "rel_err": 0.2803238332271576,
+          "floor_rel_err": 0.3223617970943451,
+          "norm": 0.0189592856913805
+        },
+        "blocks.7.attention.q_norm.weight": {
+          "cosine": 0.9896875023841858,
+          "rel_err": 0.15196755528450012,
+          "floor_rel_err": 0.23261986672878265,
+          "norm": 0.00041817507008090615
+        },
+        "blocks.7.attention.k_norm.weight": {
+          "cosine": 0.9004619121551514,
+          "rel_err": 0.4837084412574768,
+          "floor_rel_err": 0.2105313092470169,
+          "norm": 0.00045719381887465715
+        },
+        "blocks.7.attention_norm.weight": {
+          "cosine": 0.9591777324676514,
+          "rel_err": 0.2888643443584442,
+          "floor_rel_err": 0.21753337979316711,
+          "norm": 0.0008209389634430408
+        },
+        "blocks.7.feed_forward.w1.weight": {
+          "cosine": 0.9725788235664368,
+          "rel_err": 0.2412566840648651,
+          "floor_rel_err": 0.5936285853385925,
+          "norm": 0.010924343951046467
+        },
+        "blocks.7.feed_forward.w2.weight": {
+          "cosine": 0.969539225101471,
+          "rel_err": 0.2599642276763916,
+          "floor_rel_err": 0.45849382877349854,
+          "norm": 0.014641424641013145
+        },
+        "blocks.7.feed_forward.w3.weight": {
+          "cosine": 0.9677007794380188,
+          "rel_err": 0.2653113305568695,
+          "floor_rel_err": 0.42220842838287354,
+          "norm": 0.014696135185658932
+        },
+        "blocks.7.feed_forward_norm.weight": {
+          "cosine": 0.9675002694129944,
+          "rel_err": 0.26382580399513245,
+          "floor_rel_err": 0.34278997778892517,
+          "norm": 0.00044717584387399256
+        },
+        "blocks.8.attention.w_q.weight": {
+          "cosine": 0.9969649910926819,
+          "rel_err": 0.0808577761054039,
+          "floor_rel_err": 0.43702590465545654,
+          "norm": 0.009207085706293583
+        },
+        "blocks.8.attention.w_k.weight": {
+          "cosine": 0.9747065901756287,
+          "rel_err": 0.38529565930366516,
+          "floor_rel_err": 0.3075806200504303,
+          "norm": 0.01605062186717987
+        },
+        "blocks.8.attention.w_v.weight": {
+          "cosine": 0.9803553819656372,
+          "rel_err": 0.4196200370788574,
+          "floor_rel_err": 0.19057826697826385,
+          "norm": 0.03820560500025749
+        },
+        "blocks.8.attention.w_out.weight": {
+          "cosine": 0.9777929186820984,
+          "rel_err": 0.21306779980659485,
+          "floor_rel_err": 0.3617236614227295,
+          "norm": 0.016750654205679893
+        },
+        "blocks.8.attention.q_norm.weight": {
+          "cosine": 0.9978271126747131,
+          "rel_err": 0.06665966659784317,
+          "floor_rel_err": 0.2316862940788269,
+          "norm": 0.0006790957995690405
+        },
+        "blocks.8.attention.k_norm.weight": {
+          "cosine": 0.9199532866477966,
+          "rel_err": 0.4518219232559204,
+          "floor_rel_err": 0.23803232610225677,
+          "norm": 0.0006749009480699897
+        },
+        "blocks.8.attention_norm.weight": {
+          "cosine": 0.9676668643951416,
+          "rel_err": 0.2546871304512024,
+          "floor_rel_err": 0.236674964427948,
+          "norm": 0.0006885192124173045
+        },
+        "blocks.8.feed_forward.w1.weight": {
+          "cosine": 0.9843481183052063,
+          "rel_err": 0.17973247170448303,
+          "floor_rel_err": 0.654638946056366,
+          "norm": 0.009045237675309181
+        },
+        "blocks.8.feed_forward.w2.weight": {
+          "cosine": 0.9823305606842041,
+          "rel_err": 0.1931484341621399,
+          "floor_rel_err": 0.5155118703842163,
+          "norm": 0.011837446130812168
+        },
+        "blocks.8.feed_forward.w3.weight": {
+          "cosine": 0.9833431839942932,
+          "rel_err": 0.1859879493713379,
+          "floor_rel_err": 0.4636618494987488,
+          "norm": 0.012332506477832794
+        },
+        "blocks.8.feed_forward_norm.weight": {
+          "cosine": 0.9794649481773376,
+          "rel_err": 0.20308372378349304,
+          "floor_rel_err": 0.4129844009876251,
+          "norm": 0.0003299201198387891
+        },
+        "blocks.9.attention.w_q.weight": {
+          "cosine": 0.997339129447937,
+          "rel_err": 0.07382234930992126,
+          "floor_rel_err": 0.3912893235683441,
+          "norm": 0.005237505305558443
+        },
+        "blocks.9.attention.w_k.weight": {
+          "cosine": 0.9904064536094666,
+          "rel_err": 0.401329904794693,
+          "floor_rel_err": 0.1872728019952774,
+          "norm": 0.012789654545485973
+        },
+        "blocks.9.attention.w_v.weight": {
+          "cosine": 0.9844289422035217,
+          "rel_err": 0.4159561097621918,
+          "floor_rel_err": 0.20320695638656616,
+          "norm": 0.020927123725414276
+        },
+        "blocks.9.attention.w_out.weight": {
+          "cosine": 0.9856816530227661,
+          "rel_err": 0.16923077404499054,
+          "floor_rel_err": 0.2708902359008789,
+          "norm": 0.016321083530783653
+        },
+        "blocks.9.attention.q_norm.weight": {
+          "cosine": 0.9979531764984131,
+          "rel_err": 0.06437070667743683,
+          "floor_rel_err": 0.1942884474992752,
+          "norm": 0.0004087147244717926
+        },
+        "blocks.9.attention.k_norm.weight": {
+          "cosine": 0.9528323411941528,
+          "rel_err": 0.43909952044487,
+          "floor_rel_err": 0.1919703483581543,
+          "norm": 0.0004201291303616017
+        },
+        "blocks.9.attention_norm.weight": {
+          "cosine": 0.9790559411048889,
+          "rel_err": 0.20369580388069153,
+          "floor_rel_err": 0.16538755595684052,
+          "norm": 0.0008429287117905915
+        },
+        "blocks.9.feed_forward.w1.weight": {
+          "cosine": 0.9907768964767456,
+          "rel_err": 0.1377326399087906,
+          "floor_rel_err": 0.6704176664352417,
+          "norm": 0.00851502362638712
+        },
+        "blocks.9.feed_forward.w2.weight": {
+          "cosine": 0.9898405075073242,
+          "rel_err": 0.14501702785491943,
+          "floor_rel_err": 0.5396912097930908,
+          "norm": 0.010705219581723213
+        },
+        "blocks.9.feed_forward.w3.weight": {
+          "cosine": 0.9901813864707947,
+          "rel_err": 0.14213727414608002,
+          "floor_rel_err": 0.47193750739097595,
+          "norm": 0.011486619710922241
+        },
+        "blocks.9.feed_forward_norm.weight": {
+          "cosine": 0.9882464408874512,
+          "rel_err": 0.1539880484342575,
+          "floor_rel_err": 0.44174620509147644,
+          "norm": 0.00029155745869502425
+        },
+        "blocks.10.attention.w_q.weight": {
+          "cosine": 0.9873573780059814,
+          "rel_err": 0.15936964750289917,
+          "floor_rel_err": 0.6088284254074097,
+          "norm": 0.0023380336351692677
+        },
+        "blocks.10.attention.w_k.weight": {
+          "cosine": 0.9597328305244446,
+          "rel_err": 0.38125625252723694,
+          "floor_rel_err": 0.3791952431201935,
+          "norm": 0.004492328502237797
+        },
+        "blocks.10.attention.w_v.weight": {
+          "cosine": 0.976016640663147,
+          "rel_err": 0.38883960247039795,
+          "floor_rel_err": 0.23976293206214905,
+          "norm": 0.012854065746068954
+        },
+        "blocks.10.attention.w_out.weight": {
+          "cosine": 0.988284707069397,
+          "rel_err": 0.1530080884695053,
+          "floor_rel_err": 0.23283818364143372,
+          "norm": 0.015415947884321213
+        },
+        "blocks.10.attention.q_norm.weight": {
+          "cosine": 0.9901236295700073,
+          "rel_err": 0.14988160133361816,
+          "floor_rel_err": 0.3506630063056946,
+          "norm": 0.00015947299834806472
+        },
+        "blocks.10.attention.k_norm.weight": {
+          "cosine": 0.8817597031593323,
+          "rel_err": 0.47263357043266296,
+          "floor_rel_err": 0.35025814175605774,
+          "norm": 0.0001638296089367941
+        },
+        "blocks.10.attention_norm.weight": {
+          "cosine": 0.9880022406578064,
+          "rel_err": 0.15446186065673828,
+          "floor_rel_err": 0.14446555078029633,
+          "norm": 0.0009644484962336719
+        },
+        "blocks.10.feed_forward.w1.weight": {
+          "cosine": 0.9927850365638733,
+          "rel_err": 0.12164762616157532,
+          "floor_rel_err": 0.6802381873130798,
+          "norm": 0.008021178655326366
+        },
+        "blocks.10.feed_forward.w2.weight": {
+          "cosine": 0.9918376207351685,
+          "rel_err": 0.12990228831768036,
+          "floor_rel_err": 0.5359991788864136,
+          "norm": 0.010233946144580841
+        },
+        "blocks.10.feed_forward.w3.weight": {
+          "cosine": 0.992030680179596,
+          "rel_err": 0.1278066784143448,
+          "floor_rel_err": 0.478312224149704,
+          "norm": 0.010735576041042805
+        },
+        "blocks.10.feed_forward_norm.weight": {
+          "cosine": 0.991417646408081,
+          "rel_err": 0.13076768815517426,
+          "floor_rel_err": 0.4273953139781952,
+          "norm": 0.00027251336723566055
+        },
+        "blocks.11.attention.w_q.weight": {
+          "cosine": 0.9964237213134766,
+          "rel_err": 0.0854438841342926,
+          "floor_rel_err": 0.49954500794410706,
+          "norm": 0.003201965242624283
+        },
+        "blocks.11.attention.w_k.weight": {
+          "cosine": 0.9639971852302551,
+          "rel_err": 0.40427279472351074,
+          "floor_rel_err": 0.2889592945575714,
+          "norm": 0.0060882121324539185
+        },
+        "blocks.11.attention.w_v.weight": {
+          "cosine": 0.9830010533332825,
+          "rel_err": 0.3943122327327728,
+          "floor_rel_err": 0.22707818448543549,
+          "norm": 0.01368497684597969
+        },
+        "blocks.11.attention.w_out.weight": {
+          "cosine": 0.9926719665527344,
+          "rel_err": 0.12160805612802505,
+          "floor_rel_err": 0.2613488435745239,
+          "norm": 0.013446533121168613
+        },
+        "blocks.11.attention.q_norm.weight": {
+          "cosine": 0.9966287612915039,
+          "rel_err": 0.08351371437311172,
+          "floor_rel_err": 0.2778272032737732,
+          "norm": 0.00020778746693395078
+        },
+        "blocks.11.attention.k_norm.weight": {
+          "cosine": 0.8770871162414551,
+          "rel_err": 0.5258458852767944,
+          "floor_rel_err": 0.2852327525615692,
+          "norm": 0.00020802590006496757
+        },
+        "blocks.11.attention_norm.weight": {
+          "cosine": 0.9916220903396606,
+          "rel_err": 0.12928302586078644,
+          "floor_rel_err": 0.16351284086704254,
+          "norm": 0.0007875591982156038
+        },
+        "blocks.11.feed_forward.w1.weight": {
+          "cosine": 0.9960731863975525,
+          "rel_err": 0.0905902162194252,
+          "floor_rel_err": 0.6765667796134949,
+          "norm": 0.007756969425827265
+        },
+        "blocks.11.feed_forward.w2.weight": {
+          "cosine": 0.9954543113708496,
+          "rel_err": 0.09755363315343857,
+          "floor_rel_err": 0.5336731672286987,
+          "norm": 0.009912421926856041
+        },
+        "blocks.11.feed_forward.w3.weight": {
+          "cosine": 0.995816707611084,
+          "rel_err": 0.09385879337787628,
+          "floor_rel_err": 0.47832658886909485,
+          "norm": 0.010341838002204895
+        },
+        "blocks.11.feed_forward_norm.weight": {
+          "cosine": 0.995421290397644,
+          "rel_err": 0.09558884054422379,
+          "floor_rel_err": 0.4343201518058777,
+          "norm": 0.0002551837242208421
+        },
+        "blocks.12.attention.w_q.weight": {
+          "cosine": 0.9981076121330261,
+          "rel_err": 0.062385816127061844,
+          "floor_rel_err": 0.5030060410499573,
+          "norm": 0.0027484633028507233
+        },
+        "blocks.12.attention.w_k.weight": {
+          "cosine": 0.9459574222564697,
+          "rel_err": 0.48034927248954773,
+          "floor_rel_err": 0.34369945526123047,
+          "norm": 0.004293464124202728
+        },
+        "blocks.12.attention.w_v.weight": {
+          "cosine": 0.9854021668434143,
+          "rel_err": 0.408427357673645,
+          "floor_rel_err": 0.24390892684459686,
+          "norm": 0.010945118963718414
+        },
+        "blocks.12.attention.w_out.weight": {
+          "cosine": 0.9964722394943237,
+          "rel_err": 0.08637373894453049,
+          "floor_rel_err": 0.23388394713401794,
+          "norm": 0.013264449313282967
+        },
+        "blocks.12.attention.q_norm.weight": {
+          "cosine": 0.9985260367393494,
+          "rel_err": 0.054298605769872665,
+          "floor_rel_err": 0.29597657918930054,
+          "norm": 0.00017138978000730276
+        },
+        "blocks.12.attention.k_norm.weight": {
+          "cosine": 0.8747300505638123,
+          "rel_err": 0.5450751185417175,
+          "floor_rel_err": 0.2845980226993561,
+          "norm": 0.00017437871429137886
+        },
+        "blocks.12.attention_norm.weight": {
+          "cosine": 0.9956977963447571,
+          "rel_err": 0.09427954256534576,
+          "floor_rel_err": 0.14149010181427002,
+          "norm": 0.0008506288286298513
+        },
+        "blocks.12.feed_forward.w1.weight": {
+          "cosine": 0.9980675578117371,
+          "rel_err": 0.0652996376156807,
+          "floor_rel_err": 0.6612371802330017,
+          "norm": 0.007569786161184311
+        },
+        "blocks.12.feed_forward.w2.weight": {
+          "cosine": 0.9979657530784607,
+          "rel_err": 0.06715966761112213,
+          "floor_rel_err": 0.5061585903167725,
+          "norm": 0.010005812160670757
+        },
+        "blocks.12.feed_forward.w3.weight": {
+          "cosine": 0.9979166984558105,
+          "rel_err": 0.06846129149198532,
+          "floor_rel_err": 0.4731571674346924,
+          "norm": 0.009836715646088123
+        },
+        "blocks.12.feed_forward_norm.weight": {
+          "cosine": 0.9981173276901245,
+          "rel_err": 0.06139463186264038,
+          "floor_rel_err": 0.3923008143901825,
+          "norm": 0.0002684201463125646
+        },
+        "blocks.13.attention.w_q.weight": {
+          "cosine": 0.9991986751556396,
+          "rel_err": 0.046634383499622345,
+          "floor_rel_err": 0.4375729560852051,
+          "norm": 0.00257819052785635
+        },
+        "blocks.13.attention.w_k.weight": {
+          "cosine": 0.9437715411186218,
+          "rel_err": 0.41957250237464905,
+          "floor_rel_err": 0.26681089401245117,
+          "norm": 0.004907193593680859
+        },
+        "blocks.13.attention.w_v.weight": {
+          "cosine": 0.9831576347351074,
+          "rel_err": 0.3770788609981537,
+          "floor_rel_err": 0.23275408148765564,
+          "norm": 0.008270912803709507
+        },
+        "blocks.13.attention.w_out.weight": {
+          "cosine": 0.9983860850334167,
+          "rel_err": 0.06043746694922447,
+          "floor_rel_err": 0.1888410747051239,
+          "norm": 0.013217314146459103
+        },
+        "blocks.13.attention.q_norm.weight": {
+          "cosine": 0.999599039554596,
+          "rel_err": 0.04186820238828659,
+          "floor_rel_err": 0.22535234689712524,
+          "norm": 0.0002110094646923244
+        },
+        "blocks.13.attention.k_norm.weight": {
+          "cosine": 0.7940523028373718,
+          "rel_err": 0.6204847097396851,
+          "floor_rel_err": 0.21052129566669464,
+          "norm": 0.00021922486484982073
+        },
+        "blocks.13.attention_norm.weight": {
+          "cosine": 0.9983992576599121,
+          "rel_err": 0.05792910233139992,
+          "floor_rel_err": 0.12512436509132385,
+          "norm": 0.0009415834792889655
+        },
+        "blocks.13.feed_forward.w1.weight": {
+          "cosine": 0.999296247959137,
+          "rel_err": 0.043017350137233734,
+          "floor_rel_err": 0.6059663891792297,
+          "norm": 0.007962203584611416
+        },
+        "blocks.13.feed_forward.w2.weight": {
+          "cosine": 0.9992288947105408,
+          "rel_err": 0.04483470320701599,
+          "floor_rel_err": 0.45396846532821655,
+          "norm": 0.010687574744224548
+        },
+        "blocks.13.feed_forward.w3.weight": {
+          "cosine": 0.9992650747299194,
+          "rel_err": 0.04484976828098297,
+          "floor_rel_err": 0.4317617416381836,
+          "norm": 0.010335671715438366
+        },
+        "blocks.13.feed_forward_norm.weight": {
+          "cosine": 0.9991777539253235,
+          "rel_err": 0.040583088994026184,
+          "floor_rel_err": 0.34380441904067993,
+          "norm": 0.00030255719320848584
+        },
+        "blocks.14.attention.w_q.weight": {
+          "cosine": 0.9994842410087585,
+          "rel_err": 0.03695213422179222,
+          "floor_rel_err": 0.4399546980857849,
+          "norm": 0.0018300600349903107
+        },
+        "blocks.14.attention.w_k.weight": {
+          "cosine": 0.9528819918632507,
+          "rel_err": 0.40764549374580383,
+          "floor_rel_err": 0.3399951756000519,
+          "norm": 0.0030192299745976925
+        },
+        "blocks.14.attention.w_v.weight": {
+          "cosine": 0.984129011631012,
+          "rel_err": 0.391422837972641,
+          "floor_rel_err": 0.21794146299362183,
+          "norm": 0.006314900238066912
+        },
+        "blocks.14.attention.w_out.weight": {
+          "cosine": 0.9994721412658691,
+          "rel_err": 0.03620919585227966,
+          "floor_rel_err": 0.14697939157485962,
+          "norm": 0.013132836669683456
+        },
+        "blocks.14.attention.q_norm.weight": {
+          "cosine": 0.9994643926620483,
+          "rel_err": 0.035593900829553604,
+          "floor_rel_err": 0.3259715139865875,
+          "norm": 0.00013488794502336532
+        },
+        "blocks.14.attention.k_norm.weight": {
+          "cosine": 0.8685848712921143,
+          "rel_err": 0.5115644335746765,
+          "floor_rel_err": 0.3000519573688507,
+          "norm": 0.0001410830154782161
+        },
+        "blocks.14.attention_norm.weight": {
+          "cosine": 0.9993923902511597,
+          "rel_err": 0.035401344299316406,
+          "floor_rel_err": 0.11523545533418655,
+          "norm": 0.0009948419174179435
+        },
+        "blocks.14.feed_forward.w1.weight": {
+          "cosine": 0.9997190237045288,
+          "rel_err": 0.033170513808727264,
+          "floor_rel_err": 0.528987467288971,
+          "norm": 0.008808464743196964
+        },
+        "blocks.14.feed_forward.w2.weight": {
+          "cosine": 0.9998583197593689,
+          "rel_err": 0.02984972856938839,
+          "floor_rel_err": 0.37224769592285156,
+          "norm": 0.012356503866612911
+        },
+        "blocks.14.feed_forward.w3.weight": {
+          "cosine": 0.9997507333755493,
+          "rel_err": 0.03276687487959862,
+          "floor_rel_err": 0.39619940519332886,
+          "norm": 0.010452247224748135
+        },
+        "blocks.14.feed_forward_norm.weight": {
+          "cosine": 0.9996311068534851,
+          "rel_err": 0.027309443801641464,
+          "floor_rel_err": 0.24722836911678314,
+          "norm": 0.00041014861199073493
+        },
+        "blocks.15.attention.w_q.weight": {
+          "cosine": 1.0001140832901,
+          "rel_err": 0.001742776483297348,
+          "floor_rel_err": 0.39885345101356506,
+          "norm": 0.0015888637863099575
+        },
+        "blocks.15.attention.w_k.weight": {
+          "cosine": 0.936874508857727,
+          "rel_err": 0.42503786087036133,
+          "floor_rel_err": 0.22158896923065186,
+          "norm": 0.003315654583275318
+        },
+        "blocks.15.attention.w_v.weight": {
+          "cosine": 0.9772361516952515,
+          "rel_err": 0.4052823483943939,
+          "floor_rel_err": 0.19296739995479584,
+          "norm": 0.006845463532954454
+        },
+        "blocks.15.attention.w_out.weight": {
+          "cosine": 1.0000981092453003,
+          "rel_err": 0.0006547265802510083,
+          "floor_rel_err": 0.1382616013288498,
+          "norm": 0.013942636549472809
+        },
+        "blocks.15.attention.q_norm.weight": {
+          "cosine": 0.9999997615814209,
+          "rel_err": 0.0005507987225428224,
+          "floor_rel_err": 0.15123999118804932,
+          "norm": 0.00017502646369393915
+        },
+        "blocks.15.attention.k_norm.weight": {
+          "cosine": 0.8067380785942078,
+          "rel_err": 0.5958974361419678,
+          "floor_rel_err": 0.15389175713062286,
+          "norm": 0.0001815340801840648
+        },
+        "blocks.15.attention_norm.weight": {
+          "cosine": 1.0,
+          "rel_err": 0.00029316204017959535,
+          "floor_rel_err": 0.104427270591259,
+          "norm": 0.0010701881255954504
+        },
+        "blocks.15.feed_forward.w1.weight": {
+          "cosine": 1.0002719163894653,
+          "rel_err": 0.0006797881214879453,
+          "floor_rel_err": 0.3912699222564697,
+          "norm": 0.011586648412048817
+        },
+        "blocks.15.feed_forward.w2.weight": {
+          "cosine": 1.0004438161849976,
+          "rel_err": 0.0008525053272023797,
+          "floor_rel_err": 0.2550693154335022,
+          "norm": 0.016536857932806015
+        },
+        "blocks.15.feed_forward.w3.weight": {
+          "cosine": 1.000321865081787,
+          "rel_err": 0.000608230649959296,
+          "floor_rel_err": 0.34487855434417725,
+          "norm": 0.01047285832464695
+        },
+        "blocks.15.feed_forward_norm.weight": {
+          "cosine": 0.9999998807907104,
+          "rel_err": 0.00030786357820034027,
+          "floor_rel_err": 0.14991335570812225,
+          "norm": 0.0006926211062818766
+        },
+        "lm_head.norm.weight": {
+          "cosine": 1.0,
+          "rel_err": 0.00036062372964806855,
+          "floor_rel_err": 0.17263299226760864,
+          "norm": 0.003701568813994527
+        },
+        "lm_head.w_out.weight": {
+          "cosine": 1.0064634084701538,
+          "rel_err": 0.00048615189734846354,
+          "floor_rel_err": 0.19373585283756256,
+          "norm": 0.14612695574760437
+        }
+      },
+      "ce_abs_diff": 4.76837158203125e-07,
+      "rel_err_over_floor": 1.3366662681879624,
+      "gate": {
+        "ce_matches": true,
+        "finite": true,
+        "under_half_floor": false,
+        "pass": false
+      }
+    },
+    "1250": {
+      "batch": 1250,
+      "floor_batch": 1251,
+      "info": {
+        "reg": {
+          "train/CE loss": 2.521691083908081,
+          "train/CE loss (all tokens)": 3.003798723220825,
+          "train/selected token fraction": 0.599609375,
+          "train/Z loss": 0.0022181663662195206,
+          "seconds": 85.066734790802,
+          "max_memory_reserved_gib": 25.6640625,
+          "finite": true
+        },
+        "opt": {
+          "train/CE loss": 2.521693229675293,
+          "train/CE loss (all tokens)": 3.0037989616394043,
+          "train/selected token fraction": 0.599609375,
+          "train/Z loss": 0.00221816822886467,
+          "seconds": 62.47311305999756,
+          "max_memory_reserved_gib": 37.181640625,
+          "finite": true,
+          "centrifuge": {
+            "backwards": 128,
+            "kept_row_fraction": 0.599609375,
+            "block_backwards": 2048,
+            "head_backwards": 128,
+            "triton_attention_calls": 2048,
+            "checked": false,
+            "max_attention_kernel_rel_err": 0.0
+          }
+        },
+        "floor": {
+          "train/CE loss": 2.509918689727783,
+          "train/CE loss (all tokens)": 2.995396375656128,
+          "train/selected token fraction": 0.599609375,
+          "train/Z loss": 0.002222472568973899,
+          "seconds": 84.6491277217865,
+          "max_memory_reserved_gib": 25.6640625,
+          "finite": true
+        }
+      },
+      "opt_vs_reg": {
+        "cosine": 0.9442846561744094,
+        "rel_err": 0.34446450729198946,
+        "norm_a": 0.15253765712218598,
+        "norm_b": 0.18102105821755635
+      },
+      "floor_vs_reg": {
+        "cosine": 0.9207174128147677,
+        "rel_err": 0.3991565990362648,
+        "norm_a": 0.18186481784048217,
+        "norm_b": 0.18102105821755635
+      },
+      "by_kind": {
+        "attention.k_norm.weight": {
+          "rel_err": 1.242127198813236,
+          "floor_rel_err": 0.40152279794650547,
+          "ratio": 3.093540902697942
+        },
+        "attention.q_norm.weight": {
+          "rel_err": 0.306897759609822,
+          "floor_rel_err": 0.38507633187838586,
+          "ratio": 0.7969790252046598
+        },
+        "attention.w_k.weight": {
+          "rel_err": 0.5414320197255127,
+          "floor_rel_err": 0.5310366278417282,
+          "ratio": 1.0195756588882279
+        },
+        "attention.w_out.weight": {
+          "rel_err": 0.3805776135144753,
+          "floor_rel_err": 0.39238804853732545,
+          "ratio": 0.9699011346882888
+        },
+        "attention.w_q.weight": {
+          "rel_err": 0.34182743453924136,
+          "floor_rel_err": 0.5909994936143902,
+          "ratio": 0.5783887096902891
+        },
+        "attention.w_v.weight": {
+          "rel_err": 0.5280285671130012,
+          "floor_rel_err": 0.3220361211604356,
+          "ratio": 1.6396563379607403
+        },
+        "attention_norm.weight": {
+          "rel_err": 0.3816882116853708,
+          "floor_rel_err": 0.2625171231005325,
+          "ratio": 1.4539554874643394
+        },
+        "embeddings.weight": {
+          "rel_err": 0.5786234150563465,
+          "floor_rel_err": 0.5045164373088109,
+          "ratio": 1.1468871423552354
+        },
+        "feed_forward.w1.weight": {
+          "rel_err": 0.33465236782768526,
+          "floor_rel_err": 0.7260840599937951,
+          "ratio": 0.46090030929827197
+        },
+        "feed_forward.w2.weight": {
+          "rel_err": 0.3518272531779275,
+          "floor_rel_err": 0.5751986917357056,
+          "ratio": 0.6116621234242765
+        },
+        "feed_forward.w3.weight": {
+          "rel_err": 0.3189457626835092,
+          "floor_rel_err": 0.5746022108117917,
+          "ratio": 0.5550722859783399
+        },
+        "feed_forward_norm.weight": {
+          "rel_err": 0.4021051816747074,
+          "floor_rel_err": 0.3851262013010022,
+          "ratio": 1.0440867962666474
+        },
+        "lm_head.norm.weight": {
+          "rel_err": 0.00048458482873280345,
+          "floor_rel_err": 0.23808469712560298,
+          "ratio": 0.0020353463896806345
+        },
+        "lm_head.w_out.weight": {
+          "rel_err": 0.0006013747994004685,
+          "floor_rel_err": 0.2443153603490623,
+          "ratio": 0.0024614694652897074
+        }
+      },
+      "by_depth": {
+        "-1": {
+          "rel_err": 0.1575495226195655,
+          "floor_rel_err": 0.27227572479087925,
+          "ratio": 0.5786396225391414
+        },
+        "0": {
+          "rel_err": 0.46318440737565325,
+          "floor_rel_err": 0.5103137003075969,
+          "ratio": 0.9076464282586653
+        },
+        "1": {
+          "rel_err": 0.49129656002196015,
+          "floor_rel_err": 0.45134677218087266,
+          "ratio": 1.0885124039949443
+        },
+        "10": {
+          "rel_err": 0.263545239502248,
+          "floor_rel_err": 0.5420419857695622,
+          "ratio": 0.48620816545803297
+        },
+        "11": {
+          "rel_err": 0.279697800718028,
+          "floor_rel_err": 0.5334121061494194,
+          "ratio": 0.5243559294840585
+        },
+        "12": {
+          "rel_err": 0.2562427832180641,
+          "floor_rel_err": 0.5392033433717796,
+          "ratio": 0.4752247669973835
+        },
+        "13": {
+          "rel_err": 0.18962406000555876,
+          "floor_rel_err": 0.5187245118014177,
+          "ratio": 0.3655583179345729
+        },
+        "14": {
+          "rel_err": 0.14933269391024537,
+          "floor_rel_err": 0.4804600927680137,
+          "ratio": 0.31081185754661517
+        },
+        "15": {
+          "rel_err": 0.15796813873056023,
+          "floor_rel_err": 0.3722274696661313,
+          "ratio": 0.42438603167103556
+        },
+        "2": {
+          "rel_err": 0.4851311790441461,
+          "floor_rel_err": 0.45873759785724505,
+          "ratio": 1.0575352474054558
+        },
+        "3": {
+          "rel_err": 0.4597608545189355,
+          "floor_rel_err": 0.444379651656176,
+          "ratio": 1.0346127524188713
+        },
+        "4": {
+          "rel_err": 0.4540544858600515,
+          "floor_rel_err": 0.46512330555765186,
+          "ratio": 0.9762023971593304
+        },
+        "5": {
+          "rel_err": 0.42722285013813993,
+          "floor_rel_err": 0.45532284518729654,
+          "ratio": 0.938285558596126
+        },
+        "6": {
+          "rel_err": 0.4078609845825813,
+          "floor_rel_err": 0.4442632350591067,
+          "ratio": 0.9180615283826439
+        },
+        "7": {
+          "rel_err": 0.3974162596071028,
+          "floor_rel_err": 0.4727832132695001,
+          "ratio": 0.8405887697636253
+        },
+        "8": {
+          "rel_err": 0.3906819386048976,
+          "floor_rel_err": 0.4455107147547712,
+          "ratio": 0.8769305106835561
+        },
+        "9": {
+          "rel_err": 0.3534645660893102,
+          "floor_rel_err": 0.46560333363936796,
+          "ratio": 0.7591538559796597
+        }
+      },
+      "per_tensor": {
+        "embeddings.weight": {
+          "cosine": 0.921000599861145,
+          "rel_err": 0.5792528986930847,
+          "floor_rel_err": 0.503063440322876,
+          "norm": 0.031246470287442207
+        },
+        "blocks.0.attention.w_q.weight": {
+          "cosine": 0.9532128572463989,
+          "rel_err": 0.38115522265434265,
+          "floor_rel_err": 0.527496337890625,
+          "norm": 0.01815192587673664
+        },
+        "blocks.0.attention.w_k.weight": {
+          "cosine": 0.9396184086799622,
+          "rel_err": 0.5960924625396729,
+          "floor_rel_err": 0.4306601285934448,
+          "norm": 0.010250906459987164
+        },
+        "blocks.0.attention.w_v.weight": {
+          "cosine": 0.9077920913696289,
+          "rel_err": 0.5960276126861572,
+          "floor_rel_err": 0.4389111399650574,
+          "norm": 0.01976180076599121
+        },
+        "blocks.0.attention.w_out.weight": {
+          "cosine": 0.9240768551826477,
+          "rel_err": 0.4280957281589508,
+          "floor_rel_err": 0.4915028214454651,
+          "norm": 0.032114095985889435
+        },
+        "blocks.0.attention.q_norm.weight": {
+          "cosine": 0.9718785881996155,
+          "rel_err": 0.35143694281578064,
+          "floor_rel_err": 0.3488721251487732,
+          "norm": 0.0007964637479744852
+        },
+        "blocks.0.attention.k_norm.weight": {
+          "cosine": 0.9548210501670837,
+          "rel_err": 0.6078422665596008,
+          "floor_rel_err": 0.3491731882095337,
+          "norm": 0.000796490057837218
+        },
+        "blocks.0.attention_norm.weight": {
+          "cosine": 0.9183178544044495,
+          "rel_err": 0.44382911920547485,
+          "floor_rel_err": 0.4149197041988373,
+          "norm": 0.0011441587703302503
+        },
+        "blocks.0.feed_forward.w1.weight": {
+          "cosine": 0.9134258031845093,
+          "rel_err": 0.4404858946800232,
+          "floor_rel_err": 0.638660728931427,
+          "norm": 0.01144214067608118
+        },
+        "blocks.0.feed_forward.w2.weight": {
+          "cosine": 0.9096641540527344,
+          "rel_err": 0.44534143805503845,
+          "floor_rel_err": 0.5486922860145569,
+          "norm": 0.021398918703198433
+        },
+        "blocks.0.feed_forward.w3.weight": {
+          "cosine": 0.9211651086807251,
+          "rel_err": 0.4298478662967682,
+          "floor_rel_err": 0.5734540820121765,
+          "norm": 0.012398102320730686
+        },
+        "blocks.0.feed_forward_norm.weight": {
+          "cosine": 0.8980283141136169,
+          "rel_err": 0.4656309187412262,
+          "floor_rel_err": 0.34087690711021423,
+          "norm": 0.0012744513805955648
+        },
+        "blocks.1.attention.w_q.weight": {
+          "cosine": 0.9158304333686829,
+          "rel_err": 0.44731011986732483,
+          "floor_rel_err": 0.5438697338104248,
+          "norm": 0.004033221397548914
+        },
+        "blocks.1.attention.w_k.weight": {
+          "cosine": 0.6793274283409119,
+          "rel_err": 0.7349629998207092,
+          "floor_rel_err": 0.48915213346481323,
+          "norm": 0.006433167029172182
+        },
+        "blocks.1.attention.w_v.weight": {
+          "cosine": 0.8624812364578247,
+          "rel_err": 0.607363224029541,
+          "floor_rel_err": 0.32208696007728577,
+          "norm": 0.0245671309530735
+        },
+        "blocks.1.attention.w_out.weight": {
+          "cosine": 0.9140462279319763,
+          "rel_err": 0.4367945194244385,
+          "floor_rel_err": 0.3660123348236084,
+          "norm": 0.03047746792435646
+        },
+        "blocks.1.attention.q_norm.weight": {
+          "cosine": 0.9704487323760986,
+          "rel_err": 0.3510979413986206,
+          "floor_rel_err": 0.21446077525615692,
+          "norm": 0.0007107602432370186
+        },
+        "blocks.1.attention.k_norm.weight": {
+          "cosine": -0.4373869001865387,
+          "rel_err": 3.1898751258850098,
+          "floor_rel_err": 0.28246787190437317,
+          "norm": 0.00041467350092716515
+        },
+        "blocks.1.attention_norm.weight": {
+          "cosine": 0.9055297374725342,
+          "rel_err": 0.4639741778373718,
+          "floor_rel_err": 0.25662434101104736,
+          "norm": 0.0017215562984347343
+        },
+        "blocks.1.feed_forward.w1.weight": {
+          "cosine": 0.9119403958320618,
+          "rel_err": 0.4390266537666321,
+          "floor_rel_err": 0.6746667623519897,
+          "norm": 0.013156932778656483
+        },
+        "blocks.1.feed_forward.w2.weight": {
+          "cosine": 0.917942225933075,
+          "rel_err": 0.4265466034412384,
+          "floor_rel_err": 0.5867705345153809,
+          "norm": 0.019636472687125206
+        },
+        "blocks.1.feed_forward.w3.weight": {
+          "cosine": 0.924106240272522,
+          "rel_err": 0.4265614151954651,
+          "floor_rel_err": 0.5732930302619934,
+          "norm": 0.014127102680504322
+        },
+        "blocks.1.feed_forward_norm.weight": {
+          "cosine": 0.9185276031494141,
+          "rel_err": 0.43212011456489563,
+          "floor_rel_err": 0.4277002513408661,
+          "norm": 0.0008292911224998534
+        },
+        "blocks.2.attention.w_q.weight": {
+          "cosine": 0.9511737823486328,
+          "rel_err": 0.3916673958301544,
+          "floor_rel_err": 0.5647315979003906,
+          "norm": 0.007002118043601513
+        },
+        "blocks.2.attention.w_k.weight": {
+          "cosine": 0.722898542881012,
+          "rel_err": 0.697838306427002,
+          "floor_rel_err": 0.5711451172828674,
+          "norm": 0.009320490062236786
+        },
+        "blocks.2.attention.w_v.weight": {
+          "cosine": 0.8714508414268494,
+          "rel_err": 0.6020256876945496,
+          "floor_rel_err": 0.3268519341945648,
+          "norm": 0.02461916208267212
+        },
+        "blocks.2.attention.w_out.weight": {
+          "cosine": 0.9232161641120911,
+          "rel_err": 0.4138805866241455,
+          "floor_rel_err": 0.3957004249095917,
+          "norm": 0.02650623768568039
+        },
+        "blocks.2.attention.q_norm.weight": {
+          "cosine": 0.9385055899620056,
+          "rel_err": 0.37803658843040466,
+          "floor_rel_err": 0.44146838784217834,
+          "norm": 0.00037701072869822383
+        },
+        "blocks.2.attention.k_norm.weight": {
+          "cosine": 0.04094314202666283,
+          "rel_err": 2.4968481063842773,
+          "floor_rel_err": 0.4331430196762085,
+          "norm": 0.0004013874859083444
+        },
+        "blocks.2.attention_norm.weight": {
+          "cosine": 0.9203258156776428,
+          "rel_err": 0.42422425746917725,
+          "floor_rel_err": 0.2778712511062622,
+          "norm": 0.0013308004708960652
+        },
+        "blocks.2.feed_forward.w1.weight": {
+          "cosine": 0.9176238775253296,
+          "rel_err": 0.4224127531051636,
+          "floor_rel_err": 0.6988881826400757,
+          "norm": 0.011895050294697285
+        },
+        "blocks.2.feed_forward.w2.weight": {
+          "cosine": 0.9329558610916138,
+          "rel_err": 0.39926037192344666,
+          "floor_rel_err": 0.5166555047035217,
+          "norm": 0.020246174186468124
+        },
+        "blocks.2.feed_forward.w3.weight": {
+          "cosine": 0.9278557896614075,
+          "rel_err": 0.4105672836303711,
+          "floor_rel_err": 0.5873653292655945,
+          "norm": 0.013100522570312023
+        },
+        "blocks.2.feed_forward_norm.weight": {
+          "cosine": 0.9240038394927979,
+          "rel_err": 0.40956610441207886,
+          "floor_rel_err": 0.3402649462223053,
+          "norm": 0.000923748011700809
+        },
+        "blocks.3.attention.w_q.weight": {
+          "cosine": 0.9652913808822632,
+          "rel_err": 0.30007877945899963,
+          "floor_rel_err": 0.5912849307060242,
+          "norm": 0.010185442864894867
+        },
+        "blocks.3.attention.w_k.weight": {
+          "cosine": 0.8766288757324219,
+          "rel_err": 0.5451536774635315,
+          "floor_rel_err": 0.6404239535331726,
+          "norm": 0.01302506122738123
+        },
+        "blocks.3.attention.w_v.weight": {
+          "cosine": 0.8923149108886719,
+          "rel_err": 0.5751591920852661,
+          "floor_rel_err": 0.34149983525276184,
+          "norm": 0.026095636188983917
+        },
+        "blocks.3.attention.w_out.weight": {
+          "cosine": 0.9310844540596008,
+          "rel_err": 0.39772388339042664,
+          "floor_rel_err": 0.31375694274902344,
+          "norm": 0.030148280784487724
+        },
+        "blocks.3.attention.q_norm.weight": {
+          "cosine": 0.9445876479148865,
+          "rel_err": 0.35846468806266785,
+          "floor_rel_err": 0.5002357363700867,
+          "norm": 0.0006856829859316349
+        },
+        "blocks.3.attention.k_norm.weight": {
+          "cosine": 0.7766533493995667,
+          "rel_err": 0.6461471319198608,
+          "floor_rel_err": 0.5022910833358765,
+          "norm": 0.0006855852552689612
+        },
+        "blocks.3.attention_norm.weight": {
+          "cosine": 0.91816246509552,
+          "rel_err": 0.4206932783126831,
+          "floor_rel_err": 0.23787930607795715,
+          "norm": 0.0013862355845049024
+        },
+        "blocks.3.feed_forward.w1.weight": {
+          "cosine": 0.9310722351074219,
+          "rel_err": 0.38824307918548584,
+          "floor_rel_err": 0.7087745070457458,
+          "norm": 0.011257280595600605
+        },
+        "blocks.3.feed_forward.w2.weight": {
+          "cosine": 0.935485303401947,
+          "rel_err": 0.3851872682571411,
+          "floor_rel_err": 0.56325364112854,
+          "norm": 0.01631176844239235
+        },
+        "blocks.3.feed_forward.w3.weight": {
+          "cosine": 0.9369768500328064,
+          "rel_err": 0.385489284992218,
+          "floor_rel_err": 0.5792062878608704,
+          "norm": 0.012897319160401821
+        },
+        "blocks.3.feed_forward_norm.weight": {
+          "cosine": 0.9402071237564087,
+          "rel_err": 0.38033249974250793,
+          "floor_rel_err": 0.35775014758110046,
+          "norm": 0.0007609383319504559
+        },
+        "blocks.4.attention.w_q.weight": {
+          "cosine": 0.9519583582878113,
+          "rel_err": 0.3160485327243805,
+          "floor_rel_err": 0.8127450346946716,
+          "norm": 0.004826100543141365
+        },
+        "blocks.4.attention.w_k.weight": {
+          "cosine": 0.8600499629974365,
+          "rel_err": 0.5439519286155701,
+          "floor_rel_err": 0.6292761564254761,
+          "norm": 0.010119812563061714
+        },
+        "blocks.4.attention.w_v.weight": {
+          "cosine": 0.9048539400100708,
+          "rel_err": 0.5452978610992432,
+          "floor_rel_err": 0.33461931347846985,
+          "norm": 0.026010306552052498
+        },
+        "blocks.4.attention.w_out.weight": {
+          "cosine": 0.9344216585159302,
+          "rel_err": 0.3839808404445648,
+          "floor_rel_err": 0.38567596673965454,
+          "norm": 0.02304072678089142
+        },
+        "blocks.4.attention.q_norm.weight": {
+          "cosine": 0.9591405987739563,
+          "rel_err": 0.29593780636787415,
+          "floor_rel_err": 0.4591367840766907,
+          "norm": 0.00036097050178796053
+        },
+        "blocks.4.attention.k_norm.weight": {
+          "cosine": 0.478061705827713,
+          "rel_err": 1.2427809238433838,
+          "floor_rel_err": 0.46535950899124146,
+          "norm": 0.0003581189375836402
+        },
+        "blocks.4.attention_norm.weight": {
+          "cosine": 0.9303129315376282,
+          "rel_err": 0.4004051387310028,
+          "floor_rel_err": 0.26889151334762573,
+          "norm": 0.0010326041374355555
+        },
+        "blocks.4.feed_forward.w1.weight": {
+          "cosine": 0.9432141780853271,
+          "rel_err": 0.3560164272785187,
+          "floor_rel_err": 0.7249251008033752,
+          "norm": 0.010469981469213963
+        },
+        "blocks.4.feed_forward.w2.weight": {
+          "cosine": 0.9438661336898804,
+          "rel_err": 0.3615216910839081,
+          "floor_rel_err": 0.5758004784584045,
+          "norm": 0.014875602908432484
+        },
+        "blocks.4.feed_forward.w3.weight": {
+          "cosine": 0.9459885358810425,
+          "rel_err": 0.3609715700149536,
+          "floor_rel_err": 0.5783480405807495,
+          "norm": 0.012523818761110306
+        },
+        "blocks.4.feed_forward_norm.weight": {
+          "cosine": 0.9414983987808228,
+          "rel_err": 0.3769141435623169,
+          "floor_rel_err": 0.40547898411750793,
+          "norm": 0.000593631062656641
+        },
+        "blocks.5.attention.w_q.weight": {
+          "cosine": 0.9701588153839111,
+          "rel_err": 0.24879290163516998,
+          "floor_rel_err": 0.8215256333351135,
+          "norm": 0.005267066415399313
+        },
+        "blocks.5.attention.w_k.weight": {
+          "cosine": 0.9101230502128601,
+          "rel_err": 0.5037673115730286,
+          "floor_rel_err": 0.5568286180496216,
+          "norm": 0.01287461444735527
+        },
+        "blocks.5.attention.w_v.weight": {
+          "cosine": 0.9375330805778503,
+          "rel_err": 0.5086286067962646,
+          "floor_rel_err": 0.31373873353004456,
+          "norm": 0.024295976385474205
+        },
+        "blocks.5.attention.w_out.weight": {
+          "cosine": 0.9445552825927734,
+          "rel_err": 0.35486900806427,
+          "floor_rel_err": 0.3328862190246582,
+          "norm": 0.020570281893014908
+        },
+        "blocks.5.attention.q_norm.weight": {
+          "cosine": 0.9810495972633362,
+          "rel_err": 0.1938103586435318,
+          "floor_rel_err": 0.5309379696846008,
+          "norm": 0.00037811329821124673
+        },
+        "blocks.5.attention.k_norm.weight": {
+          "cosine": 0.6828633546829224,
+          "rel_err": 0.8125602602958679,
+          "floor_rel_err": 0.5040064454078674,
+          "norm": 0.0003890663501806557
+        },
+        "blocks.5.attention_norm.weight": {
+          "cosine": 0.9447906613349915,
+          "rel_err": 0.3630242645740509,
+          "floor_rel_err": 0.2032676786184311,
+          "norm": 0.001272020861506462
+        },
+        "blocks.5.feed_forward.w1.weight": {
+          "cosine": 0.9541633129119873,
+          "rel_err": 0.31946155428886414,
+          "floor_rel_err": 0.7352054715156555,
+          "norm": 0.0099298395216465
+        },
+        "blocks.5.feed_forward.w2.weight": {
+          "cosine": 0.9516711235046387,
+          "rel_err": 0.3357362151145935,
+          "floor_rel_err": 0.6120814085006714,
+          "norm": 0.012529273517429829
+        },
+        "blocks.5.feed_forward.w3.weight": {
+          "cosine": 0.9541590809822083,
+          "rel_err": 0.33153730630874634,
+          "floor_rel_err": 0.5648398399353027,
+          "norm": 0.012055942788720131
+        },
+        "blocks.5.feed_forward_norm.weight": {
+          "cosine": 0.9474261403083801,
+          "rel_err": 0.35596391558647156,
+          "floor_rel_err": 0.42825964093208313,
+          "norm": 0.00046463869512081146
+        },
+        "blocks.6.attention.w_q.weight": {
+          "cosine": 0.9710869193077087,
+          "rel_err": 0.257945716381073,
+          "floor_rel_err": 0.6886768341064453,
+          "norm": 0.0035255549009889364
+        },
+        "blocks.6.attention.w_k.weight": {
+          "cosine": 0.9348806142807007,
+          "rel_err": 0.48851174116134644,
+          "floor_rel_err": 0.48498234152793884,
+          "norm": 0.006381653714925051
+        },
+        "blocks.6.attention.w_v.weight": {
+          "cosine": 0.9484921097755432,
+          "rel_err": 0.49853143095970154,
+          "floor_rel_err": 0.27565884590148926,
+          "norm": 0.02200360782444477
+        },
+        "blocks.6.attention.w_out.weight": {
+          "cosine": 0.9515672922134399,
+          "rel_err": 0.333770751953125,
+          "floor_rel_err": 0.37160995602607727,
+          "norm": 0.016949493438005447
+        },
+        "blocks.6.attention.q_norm.weight": {
+          "cosine": 0.9760106801986694,
+          "rel_err": 0.24040113389492035,
+          "floor_rel_err": 0.42235270142555237,
+          "norm": 0.00025076413294300437
+        },
+        "blocks.6.attention.k_norm.weight": {
+          "cosine": 0.8527960181236267,
+          "rel_err": 0.5587601661682129,
+          "floor_rel_err": 0.4201135039329529,
+          "norm": 0.0002598380669951439
+        },
+        "blocks.6.attention_norm.weight": {
+          "cosine": 0.9470015168190002,
+          "rel_err": 0.3533039689064026,
+          "floor_rel_err": 0.2324877828359604,
+          "norm": 0.000978431897237897
+        },
+        "blocks.6.feed_forward.w1.weight": {
+          "cosine": 0.9607963562011719,
+          "rel_err": 0.29413115978240967,
+          "floor_rel_err": 0.7511200308799744,
+          "norm": 0.009030679240822792
+        },
+        "blocks.6.feed_forward.w2.weight": {
+          "cosine": 0.9569751024246216,
+          "rel_err": 0.31310954689979553,
+          "floor_rel_err": 0.6261030435562134,
+          "norm": 0.011496039107441902
+        },
+        "blocks.6.feed_forward.w3.weight": {
+          "cosine": 0.9610555768013,
+          "rel_err": 0.3067541718482971,
+          "floor_rel_err": 0.553750216960907,
+          "norm": 0.011834819801151752
+        },
+        "blocks.6.feed_forward_norm.weight": {
+          "cosine": 0.9480577707290649,
+          "rel_err": 0.3489893674850464,
+          "floor_rel_err": 0.4715209901332855,
+          "norm": 0.00037853477988392115
+        },
+        "blocks.7.attention.w_q.weight": {
+          "cosine": 0.9715152382850647,
+          "rel_err": 0.2404339611530304,
+          "floor_rel_err": 0.6992638111114502,
+          "norm": 0.0034068343229591846
+        },
+        "blocks.7.attention.w_k.weight": {
+          "cosine": 0.9358871579170227,
+          "rel_err": 0.46038898825645447,
+          "floor_rel_err": 0.4433058500289917,
+          "norm": 0.007208425551652908
+        },
+        "blocks.7.attention.w_v.weight": {
+          "cosine": 0.9456111192703247,
+          "rel_err": 0.47441086173057556,
+          "floor_rel_err": 0.2930481731891632,
+          "norm": 0.021336300298571587
+        },
+        "blocks.7.attention.w_out.weight": {
+          "cosine": 0.9538649916648865,
+          "rel_err": 0.3170473575592041,
+          "floor_rel_err": 0.4729143977165222,
+          "norm": 0.012872918508946896
+        },
+        "blocks.7.attention.q_norm.weight": {
+          "cosine": 0.9737259745597839,
+          "rel_err": 0.2289106845855713,
+          "floor_rel_err": 0.3073909878730774,
+          "norm": 0.0003160479536745697
+        },
+        "blocks.7.attention.k_norm.weight": {
+          "cosine": 0.8057198524475098,
+          "rel_err": 0.5926470756530762,
+          "floor_rel_err": 0.2985541820526123,
+          "norm": 0.00032890235888771713
+        },
+        "blocks.7.attention_norm.weight": {
+          "cosine": 0.9448086023330688,
+          "rel_err": 0.34376540780067444,
+          "floor_rel_err": 0.3311515748500824,
+          "norm": 0.0005725040682591498
+        },
+        "blocks.7.feed_forward.w1.weight": {
+          "cosine": 0.9668832421302795,
+          "rel_err": 0.26606836915016174,
+          "floor_rel_err": 0.7933557629585266,
+          "norm": 0.008064035326242447
+        },
+        "blocks.7.feed_forward.w2.weight": {
+          "cosine": 0.962233304977417,
+          "rel_err": 0.2902970612049103,
+          "floor_rel_err": 0.6455370783805847,
+          "norm": 0.010486055165529251
+        },
+        "blocks.7.feed_forward.w3.weight": {
+          "cosine": 0.9641829133033752,
+          "rel_err": 0.285663902759552,
+          "floor_rel_err": 0.5815321207046509,
+          "norm": 0.010802194476127625
+        },
+        "blocks.7.feed_forward_norm.weight": {
+          "cosine": 0.9621066451072693,
+          "rel_err": 0.29207661747932434,
+          "floor_rel_err": 0.49974507093429565,
+          "norm": 0.0003255212213844061
+        },
+        "blocks.8.attention.w_q.weight": {
+          "cosine": 0.9940029382705688,
+          "rel_err": 0.11389631032943726,
+          "floor_rel_err": 0.7533526420593262,
+          "norm": 0.004858400207012892
+        },
+        "blocks.8.attention.w_k.weight": {
+          "cosine": 0.9531212449073792,
+          "rel_err": 0.434277206659317,
+          "floor_rel_err": 0.5231247544288635,
+          "norm": 0.009450757876038551
+        },
+        "blocks.8.attention.w_v.weight": {
+          "cosine": 0.972531795501709,
+          "rel_err": 0.4511623978614807,
+          "floor_rel_err": 0.2922729551792145,
+          "norm": 0.026595283299684525
+        },
+        "blocks.8.attention.w_out.weight": {
+          "cosine": 0.9696552753448486,
+          "rel_err": 0.2583150565624237,
+          "floor_rel_err": 0.46375033259391785,
+          "norm": 0.012806102633476257
+        },
+        "blocks.8.attention.q_norm.weight": {
+          "cosine": 0.997427761554718,
+          "rel_err": 0.07847961783409119,
+          "floor_rel_err": 0.39407193660736084,
+          "norm": 0.00045404030242934823
+        },
+        "blocks.8.attention.k_norm.weight": {
+          "cosine": 0.9487042427062988,
+          "rel_err": 0.4123557507991791,
+          "floor_rel_err": 0.35819029808044434,
+          "norm": 0.00047219221596606076
+        },
+        "blocks.8.attention_norm.weight": {
+          "cosine": 0.9653138518333435,
+          "rel_err": 0.2848224341869354,
+          "floor_rel_err": 0.23660920560359955,
+          "norm": 0.0006909986841492355
+        },
+        "blocks.8.feed_forward.w1.weight": {
+          "cosine": 0.9784507751464844,
+          "rel_err": 0.2118057757616043,
+          "floor_rel_err": 0.83860844373703,
+          "norm": 0.0069164615124464035
+        },
+        "blocks.8.feed_forward.w2.weight": {
+          "cosine": 0.9744469523429871,
+          "rel_err": 0.23417241871356964,
+          "floor_rel_err": 0.6909438967704773,
+          "norm": 0.00889209471642971
+        },
+        "blocks.8.feed_forward.w3.weight": {
+          "cosine": 0.9762886762619019,
+          "rel_err": 0.22607289254665375,
+          "floor_rel_err": 0.6147217154502869,
+          "norm": 0.00935352873057127
+        },
+        "blocks.8.feed_forward_norm.weight": {
+          "cosine": 0.9688910245895386,
+          "rel_err": 0.2620082199573517,
+          "floor_rel_err": 0.5783735513687134,
+          "norm": 0.00024269505229312927
+        },
+        "blocks.9.attention.w_q.weight": {
+          "cosine": 0.9945054054260254,
+          "rel_err": 0.10704191774129868,
+          "floor_rel_err": 0.6508060097694397,
+          "norm": 0.0032429785933345556
+        },
+        "blocks.9.attention.w_k.weight": {
+          "cosine": 0.97576904296875,
+          "rel_err": 0.4537718892097473,
+          "floor_rel_err": 0.32354995608329773,
+          "norm": 0.008169712498784065
+        },
+        "blocks.9.attention.w_v.weight": {
+          "cosine": 0.9793109893798828,
+          "rel_err": 0.4426794648170471,
+          "floor_rel_err": 0.27191057801246643,
+          "norm": 0.018055209890007973
+        },
+        "blocks.9.attention.w_out.weight": {
+          "cosine": 0.9813008904457092,
+          "rel_err": 0.19805023074150085,
+          "floor_rel_err": 0.43722406029701233,
+          "norm": 0.01054608728736639
+        },
+        "blocks.9.attention.q_norm.weight": {
+          "cosine": 0.9956268072128296,
+          "rel_err": 0.09899545460939407,
+          "floor_rel_err": 0.30550113320350647,
+          "norm": 0.00028118028421886265
+        },
+        "blocks.9.attention.k_norm.weight": {
+          "cosine": 0.9373490810394287,
+          "rel_err": 0.4593891501426697,
+          "floor_rel_err": 0.3052951991558075,
+          "norm": 0.00028018245939165354
+        },
+        "blocks.9.attention_norm.weight": {
+          "cosine": 0.9760323166847229,
+          "rel_err": 0.22594326734542847,
+          "floor_rel_err": 0.24464760720729828,
+          "norm": 0.0006043282919563353
+        },
+        "blocks.9.feed_forward.w1.weight": {
+          "cosine": 0.986806333065033,
+          "rel_err": 0.16489388048648834,
+          "floor_rel_err": 0.8583741784095764,
+          "norm": 0.00651884451508522
+        },
+        "blocks.9.feed_forward.w2.weight": {
+          "cosine": 0.9837522506713867,
+          "rel_err": 0.18387119472026825,
+          "floor_rel_err": 0.7163662910461426,
+          "norm": 0.00813988782465458
+        },
+        "blocks.9.feed_forward.w3.weight": {
+          "cosine": 0.9871655106544495,
+          "rel_err": 0.1644638180732727,
+          "floor_rel_err": 0.6203357577323914,
+          "norm": 0.008813931606709957
+        },
+        "blocks.9.feed_forward_norm.weight": {
+          "cosine": 0.9802782535552979,
+          "rel_err": 0.20193776488304138,
+          "floor_rel_err": 0.6237013339996338,
+          "norm": 0.00020903880067635328
+        },
+        "blocks.10.attention.w_q.weight": {
+          "cosine": 0.9821808934211731,
+          "rel_err": 0.1884068101644516,
+          "floor_rel_err": 0.8022110462188721,
+          "norm": 0.0017481102840974927
+        },
+        "blocks.10.attention.w_k.weight": {
+          "cosine": 0.9356787204742432,
+          "rel_err": 0.4347805082798004,
+          "floor_rel_err": 0.5285980105400085,
+          "norm": 0.0033522755838930607
+        },
+        "blocks.10.attention.w_v.weight": {
+          "cosine": 0.973518431186676,
+          "rel_err": 0.4048963189125061,
+          "floor_rel_err": 0.3234249949455261,
+          "norm": 0.010573731735348701
+        },
+        "blocks.10.attention.w_out.weight": {
+          "cosine": 0.9851308465003967,
+          "rel_err": 0.17445731163024902,
+          "floor_rel_err": 0.3625575602054596,
+          "norm": 0.010209158062934875
+        },
+        "blocks.10.attention.q_norm.weight": {
+          "cosine": 0.9786535501480103,
+          "rel_err": 0.20570005476474762,
+          "floor_rel_err": 0.49309051036834717,
+          "norm": 0.00011453064507804811
+        },
+        "blocks.10.attention.k_norm.weight": {
+          "cosine": 0.7097762227058411,
+          "rel_err": 0.741174042224884,
+          "floor_rel_err": 0.49047455191612244,
+          "norm": 0.00011753678700188175
+        },
+        "blocks.10.attention_norm.weight": {
+          "cosine": 0.9837517738342285,
+          "rel_err": 0.1816634237766266,
+          "floor_rel_err": 0.22528642416000366,
+          "norm": 0.0006373957730829716
+        },
+        "blocks.10.feed_forward.w1.weight": {
+          "cosine": 0.9891748428344727,
+          "rel_err": 0.14896689355373383,
+          "floor_rel_err": 0.8602567315101624,
+          "norm": 0.0062944283708930016
+        },
+        "blocks.10.feed_forward.w2.weight": {
+          "cosine": 0.9862161874771118,
+          "rel_err": 0.16861805319786072,
+          "floor_rel_err": 0.7075462341308594,
+          "norm": 0.00787847489118576
+        },
+        "blocks.10.feed_forward.w3.weight": {
+          "cosine": 0.9890817999839783,
+          "rel_err": 0.14987434446811676,
+          "floor_rel_err": 0.6242520213127136,
+          "norm": 0.008388356305658817
+        },
+        "blocks.10.feed_forward_norm.weight": {
+          "cosine": 0.9831435084342957,
+          "rel_err": 0.18572604656219482,
+          "floor_rel_err": 0.6293562054634094,
+          "norm": 0.00018910389917436987
+        },
+        "blocks.11.attention.w_q.weight": {
+          "cosine": 0.997398853302002,
+          "rel_err": 0.07327048480510712,
+          "floor_rel_err": 0.606458306312561,
+          "norm": 0.00280503137037158
+        },
+        "blocks.11.attention.w_k.weight": {
+          "cosine": 0.9545013308525085,
+          "rel_err": 0.4288179874420166,
+          "floor_rel_err": 0.3836202025413513,
+          "norm": 0.005281005520373583
+        },
+        "blocks.11.attention.w_v.weight": {
+          "cosine": 0.9772167801856995,
+          "rel_err": 0.41582995653152466,
+          "floor_rel_err": 0.3071834444999695,
+          "norm": 0.011394819244742393
+        },
+        "blocks.11.attention.w_out.weight": {
+          "cosine": 0.9897204041481018,
+          "rel_err": 0.14339686930179596,
+          "floor_rel_err": 0.42596977949142456,
+          "norm": 0.008374104276299477
+        },
+        "blocks.11.attention.q_norm.weight": {
+          "cosine": 0.998882532119751,
+          "rel_err": 0.048343248665332794,
+          "floor_rel_err": 0.27498653531074524,
+          "norm": 0.0002588187635410577
+        },
+        "blocks.11.attention.k_norm.weight": {
+          "cosine": 0.8566319942474365,
+          "rel_err": 0.5439266562461853,
+          "floor_rel_err": 0.28300145268440247,
+          "norm": 0.0002563316375017166
+        },
+        "blocks.11.attention_norm.weight": {
+          "cosine": 0.9873110055923462,
+          "rel_err": 0.16006749868392944,
+          "floor_rel_err": 0.23978611826896667,
+          "norm": 0.0005051473854109645
+        },
+        "blocks.11.feed_forward.w1.weight": {
+          "cosine": 0.9935011267662048,
+          "rel_err": 0.11584555357694626,
+          "floor_rel_err": 0.8559808135032654,
+          "norm": 0.006105190608650446
+        },
+        "blocks.11.feed_forward.w2.weight": {
+          "cosine": 0.9920110702514648,
+          "rel_err": 0.12808558344841003,
+          "floor_rel_err": 0.6999412178993225,
+          "norm": 0.007719754241406918
+        },
+        "blocks.11.feed_forward.w3.weight": {
+          "cosine": 0.9938079118728638,
+          "rel_err": 0.11330927163362503,
+          "floor_rel_err": 0.6121569275856018,
+          "norm": 0.008309423923492432
+        },
+        "blocks.11.feed_forward_norm.weight": {
+          "cosine": 0.9910762906074524,
+          "rel_err": 0.1340814083814621,
+          "floor_rel_err": 0.6495271921157837,
+          "norm": 0.00017795721942093223
+        },
+        "blocks.12.attention.w_q.weight": {
+          "cosine": 0.9974165558815002,
+          "rel_err": 0.07360661774873734,
+          "floor_rel_err": 0.5780229568481445,
+          "norm": 0.002645098837092519
+        },
+        "blocks.12.attention.w_k.weight": {
+          "cosine": 0.9088464379310608,
+          "rel_err": 0.5251472592353821,
+          "floor_rel_err": 0.41735586524009705,
+          "norm": 0.00421686377376318
+        },
+        "blocks.12.attention.w_v.weight": {
+          "cosine": 0.9797848463058472,
+          "rel_err": 0.40914681553840637,
+          "floor_rel_err": 0.3234115242958069,
+          "norm": 0.00988958589732647
+        },
+        "blocks.12.attention.w_out.weight": {
+          "cosine": 0.9949707388877869,
+          "rel_err": 0.10104382783174515,
+          "floor_rel_err": 0.3980807662010193,
+          "norm": 0.008314080536365509
+        },
+        "blocks.12.attention.q_norm.weight": {
+          "cosine": 0.9979941248893738,
+          "rel_err": 0.06656552106142044,
+          "floor_rel_err": 0.38803282380104065,
+          "norm": 0.0001877547038020566
+        },
+        "blocks.12.attention.k_norm.weight": {
+          "cosine": 0.6990349888801575,
+          "rel_err": 0.7187302708625793,
+          "floor_rel_err": 0.3844168782234192,
+          "norm": 0.0001907174155348912
+        },
+        "blocks.12.attention_norm.weight": {
+          "cosine": 0.9939669370651245,
+          "rel_err": 0.11355915665626526,
+          "floor_rel_err": 0.23161520063877106,
+          "norm": 0.0004848135286010802
+        },
+        "blocks.12.feed_forward.w1.weight": {
+          "cosine": 0.9966467618942261,
+          "rel_err": 0.08445800095796585,
+          "floor_rel_err": 0.8414304852485657,
+          "norm": 0.0059873564168810844
+        },
+        "blocks.12.feed_forward.w2.weight": {
+          "cosine": 0.9961971044540405,
+          "rel_err": 0.08921937644481659,
+          "floor_rel_err": 0.667776346206665,
+          "norm": 0.007802411913871765
+        },
+        "blocks.12.feed_forward.w3.weight": {
+          "cosine": 0.996880054473877,
+          "rel_err": 0.08176225423812866,
+          "floor_rel_err": 0.6036664843559265,
+          "norm": 0.008048659190535545
+        },
+        "blocks.12.feed_forward_norm.weight": {
+          "cosine": 0.9954620003700256,
+          "rel_err": 0.09518426656723022,
+          "floor_rel_err": 0.6020660996437073,
+          "norm": 0.00017426461272407323
+        },
+        "blocks.13.attention.w_q.weight": {
+          "cosine": 0.9938477873802185,
+          "rel_err": 0.11814983934164047,
+          "floor_rel_err": 0.5532457828521729,
+          "norm": 0.0021504072938114405
+        },
+        "blocks.13.attention.w_k.weight": {
+          "cosine": 0.9076136350631714,
+          "rel_err": 0.5098053216934204,
+          "floor_rel_err": 0.40393906831741333,
+          "norm": 0.0037697122897952795
+        },
+        "blocks.13.attention.w_v.weight": {
+          "cosine": 0.9808996915817261,
+          "rel_err": 0.36930420994758606,
+          "floor_rel_err": 0.31316572427749634,
+          "norm": 0.0068968809209764
+        },
+        "blocks.13.attention.w_out.weight": {
+          "cosine": 0.997589647769928,
+          "rel_err": 0.0718689113855362,
+          "floor_rel_err": 0.28977563977241516,
+          "norm": 0.008809064514935017
+        },
+        "blocks.13.attention.q_norm.weight": {
+          "cosine": 0.9925516843795776,
+          "rel_err": 0.16621166467666626,
+          "floor_rel_err": 0.31938889622688293,
+          "norm": 0.00019313913071528077
+        },
+        "blocks.13.attention.k_norm.weight": {
+          "cosine": 0.5764878988265991,
+          "rel_err": 0.8183419108390808,
+          "floor_rel_err": 0.311404824256897,
+          "norm": 0.0002010720781981945
+        },
+        "blocks.13.attention_norm.weight": {
+          "cosine": 0.9976270794868469,
+          "rel_err": 0.07011890411376953,
+          "floor_rel_err": 0.1801365613937378,
+          "norm": 0.0006139473407529294
+        },
+        "blocks.13.feed_forward.w1.weight": {
+          "cosine": 0.9980608224868774,
+          "rel_err": 0.06585776060819626,
+          "floor_rel_err": 0.793677806854248,
+          "norm": 0.00614017341285944
+        },
+        "blocks.13.feed_forward.w2.weight": {
+          "cosine": 0.9980190992355347,
+          "rel_err": 0.06648655235767365,
+          "floor_rel_err": 0.6058295965194702,
+          "norm": 0.008288766257464886
+        },
+        "blocks.13.feed_forward.w3.weight": {
+          "cosine": 0.998153805732727,
+          "rel_err": 0.06474428623914719,
+          "floor_rel_err": 0.5683190822601318,
+          "norm": 0.008170542307198048
+        },
+        "blocks.13.feed_forward_norm.weight": {
+          "cosine": 0.9978747963905334,
+          "rel_err": 0.06520397216081619,
+          "floor_rel_err": 0.5140221118927002,
+          "norm": 0.00020724060595966876
+        },
+        "blocks.14.attention.w_q.weight": {
+          "cosine": 0.9954028725624084,
+          "rel_err": 0.10294125229120255,
+          "floor_rel_err": 0.5630453824996948,
+          "norm": 0.0015225670067593455
+        },
+        "blocks.14.attention.w_k.weight": {
+          "cosine": 0.9347561001777649,
+          "rel_err": 0.468038946390152,
+          "floor_rel_err": 0.4273349940776825,
+          "norm": 0.0027702355291694403
+        },
+        "blocks.14.attention.w_v.weight": {
+          "cosine": 0.9836477637290955,
+          "rel_err": 0.3742843270301819,
+          "floor_rel_err": 0.2892274260520935,
+          "norm": 0.005745363887399435
+        },
+        "blocks.14.attention.w_out.weight": {
+          "cosine": 0.9990094900131226,
+          "rel_err": 0.0478946715593338,
+          "floor_rel_err": 0.23494833707809448,
+          "norm": 0.008801576681435108
+        },
+        "blocks.14.attention.q_norm.weight": {
+          "cosine": 0.9965242147445679,
+          "rel_err": 0.10220091789960861,
+          "floor_rel_err": 0.40964123606681824,
+          "norm": 0.00012532771506812423
+        },
+        "blocks.14.attention.k_norm.weight": {
+          "cosine": 0.688340425491333,
+          "rel_err": 0.7303099036216736,
+          "floor_rel_err": 0.4075324535369873,
+          "norm": 0.00013179134111851454
+        },
+        "blocks.14.attention_norm.weight": {
+          "cosine": 0.9990075826644897,
+          "rel_err": 0.04620566591620445,
+          "floor_rel_err": 0.1688615083694458,
+          "norm": 0.0006520613096654415
+        },
+        "blocks.14.feed_forward.w1.weight": {
+          "cosine": 0.9984075427055359,
+          "rel_err": 0.06054767966270447,
+          "floor_rel_err": 0.7211370468139648,
+          "norm": 0.006567701697349548
+        },
+        "blocks.14.feed_forward.w2.weight": {
+          "cosine": 0.9988079071044922,
+          "rel_err": 0.05415802076458931,
+          "floor_rel_err": 0.5204359889030457,
+          "norm": 0.00925882812589407
+        },
+        "blocks.14.feed_forward.w3.weight": {
+          "cosine": 0.998759388923645,
+          "rel_err": 0.05571608617901802,
+          "floor_rel_err": 0.5204437971115112,
+          "norm": 0.00840118620544672
+        },
+        "blocks.14.feed_forward_norm.weight": {
+          "cosine": 0.9988359808921814,
+          "rel_err": 0.04828328639268875,
+          "floor_rel_err": 0.4014664590358734,
+          "norm": 0.0002688041713554412
+        },
+        "blocks.15.attention.w_q.weight": {
+          "cosine": 1.0000826120376587,
+          "rel_err": 0.0020477299112826586,
+          "floor_rel_err": 0.47934284806251526,
+          "norm": 0.0016463431529700756
+        },
+        "blocks.15.attention.w_k.weight": {
+          "cosine": 0.9205735921859741,
+          "rel_err": 0.4800969660282135,
+          "floor_rel_err": 0.26922571659088135,
+          "norm": 0.0037230723537504673
+        },
+        "blocks.15.attention.w_v.weight": {
+          "cosine": 0.9548279643058777,
+          "rel_err": 0.45965343713760376,
+          "floor_rel_err": 0.24520835280418396,
+          "norm": 0.006385223474353552
+        },
+        "blocks.15.attention.w_out.weight": {
+          "cosine": 1.0000773668289185,
+          "rel_err": 0.0009257319616153836,
+          "floor_rel_err": 0.20696623623371124,
+          "norm": 0.009501266293227673
+        },
+        "blocks.15.attention.q_norm.weight": {
+          "cosine": 0.9999997019767761,
+          "rel_err": 0.0006126510561443865,
+          "floor_rel_err": 0.2639515995979309,
+          "norm": 0.00015684695972595364
+        },
+        "blocks.15.attention.k_norm.weight": {
+          "cosine": 0.6443220973014832,
+          "rel_err": 0.7657150030136108,
+          "floor_rel_err": 0.24918703734874725,
+          "norm": 0.000161598771228455
+        },
+        "blocks.15.attention_norm.weight": {
+          "cosine": 0.9999998807907104,
+          "rel_err": 0.00041061590309254825,
+          "floor_rel_err": 0.161908820271492,
+          "norm": 0.0006993803544901311
+        },
+        "blocks.15.feed_forward.w1.weight": {
+          "cosine": 1.0002634525299072,
+          "rel_err": 0.0009702829411253333,
+          "floor_rel_err": 0.5410923957824707,
+          "norm": 0.008646058849990368
+        },
+        "blocks.15.feed_forward.w2.weight": {
+          "cosine": 1.0003787279129028,
+          "rel_err": 0.0011584499152377248,
+          "floor_rel_err": 0.35085538029670715,
+          "norm": 0.012841571122407913
+        },
+        "blocks.15.feed_forward.w3.weight": {
+          "cosine": 1.0003670454025269,
+          "rel_err": 0.0007795034907758236,
+          "floor_rel_err": 0.4249616861343384,
+          "norm": 0.009261022321879864
+        },
+        "blocks.15.feed_forward_norm.weight": {
+          "cosine": 0.9999999403953552,
+          "rel_err": 0.0004500671348068863,
+          "floor_rel_err": 0.23233848810195923,
+          "norm": 0.00043790231575258076
+        },
+        "lm_head.norm.weight": {
+          "cosine": 0.9999998211860657,
+          "rel_err": 0.0004845848015975207,
+          "floor_rel_err": 0.23808465898036957,
+          "norm": 0.002438771305605769
+        },
+        "lm_head.w_out.weight": {
+          "cosine": 1.0070856809616089,
+          "rel_err": 0.000597876962274313,
+          "floor_rel_err": 0.24159984290599823,
+          "norm": 0.11115065217018127
+        }
+      },
+      "ce_abs_diff": 2.1457672119140625e-06,
+      "rel_err_over_floor": 0.8629808654640171,
+      "gate": {
+        "ce_matches": true,
+        "finite": true,
+        "under_half_floor": false,
+        "pass": false
+      }
+    },
+    "2250": {
+      "batch": 2250,
+      "floor_batch": 2251,
+      "info": {
+        "reg": {
+          "train/CE loss": 2.377950668334961,
+          "train/CE loss (all tokens)": 2.8968396186828613,
+          "train/selected token fraction": 0.599609375,
+          "train/Z loss": 0.002258567837998271,
+          "seconds": 84.60910081863403,
+          "max_memory_reserved_gib": 25.6640625,
+          "finite": true
+        },
+        "opt": {
+          "train/CE loss": 2.377950668334961,
+          "train/CE loss (all tokens)": 2.8968393802642822,
+          "train/selected token fraction": 0.599609375,
+          "train/Z loss": 0.0022585687693208456,
+          "seconds": 62.282670736312866,
+          "max_memory_reserved_gib": 37.181640625,
+          "finite": true,
+          "centrifuge": {
+            "backwards": 128,
+            "kept_row_fraction": 0.599609375,
+            "block_backwards": 2048,
+            "head_backwards": 128,
+            "triton_attention_calls": 2048,
+            "checked": false,
+            "max_attention_kernel_rel_err": 0.0
+          }
+        },
+        "floor": {
+          "train/CE loss": 2.3949832916259766,
+          "train/CE loss (all tokens)": 2.9078729152679443,
+          "train/selected token fraction": 0.599609375,
+          "train/Z loss": 0.002253543119877577,
+          "seconds": 84.90832161903381,
+          "max_memory_reserved_gib": 25.6640625,
+          "finite": true
+        }
+      },
+      "opt_vs_reg": {
+        "cosine": 0.8995100748651923,
+        "rel_err": 0.4470404944906363,
+        "norm_a": 0.06289702834128352,
+        "norm_b": 0.07814907959400266
+      },
+      "floor_vs_reg": {
+        "cosine": 0.5425505986615772,
+        "rel_err": 0.9550141214903269,
+        "norm_a": 0.07790507552636905,
+        "norm_b": 0.07814907959400266
+      },
+      "by_kind": {
+        "attention.k_norm.weight": {
+          "rel_err": 1.6664431580250023,
+          "floor_rel_err": 0.7568523988723378,
+          "ratio": 2.2018073279649997
+        },
+        "attention.q_norm.weight": {
+          "rel_err": 0.4065773980623045,
+          "floor_rel_err": 0.7725276184017522,
+          "ratio": 0.526294967814166
+        },
+        "attention.w_k.weight": {
+          "rel_err": 0.6645346338241275,
+          "floor_rel_err": 0.994961399988574,
+          "ratio": 0.6678999143401533
+        },
+        "attention.w_out.weight": {
+          "rel_err": 0.444432373077096,
+          "floor_rel_err": 0.8555237646400159,
+          "ratio": 0.5194857132508792
+        },
+        "attention.w_q.weight": {
+          "rel_err": 0.39113126483830213,
+          "floor_rel_err": 1.0402901696104359,
+          "ratio": 0.3759828519621324
+        },
+        "attention.w_v.weight": {
+          "rel_err": 0.5970473726060612,
+          "floor_rel_err": 0.7419965269081619,
+          "ratio": 0.8046498210630557
+        },
+        "attention_norm.weight": {
+          "rel_err": 0.45446355066673155,
+          "floor_rel_err": 0.6334717023864281,
+          "ratio": 0.7174172878672666
+        },
+        "embeddings.weight": {
+          "rel_err": 0.5884516413154387,
+          "floor_rel_err": 1.108038999772486,
+          "ratio": 0.531074846134717
+        },
+        "feed_forward.w1.weight": {
+          "rel_err": 0.3640209255236759,
+          "floor_rel_err": 1.187281229851056,
+          "ratio": 0.30660042151036293
+        },
+        "feed_forward.w2.weight": {
+          "rel_err": 0.38998235732316583,
+          "floor_rel_err": 1.0835044012030948,
+          "ratio": 0.3599268788296011
+        },
+        "feed_forward.w3.weight": {
+          "rel_err": 0.3583900333813913,
+          "floor_rel_err": 1.0932820023347218,
+          "ratio": 0.32781115267245176
+        },
+        "feed_forward_norm.weight": {
+          "rel_err": 0.4796340311741258,
+          "floor_rel_err": 0.8020523286913822,
+          "ratio": 0.598008401716993
+        },
+        "lm_head.norm.weight": {
+          "rel_err": 0.0012655813632830846,
+          "floor_rel_err": 0.7500630505013796,
+          "ratio": 0.001687299970898589
+        },
+        "lm_head.w_out.weight": {
+          "rel_err": 0.0020379125711005564,
+          "floor_rel_err": 0.9154570210368103,
+          "ratio": 0.0022261149614566256
+        }
+      },
+      "by_depth": {
+        "-1": {
+          "rel_err": 0.24399694796710922,
+          "floor_rel_err": 0.9512562140411174,
+          "ratio": 0.25649971518247827
+        },
+        "0": {
+          "rel_err": 0.5284123027715074,
+          "floor_rel_err": 1.0334746368604422,
+          "ratio": 0.5112968271546106
+        },
+        "1": {
+          "rel_err": 0.5711536097386705,
+          "floor_rel_err": 0.9001589512493683,
+          "ratio": 0.6345030607604829
+        },
+        "10": {
+          "rel_err": 0.26815616628431127,
+          "floor_rel_err": 1.1192836728980606,
+          "ratio": 0.23957837747244054
+        },
+        "11": {
+          "rel_err": 0.27285531826869636,
+          "floor_rel_err": 1.1180837307645901,
+          "ratio": 0.24403835845291033
+        },
+        "12": {
+          "rel_err": 0.24891668589374027,
+          "floor_rel_err": 1.1338662502080152,
+          "ratio": 0.21952914274331287
+        },
+        "13": {
+          "rel_err": 0.20414479202812427,
+          "floor_rel_err": 1.131862285493694,
+          "ratio": 0.1803618643756477
+        },
+        "14": {
+          "rel_err": 0.1617657168917432,
+          "floor_rel_err": 1.128880462190871,
+          "ratio": 0.14329747241598717
+        },
+        "15": {
+          "rel_err": 0.17194702466504577,
+          "floor_rel_err": 1.0523626651884126,
+          "ratio": 0.1633914147213316
+        },
+        "2": {
+          "rel_err": 0.5536584079400596,
+          "floor_rel_err": 0.8806268927849394,
+          "ratio": 0.6287094028994982
+        },
+        "3": {
+          "rel_err": 0.5142989960419694,
+          "floor_rel_err": 0.8693918768156853,
+          "ratio": 0.5915617683543217
+        },
+        "4": {
+          "rel_err": 0.4797316311220276,
+          "floor_rel_err": 0.9080036497561866,
+          "ratio": 0.528336677116709
+        },
+        "5": {
+          "rel_err": 0.450932630504518,
+          "floor_rel_err": 0.9324770074340543,
+          "ratio": 0.48358579022272397
+        },
+        "6": {
+          "rel_err": 0.42100167417654427,
+          "floor_rel_err": 0.9327416830570989,
+          "ratio": 0.45135934398974653
+        },
+        "7": {
+          "rel_err": 0.40476774326261306,
+          "floor_rel_err": 0.9855569311866116,
+          "ratio": 0.4106995044672582
+        },
+        "8": {
+          "rel_err": 0.39733871785133257,
+          "floor_rel_err": 0.987737705634194,
+          "ratio": 0.40227148926770434
+        },
+        "9": {
+          "rel_err": 0.33462676952639825,
+          "floor_rel_err": 1.0627864542862713,
+          "ratio": 0.3148579549323683
+        }
+      },
+      "per_tensor": {
+        "embeddings.weight": {
+          "cosine": 0.8484522104263306,
+          "rel_err": 0.591343343257904,
+          "floor_rel_err": 1.1094084978103638,
+          "norm": 0.012934881262481213
+        },
+        "blocks.0.attention.w_q.weight": {
+          "cosine": 0.8756625652313232,
+          "rel_err": 0.4880312383174896,
+          "floor_rel_err": 1.1499916315078735,
+          "norm": 0.006835387088358402
+        },
+        "blocks.0.attention.w_k.weight": {
+          "cosine": 0.8061913847923279,
+          "rel_err": 0.643775224685669,
+          "floor_rel_err": 1.1033883094787598,
+          "norm": 0.003467567963525653
+        },
+        "blocks.0.attention.w_v.weight": {
+          "cosine": 0.8265801072120667,
+          "rel_err": 0.6123226881027222,
+          "floor_rel_err": 1.0111768245697021,
+          "norm": 0.00871715135872364
+        },
+        "blocks.0.attention.w_out.weight": {
+          "cosine": 0.8639971017837524,
+          "rel_err": 0.5109070539474487,
+          "floor_rel_err": 0.997931718826294,
+          "norm": 0.015866471454501152
+        },
+        "blocks.0.attention.q_norm.weight": {
+          "cosine": 0.9154323935508728,
+          "rel_err": 0.4282744824886322,
+          "floor_rel_err": 0.9838769435882568,
+          "norm": 0.000250835350016132
+        },
+        "blocks.0.attention.k_norm.weight": {
+          "cosine": 0.8719344139099121,
+          "rel_err": 0.6093533039093018,
+          "floor_rel_err": 0.9791366457939148,
+          "norm": 0.00025244857533834875
+        },
+        "blocks.0.attention_norm.weight": {
+          "cosine": 0.8630574941635132,
+          "rel_err": 0.516041100025177,
+          "floor_rel_err": 0.8913345336914062,
+          "norm": 0.0005748082767240703
+        },
+        "blocks.0.feed_forward.w1.weight": {
+          "cosine": 0.8532930016517639,
+          "rel_err": 0.5246713161468506,
+          "floor_rel_err": 1.121713638305664,
+          "norm": 0.006469267886132002
+        },
+        "blocks.0.feed_forward.w2.weight": {
+          "cosine": 0.8608254194259644,
+          "rel_err": 0.5141298770904541,
+          "floor_rel_err": 1.0198252201080322,
+          "norm": 0.01180068589746952
+        },
+        "blocks.0.feed_forward.w3.weight": {
+          "cosine": 0.8543553948402405,
+          "rel_err": 0.5243473052978516,
+          "floor_rel_err": 1.080228328704834,
+          "norm": 0.00658349459990859
+        },
+        "blocks.0.feed_forward_norm.weight": {
+          "cosine": 0.8174025416374207,
+          "rel_err": 0.5812925100326538,
+          "floor_rel_err": 0.6786895990371704,
+          "norm": 0.000670946086756885
+        },
+        "blocks.1.attention.w_q.weight": {
+          "cosine": 0.8075578808784485,
+          "rel_err": 0.5915003418922424,
+          "floor_rel_err": 1.1067378520965576,
+          "norm": 0.002014254219830036
+        },
+        "blocks.1.attention.w_k.weight": {
+          "cosine": 0.42830926179885864,
+          "rel_err": 0.9999144673347473,
+          "floor_rel_err": 0.9511101841926575,
+          "norm": 0.003282599151134491
+        },
+        "blocks.1.attention.w_v.weight": {
+          "cosine": 0.7140231728553772,
+          "rel_err": 0.713752806186676,
+          "floor_rel_err": 0.7181393504142761,
+          "norm": 0.012231450527906418
+        },
+        "blocks.1.attention.w_out.weight": {
+          "cosine": 0.8603172898292542,
+          "rel_err": 0.5202189087867737,
+          "floor_rel_err": 0.7686483263969421,
+          "norm": 0.015027881599962711
+        },
+        "blocks.1.attention.q_norm.weight": {
+          "cosine": 0.653628945350647,
+          "rel_err": 0.756905198097229,
+          "floor_rel_err": 0.7415534257888794,
+          "norm": 0.00024064414901658893
+        },
+        "blocks.1.attention.k_norm.weight": {
+          "cosine": -0.5859487056732178,
+          "rel_err": 5.035392761230469,
+          "floor_rel_err": 0.7724758386611938,
+          "norm": 0.00019081066420767456
+        },
+        "blocks.1.attention_norm.weight": {
+          "cosine": 0.8713071346282959,
+          "rel_err": 0.5150404572486877,
+          "floor_rel_err": 0.5587716698646545,
+          "norm": 0.000872248609084636
+        },
+        "blocks.1.feed_forward.w1.weight": {
+          "cosine": 0.8700461387634277,
+          "rel_err": 0.49767589569091797,
+          "floor_rel_err": 1.1247910261154175,
+          "norm": 0.008223411627113819
+        },
+        "blocks.1.feed_forward.w2.weight": {
+          "cosine": 0.8785233497619629,
+          "rel_err": 0.48375651240348816,
+          "floor_rel_err": 1.050931453704834,
+          "norm": 0.011583355255424976
+        },
+        "blocks.1.feed_forward.w3.weight": {
+          "cosine": 0.8755986094474792,
+          "rel_err": 0.4910838007926941,
+          "floor_rel_err": 1.0692245960235596,
+          "norm": 0.007960520684719086
+        },
+        "blocks.1.feed_forward_norm.weight": {
+          "cosine": 0.8714300394058228,
+          "rel_err": 0.4974217712879181,
+          "floor_rel_err": 0.8718186616897583,
+          "norm": 0.000463097938336432
+        },
+        "blocks.2.attention.w_q.weight": {
+          "cosine": 0.878244936466217,
+          "rel_err": 0.4900321066379547,
+          "floor_rel_err": 0.9934396743774414,
+          "norm": 0.004158529452979565
+        },
+        "blocks.2.attention.w_k.weight": {
+          "cosine": 0.5735430121421814,
+          "rel_err": 0.8386107683181763,
+          "floor_rel_err": 0.9564542174339294,
+          "norm": 0.005719591863453388
+        },
+        "blocks.2.attention.w_v.weight": {
+          "cosine": 0.7566354870796204,
+          "rel_err": 0.6916245818138123,
+          "floor_rel_err": 0.6564196944236755,
+          "norm": 0.013071544468402863
+        },
+        "blocks.2.attention.w_out.weight": {
+          "cosine": 0.890409529209137,
+          "rel_err": 0.4720933139324188,
+          "floor_rel_err": 0.8123824596405029,
+          "norm": 0.01359468512237072
+        },
+        "blocks.2.attention.q_norm.weight": {
+          "cosine": 0.8748841285705566,
+          "rel_err": 0.49006444215774536,
+          "floor_rel_err": 0.6448387503623962,
+          "norm": 0.0003147133975289762
+        },
+        "blocks.2.attention.k_norm.weight": {
+          "cosine": -0.05889870598912239,
+          "rel_err": 2.140413761138916,
+          "floor_rel_err": 0.6143448352813721,
+          "norm": 0.0003662951057776809
+        },
+        "blocks.2.attention_norm.weight": {
+          "cosine": 0.8989551067352295,
+          "rel_err": 0.4696623384952545,
+          "floor_rel_err": 0.5917823314666748,
+          "norm": 0.0006853322847746313
+        },
+        "blocks.2.feed_forward.w1.weight": {
+          "cosine": 0.8929635882377625,
+          "rel_err": 0.4572043716907501,
+          "floor_rel_err": 1.10962975025177,
+          "norm": 0.007925949990749359
+        },
+        "blocks.2.feed_forward.w2.weight": {
+          "cosine": 0.9002948999404907,
+          "rel_err": 0.447002112865448,
+          "floor_rel_err": 0.9904647469520569,
+          "norm": 0.01122147124260664
+        },
+        "blocks.2.feed_forward.w3.weight": {
+          "cosine": 0.8985031247138977,
+          "rel_err": 0.4518543779850006,
+          "floor_rel_err": 1.024727702140808,
+          "norm": 0.008066336624324322
+        },
+        "blocks.2.feed_forward_norm.weight": {
+          "cosine": 0.8955830931663513,
+          "rel_err": 0.46960532665252686,
+          "floor_rel_err": 0.7122392654418945,
+          "norm": 0.0005155848921276629
+        },
+        "blocks.3.attention.w_q.weight": {
+          "cosine": 0.9424672722816467,
+          "rel_err": 0.36252087354660034,
+          "floor_rel_err": 0.8136192560195923,
+          "norm": 0.00750953471288085
+        },
+        "blocks.3.attention.w_k.weight": {
+          "cosine": 0.7771757245063782,
+          "rel_err": 0.646588921546936,
+          "floor_rel_err": 0.9485945701599121,
+          "norm": 0.008367390371859074
+        },
+        "blocks.3.attention.w_v.weight": {
+          "cosine": 0.8117983341217041,
+          "rel_err": 0.6435921788215637,
+          "floor_rel_err": 0.7138106822967529,
+          "norm": 0.013122889213263988
+        },
+        "blocks.3.attention.w_out.weight": {
+          "cosine": 0.9056084156036377,
+          "rel_err": 0.4480679929256439,
+          "floor_rel_err": 0.7205162048339844,
+          "norm": 0.013440667651593685
+        },
+        "blocks.3.attention.q_norm.weight": {
+          "cosine": 0.9520155787467957,
+          "rel_err": 0.35974350571632385,
+          "floor_rel_err": 0.7311643958091736,
+          "norm": 0.0005191792733967304
+        },
+        "blocks.3.attention.k_norm.weight": {
+          "cosine": 0.6054447889328003,
+          "rel_err": 0.8066444396972656,
+          "floor_rel_err": 0.7241717576980591,
+          "norm": 0.0005167115014046431
+        },
+        "blocks.3.attention_norm.weight": {
+          "cosine": 0.882183313369751,
+          "rel_err": 0.49123314023017883,
+          "floor_rel_err": 0.5740581750869751,
+          "norm": 0.000625588814727962
+        },
+        "blocks.3.feed_forward.w1.weight": {
+          "cosine": 0.9087526202201843,
+          "rel_err": 0.4232538044452667,
+          "floor_rel_err": 1.1385136842727661,
+          "norm": 0.00740719772875309
+        },
+        "blocks.3.feed_forward.w2.weight": {
+          "cosine": 0.9138357639312744,
+          "rel_err": 0.41503316164016724,
+          "floor_rel_err": 1.050717830657959,
+          "norm": 0.009324762038886547
+        },
+        "blocks.3.feed_forward.w3.weight": {
+          "cosine": 0.9109309911727905,
+          "rel_err": 0.42296063899993896,
+          "floor_rel_err": 1.0593336820602417,
+          "norm": 0.007529647555202246
+        },
+        "blocks.3.feed_forward_norm.weight": {
+          "cosine": 0.903349757194519,
+          "rel_err": 0.44406604766845703,
+          "floor_rel_err": 0.7866775989532471,
+          "norm": 0.000390403438359499
+        },
+        "blocks.4.attention.w_q.weight": {
+          "cosine": 0.9480321407318115,
+          "rel_err": 0.32105809450149536,
+          "floor_rel_err": 1.1377369165420532,
+          "norm": 0.0032677322160452604
+        },
+        "blocks.4.attention.w_k.weight": {
+          "cosine": 0.757586658000946,
+          "rel_err": 0.6535549759864807,
+          "floor_rel_err": 1.0133439302444458,
+          "norm": 0.005841460544615984
+        },
+        "blocks.4.attention.w_v.weight": {
+          "cosine": 0.8677794337272644,
+          "rel_err": 0.57915198802948,
+          "floor_rel_err": 0.7010217308998108,
+          "norm": 0.013171039521694183
+        },
+        "blocks.4.attention.w_out.weight": {
+          "cosine": 0.923643946647644,
+          "rel_err": 0.40757209062576294,
+          "floor_rel_err": 0.8112229704856873,
+          "norm": 0.011477780528366566
+        },
+        "blocks.4.attention.q_norm.weight": {
+          "cosine": 0.9362063407897949,
+          "rel_err": 0.36142393946647644,
+          "floor_rel_err": 0.8996055126190186,
+          "norm": 0.00019725027959793806
+        },
+        "blocks.4.attention.k_norm.weight": {
+          "cosine": 0.26092472672462463,
+          "rel_err": 1.617592692375183,
+          "floor_rel_err": 0.8477059602737427,
+          "norm": 0.000213748833630234
+        },
+        "blocks.4.attention_norm.weight": {
+          "cosine": 0.9174069166183472,
+          "rel_err": 0.43427950143814087,
+          "floor_rel_err": 0.5959144234657288,
+          "norm": 0.000513206934556365
+        },
+        "blocks.4.feed_forward.w1.weight": {
+          "cosine": 0.9295600652694702,
+          "rel_err": 0.37383851408958435,
+          "floor_rel_err": 1.179443359375,
+          "norm": 0.006772781256586313
+        },
+        "blocks.4.feed_forward.w2.weight": {
+          "cosine": 0.9313185811042786,
+          "rel_err": 0.3728259205818176,
+          "floor_rel_err": 1.0789145231246948,
+          "norm": 0.008545934222638607
+        },
+        "blocks.4.feed_forward.w3.weight": {
+          "cosine": 0.929233968257904,
+          "rel_err": 0.37994852662086487,
+          "floor_rel_err": 1.0735470056533813,
+          "norm": 0.007222636137157679
+        },
+        "blocks.4.feed_forward_norm.weight": {
+          "cosine": 0.9231632351875305,
+          "rel_err": 0.4047066569328308,
+          "floor_rel_err": 0.8307752013206482,
+          "norm": 0.0003119580214843154
+        },
+        "blocks.5.attention.w_q.weight": {
+          "cosine": 0.9586605429649353,
+          "rel_err": 0.2850671112537384,
+          "floor_rel_err": 1.1796021461486816,
+          "norm": 0.003360940609127283
+        },
+        "blocks.5.attention.w_k.weight": {
+          "cosine": 0.8107090592384338,
+          "rel_err": 0.5973653793334961,
+          "floor_rel_err": 1.046575903892517,
+          "norm": 0.00615676399320364
+        },
+        "blocks.5.attention.w_v.weight": {
+          "cosine": 0.9032263159751892,
+          "rel_err": 0.5527310371398926,
+          "floor_rel_err": 0.7115654945373535,
+          "norm": 0.01111801527440548
+        },
+        "blocks.5.attention.w_out.weight": {
+          "cosine": 0.9334028959274292,
+          "rel_err": 0.3873566687107086,
+          "floor_rel_err": 0.7550878524780273,
+          "norm": 0.009275253862142563
+        },
+        "blocks.5.attention.q_norm.weight": {
+          "cosine": 0.9543856382369995,
+          "rel_err": 0.3056205213069916,
+          "floor_rel_err": 0.8902969360351562,
+          "norm": 0.0001815664436435327
+        },
+        "blocks.5.attention.k_norm.weight": {
+          "cosine": 0.5764180421829224,
+          "rel_err": 1.1192208528518677,
+          "floor_rel_err": 0.885363757610321,
+          "norm": 0.00018552957044448704
+        },
+        "blocks.5.attention_norm.weight": {
+          "cosine": 0.9340486526489258,
+          "rel_err": 0.39962226152420044,
+          "floor_rel_err": 0.5121280550956726,
+          "norm": 0.0005704343784600496
+        },
+        "blocks.5.feed_forward.w1.weight": {
+          "cosine": 0.9409741163253784,
+          "rel_err": 0.3427290618419647,
+          "floor_rel_err": 1.187268853187561,
+          "norm": 0.006547489203512669
+        },
+        "blocks.5.feed_forward.w2.weight": {
+          "cosine": 0.9430572986602783,
+          "rel_err": 0.34030428528785706,
+          "floor_rel_err": 1.112404227256775,
+          "norm": 0.0075088245794177055
+        },
+        "blocks.5.feed_forward.w3.weight": {
+          "cosine": 0.9397351145744324,
+          "rel_err": 0.3513816297054291,
+          "floor_rel_err": 1.0615031719207764,
+          "norm": 0.006968888454139233
+        },
+        "blocks.5.feed_forward_norm.weight": {
+          "cosine": 0.9398186206817627,
+          "rel_err": 0.36043792963027954,
+          "floor_rel_err": 0.9126978516578674,
+          "norm": 0.0002495359512977302
+        },
+        "blocks.6.attention.w_q.weight": {
+          "cosine": 0.9568089842796326,
+          "rel_err": 0.2949933409690857,
+          "floor_rel_err": 1.1709003448486328,
+          "norm": 0.0021068118512630463
+        },
+        "blocks.6.attention.w_k.weight": {
+          "cosine": 0.8461300730705261,
+          "rel_err": 0.5658437609672546,
+          "floor_rel_err": 0.985785722732544,
+          "norm": 0.0032789527904242277
+        },
+        "blocks.6.attention.w_v.weight": {
+          "cosine": 0.9112293720245361,
+          "rel_err": 0.5471951365470886,
+          "floor_rel_err": 0.6477118134498596,
+          "norm": 0.009981963783502579
+        },
+        "blocks.6.attention.w_out.weight": {
+          "cosine": 0.9447314739227295,
+          "rel_err": 0.3556812107563019,
+          "floor_rel_err": 0.8306428790092468,
+          "norm": 0.008077106438577175
+        },
+        "blocks.6.attention.q_norm.weight": {
+          "cosine": 0.9636102914810181,
+          "rel_err": 0.2826310992240906,
+          "floor_rel_err": 0.8482555150985718,
+          "norm": 0.00012461241567507386
+        },
+        "blocks.6.attention.k_norm.weight": {
+          "cosine": 0.6309844851493835,
+          "rel_err": 0.8561127185821533,
+          "floor_rel_err": 0.8367377519607544,
+          "norm": 0.00012975487334188074
+        },
+        "blocks.6.attention_norm.weight": {
+          "cosine": 0.939022421836853,
+          "rel_err": 0.3793394863605499,
+          "floor_rel_err": 0.5861675143241882,
+          "norm": 0.00040598647319711745
+        },
+        "blocks.6.feed_forward.w1.weight": {
+          "cosine": 0.9513201117515564,
+          "rel_err": 0.3120720386505127,
+          "floor_rel_err": 1.207741379737854,
+          "norm": 0.00602306704968214
+        },
+        "blocks.6.feed_forward.w2.weight": {
+          "cosine": 0.9516234993934631,
+          "rel_err": 0.3137799799442291,
+          "floor_rel_err": 1.1305906772613525,
+          "norm": 0.006976428907364607
+        },
+        "blocks.6.feed_forward.w3.weight": {
+          "cosine": 0.949638307094574,
+          "rel_err": 0.32310783863067627,
+          "floor_rel_err": 1.0684175491333008,
+          "norm": 0.006696971133351326
+        },
+        "blocks.6.feed_forward_norm.weight": {
+          "cosine": 0.946845531463623,
+          "rel_err": 0.33808502554893494,
+          "floor_rel_err": 0.9424396753311157,
+          "norm": 0.00021097774151712656
+        },
+        "blocks.7.attention.w_q.weight": {
+          "cosine": 0.969645082950592,
+          "rel_err": 0.2473149299621582,
+          "floor_rel_err": 1.1940014362335205,
+          "norm": 0.0020402325317263603
+        },
+        "blocks.7.attention.w_k.weight": {
+          "cosine": 0.8106663823127747,
+          "rel_err": 0.5889853239059448,
+          "floor_rel_err": 1.0411509275436401,
+          "norm": 0.0031581183429807425
+        },
+        "blocks.7.attention.w_v.weight": {
+          "cosine": 0.8984763026237488,
+          "rel_err": 0.529375433921814,
+          "floor_rel_err": 0.7247658371925354,
+          "norm": 0.00960412435233593
+        },
+        "blocks.7.attention.w_out.weight": {
+          "cosine": 0.9535738229751587,
+          "rel_err": 0.32103195786476135,
+          "floor_rel_err": 0.9613737463951111,
+          "norm": 0.006803043186664581
+        },
+        "blocks.7.attention.q_norm.weight": {
+          "cosine": 0.9652059078216553,
+          "rel_err": 0.2617190182209015,
+          "floor_rel_err": 0.9710802435874939,
+          "norm": 0.00010555004701018333
+        },
+        "blocks.7.attention.k_norm.weight": {
+          "cosine": 0.32853084802627563,
+          "rel_err": 1.488847017288208,
+          "floor_rel_err": 0.9718245267868042,
+          "norm": 0.00011106948659289628
+        },
+        "blocks.7.attention_norm.weight": {
+          "cosine": 0.9498714804649353,
+          "rel_err": 0.34908154606819153,
+          "floor_rel_err": 0.7236518859863281,
+          "norm": 0.00029510256717912853
+        },
+        "blocks.7.feed_forward.w1.weight": {
+          "cosine": 0.9639050960540771,
+          "rel_err": 0.2692781090736389,
+          "floor_rel_err": 1.2355728149414062,
+          "norm": 0.0054976544342935085
+        },
+        "blocks.7.feed_forward.w2.weight": {
+          "cosine": 0.960424542427063,
+          "rel_err": 0.28498348593711853,
+          "floor_rel_err": 1.149937391281128,
+          "norm": 0.006436941213905811
+        },
+        "blocks.7.feed_forward.w3.weight": {
+          "cosine": 0.9601005911827087,
+          "rel_err": 0.2876138687133789,
+          "floor_rel_err": 1.0968016386032104,
+          "norm": 0.00623711384832859
+        },
+        "blocks.7.feed_forward_norm.weight": {
+          "cosine": 0.956150233745575,
+          "rel_err": 0.30914267897605896,
+          "floor_rel_err": 0.9837099313735962,
+          "norm": 0.00018323778931517154
+        },
+        "blocks.8.attention.w_q.weight": {
+          "cosine": 0.9876919984817505,
+          "rel_err": 0.15860357880592346,
+          "floor_rel_err": 1.1577345132827759,
+          "norm": 0.0031164209358394146
+        },
+        "blocks.8.attention.w_k.weight": {
+          "cosine": 0.8478670120239258,
+          "rel_err": 0.5524945855140686,
+          "floor_rel_err": 1.1023463010787964,
+          "norm": 0.004600639920681715
+        },
+        "blocks.8.attention.w_v.weight": {
+          "cosine": 0.9487018585205078,
+          "rel_err": 0.4933032989501953,
+          "floor_rel_err": 0.7734158039093018,
+          "norm": 0.011334623210132122
+        },
+        "blocks.8.attention.w_out.weight": {
+          "cosine": 0.9687525629997253,
+          "rel_err": 0.2632735073566437,
+          "floor_rel_err": 1.0056583881378174,
+          "norm": 0.00631695706397295
+        },
+        "blocks.8.attention.q_norm.weight": {
+          "cosine": 0.9940005540847778,
+          "rel_err": 0.12353260815143585,
+          "floor_rel_err": 0.7169309854507446,
+          "norm": 0.00022776144032832235
+        },
+        "blocks.8.attention.k_norm.weight": {
+          "cosine": 0.7772505879402161,
+          "rel_err": 0.6334011554718018,
+          "floor_rel_err": 0.6943640112876892,
+          "norm": 0.00023347293608821929
+        },
+        "blocks.8.attention_norm.weight": {
+          "cosine": 0.959890604019165,
+          "rel_err": 0.3128194808959961,
+          "floor_rel_err": 0.7035506963729858,
+          "norm": 0.0002661201870068908
+        },
+        "blocks.8.feed_forward.w1.weight": {
+          "cosine": 0.978759229183197,
+          "rel_err": 0.20697137713432312,
+          "floor_rel_err": 1.2686673402786255,
+          "norm": 0.0048263827338814735
+        },
+        "blocks.8.feed_forward.w2.weight": {
+          "cosine": 0.9751914143562317,
+          "rel_err": 0.22503186762332916,
+          "floor_rel_err": 1.1884288787841797,
+          "norm": 0.005635315086692572
+        },
+        "blocks.8.feed_forward.w3.weight": {
+          "cosine": 0.9761884212493896,
+          "rel_err": 0.22109511494636536,
+          "floor_rel_err": 1.1461377143859863,
+          "norm": 0.005409738514572382
+        },
+        "blocks.8.feed_forward_norm.weight": {
+          "cosine": 0.9700631499290466,
+          "rel_err": 0.249308243393898,
+          "floor_rel_err": 1.1053991317749023,
+          "norm": 0.00014206919877324253
+        },
+        "blocks.9.attention.w_q.weight": {
+          "cosine": 0.992581307888031,
+          "rel_err": 0.1228729635477066,
+          "floor_rel_err": 1.2347873449325562,
+          "norm": 0.0018086910713464022
+        },
+        "blocks.9.attention.w_k.weight": {
+          "cosine": 0.8539450168609619,
+          "rel_err": 0.5515860915184021,
+          "floor_rel_err": 1.078526258468628,
+          "norm": 0.002713157329708338
+        },
+        "blocks.9.attention.w_v.weight": {
+          "cosine": 0.9507036805152893,
+          "rel_err": 0.48352283239364624,
+          "floor_rel_err": 0.7937807440757751,
+          "norm": 0.007226991467177868
+        },
+        "blocks.9.attention.w_out.weight": {
+          "cosine": 0.977616012096405,
+          "rel_err": 0.2202649712562561,
+          "floor_rel_err": 1.0315580368041992,
+          "norm": 0.0048927911557257175
+        },
+        "blocks.9.attention.q_norm.weight": {
+          "cosine": 0.9924724102020264,
+          "rel_err": 0.12531939148902893,
+          "floor_rel_err": 1.0564597845077515,
+          "norm": 9.601854253560305e-05
+        },
+        "blocks.9.attention.k_norm.weight": {
+          "cosine": 0.6052834391593933,
+          "rel_err": 0.8387362957000732,
+          "floor_rel_err": 1.0388559103012085,
+          "norm": 9.899221186060458e-05
+        },
+        "blocks.9.attention_norm.weight": {
+          "cosine": 0.9679899215698242,
+          "rel_err": 0.267438679933548,
+          "floor_rel_err": 0.7548373341560364,
+          "norm": 0.00022072474530432373
+        },
+        "blocks.9.feed_forward.w1.weight": {
+          "cosine": 0.9858075976371765,
+          "rel_err": 0.1696060448884964,
+          "floor_rel_err": 1.2793703079223633,
+          "norm": 0.004626049660146236
+        },
+        "blocks.9.feed_forward.w2.weight": {
+          "cosine": 0.9826977252960205,
+          "rel_err": 0.18767938017845154,
+          "floor_rel_err": 1.2092506885528564,
+          "norm": 0.005262134596705437
+        },
+        "blocks.9.feed_forward.w3.weight": {
+          "cosine": 0.9839577078819275,
+          "rel_err": 0.18132953345775604,
+          "floor_rel_err": 1.1682590246200562,
+          "norm": 0.0050746602937579155
+        },
+        "blocks.9.feed_forward_norm.weight": {
+          "cosine": 0.9791367650032043,
+          "rel_err": 0.20688723027706146,
+          "floor_rel_err": 1.1452888250350952,
+          "norm": 0.00012360484106466174
+        },
+        "blocks.10.attention.w_q.weight": {
+          "cosine": 0.9871481657028198,
+          "rel_err": 0.16090330481529236,
+          "floor_rel_err": 1.1913213729858398,
+          "norm": 0.0012478397693485022
+        },
+        "blocks.10.attention.w_k.weight": {
+          "cosine": 0.8569483160972595,
+          "rel_err": 0.5263270139694214,
+          "floor_rel_err": 1.0527989864349365,
+          "norm": 0.0018609053222462535
+        },
+        "blocks.10.attention.w_v.weight": {
+          "cosine": 0.9320858716964722,
+          "rel_err": 0.47412145137786865,
+          "floor_rel_err": 0.8718613982200623,
+          "norm": 0.004502882715314627
+        },
+        "blocks.10.attention.w_out.weight": {
+          "cosine": 0.9803943634033203,
+          "rel_err": 0.20541831851005554,
+          "floor_rel_err": 0.9700160622596741,
+          "norm": 0.004212798085063696
+        },
+        "blocks.10.attention.q_norm.weight": {
+          "cosine": 0.9844596982002258,
+          "rel_err": 0.17631229758262634,
+          "floor_rel_err": 0.9656599164009094,
+          "norm": 6.697315984638408e-05
+        },
+        "blocks.10.attention.k_norm.weight": {
+          "cosine": 0.5335281491279602,
+          "rel_err": 0.970245361328125,
+          "floor_rel_err": 0.9083987474441528,
+          "norm": 6.794707587687299e-05
+        },
+        "blocks.10.attention_norm.weight": {
+          "cosine": 0.9781339168548584,
+          "rel_err": 0.222769096493721,
+          "floor_rel_err": 0.6992570757865906,
+          "norm": 0.00022616321803070605
+        },
+        "blocks.10.feed_forward.w1.weight": {
+          "cosine": 0.9894669055938721,
+          "rel_err": 0.14654089510440826,
+          "floor_rel_err": 1.2830331325531006,
+          "norm": 0.004467665683478117
+        },
+        "blocks.10.feed_forward.w2.weight": {
+          "cosine": 0.9858270883560181,
+          "rel_err": 0.17014014720916748,
+          "floor_rel_err": 1.2075788974761963,
+          "norm": 0.005038010887801647
+        },
+        "blocks.10.feed_forward.w3.weight": {
+          "cosine": 0.9878253936767578,
+          "rel_err": 0.15824057161808014,
+          "floor_rel_err": 1.1695295572280884,
+          "norm": 0.004879501182585955
+        },
+        "blocks.10.feed_forward_norm.weight": {
+          "cosine": 0.9833330512046814,
+          "rel_err": 0.18354766070842743,
+          "floor_rel_err": 1.1433533430099487,
+          "norm": 0.00011352320143487304
+        },
+        "blocks.11.attention.w_q.weight": {
+          "cosine": 0.9948510527610779,
+          "rel_err": 0.10233241319656372,
+          "floor_rel_err": 1.117508053779602,
+          "norm": 0.0015918832505121827
+        },
+        "blocks.11.attention.w_k.weight": {
+          "cosine": 0.8461113572120667,
+          "rel_err": 0.5550851821899414,
+          "floor_rel_err": 0.9629175662994385,
+          "norm": 0.002291252603754401
+        },
+        "blocks.11.attention.w_v.weight": {
+          "cosine": 0.9500422477722168,
+          "rel_err": 0.46382972598075867,
+          "floor_rel_err": 0.8425525426864624,
+          "norm": 0.004882846958935261
+        },
+        "blocks.11.attention.w_out.weight": {
+          "cosine": 0.9873144030570984,
+          "rel_err": 0.1616327166557312,
+          "floor_rel_err": 1.0645911693572998,
+          "norm": 0.003704945556819439
+        },
+        "blocks.11.attention.q_norm.weight": {
+          "cosine": 0.9971319437026978,
+          "rel_err": 0.07760566473007202,
+          "floor_rel_err": 0.6899486184120178,
+          "norm": 0.00011763624206651002
+        },
+        "blocks.11.attention.k_norm.weight": {
+          "cosine": 0.5462093949317932,
+          "rel_err": 0.877183735370636,
+          "floor_rel_err": 0.6894729137420654,
+          "norm": 0.0001177195372292772
+        },
+        "blocks.11.attention_norm.weight": {
+          "cosine": 0.9819787740707397,
+          "rel_err": 0.19383886456489563,
+          "floor_rel_err": 0.8305774927139282,
+          "norm": 0.00016782864986453205
+        },
+        "blocks.11.feed_forward.w1.weight": {
+          "cosine": 0.9935207962989807,
+          "rel_err": 0.1155674010515213,
+          "floor_rel_err": 1.2863948345184326,
+          "norm": 0.004315689671784639
+        },
+        "blocks.11.feed_forward.w2.weight": {
+          "cosine": 0.9910579919815063,
+          "rel_err": 0.13546167314052582,
+          "floor_rel_err": 1.2167834043502808,
+          "norm": 0.0048601338639855385
+        },
+        "blocks.11.feed_forward.w3.weight": {
+          "cosine": 0.9925467371940613,
+          "rel_err": 0.12405633181333542,
+          "floor_rel_err": 1.1820710897445679,
+          "norm": 0.004689591936767101
+        },
+        "blocks.11.feed_forward_norm.weight": {
+          "cosine": 0.9900308847427368,
+          "rel_err": 0.14221428334712982,
+          "floor_rel_err": 1.1260933876037598,
+          "norm": 0.00010916547034867108
+        },
+        "blocks.12.attention.w_q.weight": {
+          "cosine": 0.996277391910553,
+          "rel_err": 0.08703583478927612,
+          "floor_rel_err": 1.0382965803146362,
+          "norm": 0.0015827860916033387
+        },
+        "blocks.12.attention.w_k.weight": {
+          "cosine": 0.8402806520462036,
+          "rel_err": 0.596523642539978,
+          "floor_rel_err": 0.864756166934967,
+          "norm": 0.002286311471834779
+        },
+        "blocks.12.attention.w_v.weight": {
+          "cosine": 0.948711633682251,
+          "rel_err": 0.4526117742061615,
+          "floor_rel_err": 0.921513020992279,
+          "norm": 0.0041101835668087006
+        },
+        "blocks.12.attention.w_out.weight": {
+          "cosine": 0.9935317039489746,
+          "rel_err": 0.1142008826136589,
+          "floor_rel_err": 1.0724385976791382,
+          "norm": 0.003381076967343688
+        },
+        "blocks.12.attention.q_norm.weight": {
+          "cosine": 0.9974793791770935,
+          "rel_err": 0.07233110070228577,
+          "floor_rel_err": 0.6959319114685059,
+          "norm": 0.00010566359560471028
+        },
+        "blocks.12.attention.k_norm.weight": {
+          "cosine": 0.6785305738449097,
+          "rel_err": 0.7363632321357727,
+          "floor_rel_err": 0.6569953560829163,
+          "norm": 0.00010774052498163655
+        },
+        "blocks.12.attention_norm.weight": {
+          "cosine": 0.9902278184890747,
+          "rel_err": 0.13966470956802368,
+          "floor_rel_err": 0.8370922207832336,
+          "norm": 0.00015344777784775943
+        },
+        "blocks.12.feed_forward.w1.weight": {
+          "cosine": 0.996744692325592,
+          "rel_err": 0.08314179629087448,
+          "floor_rel_err": 1.2775248289108276,
+          "norm": 0.0042176940478384495
+        },
+        "blocks.12.feed_forward.w2.weight": {
+          "cosine": 0.9954582452774048,
+          "rel_err": 0.09748401492834091,
+          "floor_rel_err": 1.2131214141845703,
+          "norm": 0.00471670413389802
+        },
+        "blocks.12.feed_forward.w3.weight": {
+          "cosine": 0.9963329434394836,
+          "rel_err": 0.08820603787899017,
+          "floor_rel_err": 1.1757889986038208,
+          "norm": 0.004529165104031563
+        },
+        "blocks.12.feed_forward_norm.weight": {
+          "cosine": 0.9950971007347107,
+          "rel_err": 0.09926339983940125,
+          "floor_rel_err": 1.1557241678237915,
+          "norm": 0.00010338517313357443
+        },
+        "blocks.13.attention.w_q.weight": {
+          "cosine": 0.9939162135124207,
+          "rel_err": 0.11716462671756744,
+          "floor_rel_err": 1.1069756746292114,
+          "norm": 0.0011598598212003708
+        },
+        "blocks.13.attention.w_k.weight": {
+          "cosine": 0.8408603668212891,
+          "rel_err": 0.5744827389717102,
+          "floor_rel_err": 0.7514435052871704,
+          "norm": 0.00213222810998559
+        },
+        "blocks.13.attention.w_v.weight": {
+          "cosine": 0.9425785541534424,
+          "rel_err": 0.4345029592514038,
+          "floor_rel_err": 0.9151320457458496,
+          "norm": 0.0028145364485681057
+        },
+        "blocks.13.attention.w_out.weight": {
+          "cosine": 0.99594646692276,
+          "rel_err": 0.09037258476018906,
+          "floor_rel_err": 0.9552607536315918,
+          "norm": 0.002993882168084383
+        },
+        "blocks.13.attention.q_norm.weight": {
+          "cosine": 0.9951801896095276,
+          "rel_err": 0.17457790672779083,
+          "floor_rel_err": 0.517340898513794,
+          "norm": 9.719539957586676e-05
+        },
+        "blocks.13.attention.k_norm.weight": {
+          "cosine": 0.12931227684020996,
+          "rel_err": 1.1899582147598267,
+          "floor_rel_err": 0.5404201149940491,
+          "norm": 9.2028480139561e-05
+        },
+        "blocks.13.attention_norm.weight": {
+          "cosine": 0.993905782699585,
+          "rel_err": 0.11023622751235962,
+          "floor_rel_err": 0.807178258895874,
+          "norm": 0.00015470947255380452
+        },
+        "blocks.13.feed_forward.w1.weight": {
+          "cosine": 0.9982636570930481,
+          "rel_err": 0.06228459253907204,
+          "floor_rel_err": 1.266006350517273,
+          "norm": 0.0041312784887850285
+        },
+        "blocks.13.feed_forward.w2.weight": {
+          "cosine": 0.9976303577423096,
+          "rel_err": 0.07177384197711945,
+          "floor_rel_err": 1.1946529150009155,
+          "norm": 0.004641838371753693
+        },
+        "blocks.13.feed_forward.w3.weight": {
+          "cosine": 0.9978426694869995,
+          "rel_err": 0.06894104182720184,
+          "floor_rel_err": 1.1665496826171875,
+          "norm": 0.004405117128044367
+        },
+        "blocks.13.feed_forward_norm.weight": {
+          "cosine": 0.997780442237854,
+          "rel_err": 0.06659439951181412,
+          "floor_rel_err": 1.1094681024551392,
+          "norm": 0.000102447927929461
+        },
+        "blocks.14.attention.w_q.weight": {
+          "cosine": 0.9956943392753601,
+          "rel_err": 0.0967751070857048,
+          "floor_rel_err": 1.0954374074935913,
+          "norm": 0.0008967668400146067
+        },
+        "blocks.14.attention.w_k.weight": {
+          "cosine": 0.8723201155662537,
+          "rel_err": 0.542090654373169,
+          "floor_rel_err": 0.7989142537117004,
+          "norm": 0.001485694432631135
+        },
+        "blocks.14.attention.w_v.weight": {
+          "cosine": 0.9422376155853271,
+          "rel_err": 0.4324607253074646,
+          "floor_rel_err": 0.9537103772163391,
+          "norm": 0.0023060617968440056
+        },
+        "blocks.14.attention.w_out.weight": {
+          "cosine": 0.9976738095283508,
+          "rel_err": 0.06881967186927795,
+          "floor_rel_err": 0.8808210492134094,
+          "norm": 0.0027764735277742147
+        },
+        "blocks.14.attention.q_norm.weight": {
+          "cosine": 0.9949958324432373,
+          "rel_err": 0.12782596051692963,
+          "floor_rel_err": 0.5800648927688599,
+          "norm": 6.142180791357532e-05
+        },
+        "blocks.14.attention.k_norm.weight": {
+          "cosine": 0.44761866331100464,
+          "rel_err": 0.9202553033828735,
+          "floor_rel_err": 0.5184887051582336,
+          "norm": 6.85502018313855e-05
+        },
+        "blocks.14.attention_norm.weight": {
+          "cosine": 0.9961087107658386,
+          "rel_err": 0.08813583105802536,
+          "floor_rel_err": 0.734455406665802,
+          "norm": 0.00015811588673386723
+        },
+        "blocks.14.feed_forward.w1.weight": {
+          "cosine": 0.9987172484397888,
+          "rel_err": 0.05434209853410721,
+          "floor_rel_err": 1.2518576383590698,
+          "norm": 0.004081913735717535
+        },
+        "blocks.14.feed_forward.w2.weight": {
+          "cosine": 0.9983924627304077,
+          "rel_err": 0.060398828238248825,
+          "floor_rel_err": 1.1588507890701294,
+          "norm": 0.004624844528734684
+        },
+        "blocks.14.feed_forward.w3.weight": {
+          "cosine": 0.998393714427948,
+          "rel_err": 0.06063684821128845,
+          "floor_rel_err": 1.151718020439148,
+          "norm": 0.004227461293339729
+        },
+        "blocks.14.feed_forward_norm.weight": {
+          "cosine": 0.9983786344528198,
+          "rel_err": 0.056975118815898895,
+          "floor_rel_err": 1.0506831407546997,
+          "norm": 0.00010562011448200792
+        },
+        "blocks.15.attention.w_q.weight": {
+          "cosine": 1.0000373125076294,
+          "rel_err": 0.004236117471009493,
+          "floor_rel_err": 0.9787887930870056,
+          "norm": 0.000933626783080399
+        },
+        "blocks.15.attention.w_k.weight": {
+          "cosine": 0.8579031825065613,
+          "rel_err": 0.5974993109703064,
+          "floor_rel_err": 0.6863131523132324,
+          "norm": 0.00151498569175601
+        },
+        "blocks.15.attention.w_v.weight": {
+          "cosine": 0.9299395680427551,
+          "rel_err": 0.49573466181755066,
+          "floor_rel_err": 0.7923300862312317,
+          "norm": 0.002376976190134883
+        },
+        "blocks.15.attention.w_out.weight": {
+          "cosine": 1.0000348091125488,
+          "rel_err": 0.003374440362676978,
+          "floor_rel_err": 0.8218563199043274,
+          "norm": 0.0027183040510863066
+        },
+        "blocks.15.attention.q_norm.weight": {
+          "cosine": 0.9999987483024597,
+          "rel_err": 0.0015482292510569096,
+          "floor_rel_err": 0.5403109788894653,
+          "norm": 6.813448999309912e-05
+        },
+        "blocks.15.attention.k_norm.weight": {
+          "cosine": 0.3849720060825348,
+          "rel_err": 0.9268027544021606,
+          "floor_rel_err": 0.5403831005096436,
+          "norm": 6.966813816688955e-05
+        },
+        "blocks.15.attention_norm.weight": {
+          "cosine": 0.9999989867210388,
+          "rel_err": 0.0014222689205780625,
+          "floor_rel_err": 0.6920233964920044,
+          "norm": 0.00016877890448085964
+        },
+        "blocks.15.feed_forward.w1.weight": {
+          "cosine": 1.0002137422561646,
+          "rel_err": 0.0019952033180743456,
+          "floor_rel_err": 1.196486473083496,
+          "norm": 0.004252599086612463
+        },
+        "blocks.15.feed_forward.w2.weight": {
+          "cosine": 1.000223159790039,
+          "rel_err": 0.003286055289208889,
+          "floor_rel_err": 1.0557204484939575,
+          "norm": 0.004856497514992952
+        },
+        "blocks.15.feed_forward.w3.weight": {
+          "cosine": 1.000245213508606,
+          "rel_err": 0.0018229249399155378,
+          "floor_rel_err": 1.0936330556869507,
+          "norm": 0.004110192880034447
+        },
+        "blocks.15.feed_forward_norm.weight": {
+          "cosine": 0.9999990463256836,
+          "rel_err": 0.0014281878247857094,
+          "floor_rel_err": 0.8831450939178467,
+          "norm": 0.00012949606752954423
+        },
+        "lm_head.norm.weight": {
+          "cosine": 0.9999991655349731,
+          "rel_err": 0.0012655813479796052,
+          "floor_rel_err": 0.7500630021095276,
+          "norm": 0.0007825545035302639
+        },
+        "lm_head.w_out.weight": {
+          "cosine": 1.0232396125793457,
+          "rel_err": 0.0020458302460610867,
+          "floor_rel_err": 0.9115984439849854,
+          "norm": 0.02850540541112423
+        }
+      },
+      "ce_abs_diff": 0.0,
+      "rel_err_over_floor": 0.46809830810984954,
+      "gate": {
+        "ce_matches": true,
+        "finite": true,
+        "under_half_floor": true,
+        "pass": true
+      }
+    }
+  },
+  "all_pass": false
+}

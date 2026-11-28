@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# usage: par_submit.sh CHAIN SEQ [DEPENDS_ON_JOBID]   -> prints the new job id
+set -Eeuo pipefail
+CHAIN="$1"; SEQ="$2"; DEP="${3:-}"
+dep=(); [[ -z "${DEP}" ]] || dep=(--dependency="afterany:${DEP}")
+exec sbatch --parsable "${dep[@]}" --exclude=wheat-01 --partition=normal,gpu --qos=normal \
+  --nodes=1 --ntasks=1 --gpus-per-node=1 --cpus-per-task=2 --mem=12000M --constraint=GPU_SKU:L40S \
+  --chdir=__E__ __NICE__ --time=__TIME__ --job-name=__NAME__ \
+  --output="__OUT__/parallel/logs/job-c${CHAIN}-s${SEQ}-%j.out" --error="__OUT__/parallel/logs/job-c${CHAIN}-s${SEQ}-%j.err" \
+  --export=ALL,RUN_DIR=__E__,OUT_DIR=__OUT__,REF_PATH=__REF__,CHAIN="${CHAIN}",SEQ="${SEQ}",SCRIPTS_DIR=__E__/scripts-smallref,REPO_DIR=__E__/OLMo-core-smallref \
+  "__OUT__/par_job.sbatch"

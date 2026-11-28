@@ -24,8 +24,11 @@ Arm-by-arm contract table: [arms/README.md](arms/README.md). Contamination audit
 Section 2.3): [contamination/](contamination/). Code that built the training corpus and
 the reference corpus from Hugging Face sources (Appendix A): [`../../datasets/`](../../datasets/).
 `python fit_and_plot.py` reproduces Table 1, every paired difference below, and Figures 1
-and 2 ([`figures/`](figures/)) from the committed curve cache; `python flops.py` reproduces
-Table 2's FLOPs.
+to 3 ([`figures/`](figures/)) from the committed curve cache; `python flops.py` reproduces
+Table 2's FLOPs. `python figure4_switch.py` and `python figure5_reference_sweep.py` draw
+Figures 4 and 5 (the switch runs, Section 4.2, and the reference sweep, Section 4.4) from
+[`token_selection_370m_followup_curves.json`](token_selection_370m_followup_curves.json),
+the five follow-up runs' on-disk task-loss evaluations.
 
 **Data availability.** We do not redistribute these datasets or our derived subsets. Each
 corpus can be rebuilt byte for byte from its public Hugging Face sources with the document

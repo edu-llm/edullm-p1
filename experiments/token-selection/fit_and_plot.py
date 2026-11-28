@@ -698,6 +698,84 @@ def figure2(results: dict[str, dict], fig_dir: Path) -> None:
     plt.close(fig)
 
 
+def figure3(results: dict[str, dict], fig_dir: Path) -> None:
+    """RHO-1's per-step lead over the full-loss control (Section 4.1).
+
+    Plotted as full-loss minus RHO-1, so a positive value means RHO-1 is ahead.
+    The shaded envelope around zero spans +/- the absolute gap between the two
+    random-control seeds at the same step, the only run-to-run noise reference we
+    have (one pair of seeds): a lead outside it is larger than that seed gap.
+    Dotted verticals mark the two switch-to-full-loss checkpoints.
+    """
+    import matplotlib.pyplot as plt
+
+    steps = results["control"]["steps"]
+    for key in ("rho_1", *(f"{k}__seedfit" for k in RANDOM_SEED_KEYS)):
+        if not np.array_equal(results[key]["steps"], steps):
+            raise ValueError(f"{key} does not share the full-loss control's eval grid")
+    lead = results["control"]["loss"] - results["rho_1"]["loss"]
+    seed_a, seed_b = (results[f"{k}__seedfit"]["loss"] for k in RANDOM_SEED_KEYS)
+    seed_gap = np.abs(seed_b - seed_a)
+
+    fig, ax = plt.subplots(figsize=(12, 5.6), dpi=150)
+    ax.axhline(0.0, color="#999999", linestyle="--", linewidth=1.2, zorder=1)
+    for x in (625, 1000):
+        ax.axvline(x, color="#555555", linestyle=":", linewidth=1.4, zorder=1)
+        # Labelled along the bottom edge: the legend fills the top right.
+        ax.text(
+            x + 18,
+            -0.067,
+            f"switch at {x}",
+            fontsize=11.5 * F1,
+            color="#555555",
+            ha="left",
+            va="bottom",
+        )
+    ax.plot(
+        steps,
+        lead,
+        color=COLOR["rho_1"],
+        linestyle=LINESTYLE["rho_1"],
+        marker=MARKER["rho_1"],
+        markersize=7,
+        linewidth=1.8,
+        label="RHO-1 lead over full-loss control",
+        zorder=3,
+    )
+    ax.fill_between(
+        steps,
+        -seed_gap,
+        seed_gap,
+        color=COLOR["random_control"],
+        alpha=0.25,
+        linewidth=0,
+        label="± random-control seed gap |seed 69 − seed 42|",
+        zorder=2,
+    )
+
+    ax.set_xlabel("Training step", fontsize=17 * F1)
+    ax.set_ylabel("Macro task-loss bpb difference", fontsize=15 * F1)
+    ax.set_xlim(-40, 2420)
+    ax.set_ylim(-0.07, 0.135)
+    ax.tick_params(labelsize=14 * F1)
+    ax.grid(axis="y", color="#dddddd", linewidth=0.8)
+    ax.set_axisbelow(True)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.legend(
+        fontsize=12.5 * F1,
+        loc="upper right",
+        handletextpad=0.4,
+        handlelength=1.6,
+        borderpad=0.35,
+        labelspacing=0.35,
+    )
+
+    fig.tight_layout()
+    _save(fig, fig_dir, "figure3_rho1_lead")
+    plt.close(fig)
+
+
 def _save(fig, fig_dir: Path, stem: str) -> None:
     fig_dir.mkdir(parents=True, exist_ok=True)
     for ext in ("png",):
@@ -889,6 +967,7 @@ def main() -> None:
         print("Rendering figures ...")
         figure1(results, args.fig_dir)
         figure2(results, args.fig_dir)
+        figure3(results, args.fig_dir)
 
     if args.write_json:
         print()

@@ -37,6 +37,15 @@ evaluations, and splits the step-625 switch's lead by benchmark (paper Appendix 
 [`token_selection_370m_sensitivity.json`](token_selection_370m_sensitivity.json); the
 per-label scores it splits are in
 [`token_selection_370m_switch_per_task.json`](token_selection_370m_switch_per_task.json).
+`python per_benchmark.py` reports every run's bpb on each of the 10 benchmarks at step 2360
+and refits a 10-benchmark macro (each benchmark's labels averaged first, so MMLU gets 10% of
+the weight instead of 40%) under the Table 1 protocol (paper Appendix D), into
+[`token_selection_370m_per_benchmark.json`](token_selection_370m_per_benchmark.json). It reads
+[`token_selection_370m_per_label.json`](token_selection_370m_per_label.json), all 20 per-label
+scores at every evaluated step of all 14 runs, and first checks that their means reproduce every
+committed macro curve. Under the 10-benchmark macro, RHO-1 is significantly worse than the random
+control (0.0121 bpb, p = 0.0231) and both switch runs trail the full-loss control (0.0099 bpb,
+p = 0.0473, and 0.0155 bpb, p = 0.0034), while still beating RHO-1.
 
 **Data availability.** We do not redistribute these datasets or our derived subsets. Each
 corpus can be rebuilt byte for byte from its public Hugging Face sources with the document

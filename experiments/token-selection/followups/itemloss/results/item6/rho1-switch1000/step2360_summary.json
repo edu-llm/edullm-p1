@@ -1,0 +1,23 @@
+{
+ "arm": "rho1-switch1000",
+ "step": 2360,
+ "preflight": false,
+ "device": "cuda:0",
+ "gpu": "NVIDIA L40S",
+ "dtype": "bfloat16 weights (mask_match.py convention)",
+ "microbatch": 8,
+ "order_file": "/scratch/users/nzhao2/agent-runs/token-selection-370m-20260927-201544/runs/rho1-switch1000/work/rho1-switch1000/main/global_indices_dataset_size4885156_epoch1_seed42_v1.npy",
+ "order_seed": 42,
+ "order_sha256": "2683ea72bed3ce6a9995528eb4537edd1fde4cae34dffb4dca44b5e1ec19b562",
+ "start_position": 4833280,
+ "n_rows": 51876,
+ "ce_sum_nats": 269848576.16463506,
+ "n_tokens": 106190172,
+ "n_bytes": 388549278,
+ "mean_ce_nats_per_token": 2.5411822118965497,
+ "bits_per_byte": 1.0019557998603894,
+ "byte_note": "allenai_dolma2.json: 22 special tokens at 0 bytes, 0 non-byte-level pieces",
+ "rows_file": "/scratch/users/nzhao2/agent-runs/token-selection-370m-20260927-201544/analysis/itemloss-20261129-164305/item6/rho1-switch1000/step2360_heldout.csv.gz",
+ "seconds": 1372.4,
+ "complete": true
+}

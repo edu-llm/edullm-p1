@@ -19,4 +19,4 @@ and the step-625 and step-1000 switch runs.
 
 `PREFLIGHT=1` runs both scripts' CPU-only `--preflight` mode. On FarmShare the job ran from
 `analysis/itemloss-20261129-164305/` under the token-selection run directory: CPU preflight
-job 2039067 (passed), GPU job 2040904.
+job 2039067 (passed), GPU job 2041653 (`gpu` partition and QoS, 1 L40S, 17 CPUs, 68,000 MB, 8 h).

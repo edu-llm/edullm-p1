@@ -15,7 +15,7 @@ which tokens contribute to the loss:
   * Attention          -- last-block attention top-k
   * BLADE              -- dynamic-reference excess loss
   * Perplexity         -- middle-perplexity band
-  * REL-EMA            -- self-reference EMA excess loss
+  * REL-EMA            -- self-reference EMA excess loss ("EMA excess loss" in the paper)
 
 The metric is held-out macro bits-per-byte (``eval/macro_bpb``), lower better.
 
@@ -127,10 +127,11 @@ EXPECTED_FIT_STEPS = tuple(range(MIN_STEP, 2251, 125)) + (2360,)
 # Font scale, applied to the original (1.0x) sizes in each figure. Figure 2 has
 # room for the full 1.5. Figure 1 does not: its legend sits inside the axes and
 # widens toward the inset as the type grows, and once the last legend entry
-# reaches the inset's topmost y-ticklabel the two overprint. Measured on the
-# rendered figure, 1.28 clears it by ~24px and 1.29 does not -- the legend wraps
-# wider there. Anchoring the legend at the axes' left edge and tightening its
-# internal padding (both below) are what raise the ceiling from ~1.05 to this.
+# reaches the inset's topmost y-ticklabel the two overprint. Anchoring the legend
+# at the axes' left edge and tightening its internal padding (both below) are what
+# raise the ceiling from ~1.05 to this. The "EMA excess loss" label widened the
+# legend's second column, so the inset now starts at 0.675 of the axes width
+# (was 0.60); measured on the rendered figure, the legend clears it by ~33px.
 F1 = 1.28
 F2 = 1.5
 # Perplexity's profiled optimum sits on the lower bound; see docstring.
@@ -172,8 +173,12 @@ ARMS = [
     ("blade",          "BLADE",             "BLADE",                        "#9467bd", "-",  "v"),
     ("middle_ppl",     "Perplexity",        "Perplexity",                   "#2ca02c", "-",  "P"),
     ("attention",      "Attention",         "Attention",                    "#d62728", "-",  "D"),
-    ("rel_ema",        "REL-EMA",           "REL-EMA",                      "#bcbd22", "-",  "*"),
+    ("rel_ema",        "REL-EMA",           "EMA excess loss",              "#bcbd22", "-",  "*"),
 ]
+# The paper calls the REL-EMA run "EMA excess loss": it ranks tokens by current loss
+# minus EMA-history loss, the opposite sign of ssToken's retrospective excess loss.
+# REL-EMA stays the run ID (and the table/JSON key); the figures use the paper's name.
+FIG_LABEL = {a[0]: a[1] for a in ARMS} | {"rel_ema": "EMA excess loss"}
 # Figure 1's rescaled inset shows only RHO-1 and the two controls; every other arm is
 # far above them over the final steps.
 INSET_KEYS = ("control", "random_control", "rho_1")
@@ -570,9 +575,10 @@ def figure1(results: dict[str, dict], fig_dir: Path) -> None:
         labelspacing=0.35,
     )
 
-    # Rescaled inset over the final steps.
+    # Rescaled inset over the final steps, narrowed and pushed right to clear the
+    # legend (see F1).
     lo_x, hi_x = 1880, 2420
-    inset = ax.inset_axes((0.60, 0.50, 0.38, 0.37))
+    inset = ax.inset_axes((0.675, 0.50, 0.305, 0.37))
     for key in INSET_KEYS:
         r = results[key]
         steps, loss = r["steps"], r["loss"]
@@ -692,7 +698,7 @@ def figure2(results: dict[str, dict], fig_dir: Path) -> None:
         ax.text(hi + 0.0045, yi, f"{val:.4f}", va="center", ha="left", fontsize=12 * F2)
 
     ax.set_yticks(y)
-    ax.set_yticklabels([LABEL[k] for k in order], fontsize=13 * F2)
+    ax.set_yticklabels([FIG_LABEL[k] for k in order], fontsize=13 * F2)
     ax.set_ylim(-0.65, len(order) - 0.35)
     ax.set_xlim(ci_lo.min() - 0.012, ci_hi.max() + 0.075)
     ax.set_xlabel("Fitted-final macro task-loss bpb (lower is better)", fontsize=13 * F2)

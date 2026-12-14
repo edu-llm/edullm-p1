@@ -31,16 +31,30 @@ def curve(arm):
 series = [
     ("RHO-1, 370M reference (full)", "#1f77b4", "-", "o", *curve(MAIN["rho_1"])),
     ("RHO-1, 190M reference", "#2ca02c", "-", "D", *curve(FOLLOWUP["ref190m"])),
-    ("RHO-1, 370M step-375 reference", "#ff7f0e", "-", "^", *curve(FOLLOWUP["ref375"])),
+    ("RHO-1, 370M step-375 reference", "#ff7f0e", "--", "^", *curve(FOLLOWUP["ref375"])),
     ("RHO-1, 60M reference", "#d62728", "-", "s", *curve(FOLLOWUP["ref60m"])),
 ]
 for *_, xs, ys in series:
     assert len(xs) == 20 and xs[-1] == 2360
+# The step-375 and 60M curves nearly coincide over the final steps, so the step-375
+# series is dashed with hollow markers to keep the two apart, in the inset too.
+HOLLOW = {"RHO-1, 370M step-375 reference"}
+
+
+def face(label, color):
+    return "white" if label in HOLLOW else color
+
+
+def z(label):
+    # draw the hollow series above the filled one it overlaps, so both stay visible
+    return 3 if label in HOLLOW else 2
+
 
 fig, ax = plt.subplots(figsize=(12, 6.9333), dpi=150)
 for label, color, ls, mk, xs, ys in series:
     m = xs >= 500
-    ax.plot(xs[m], ys[m], color=color, linestyle=ls, marker=mk, markersize=7, linewidth=1.8, label=label)
+    ax.plot(xs[m], ys[m], color=color, linestyle=ls, marker=mk, markersize=7, linewidth=1.8, label=label,
+            markerfacecolor=face(label, color), markeredgewidth=1.6, zorder=z(label))
 ax.set_xlabel("Training step", fontsize=17 * F1)
 ax.set_ylabel("Macro task-loss bits-per-byte (lower is better)", fontsize=15 * F1)
 ax.set_xlim(500, 2420)
@@ -68,6 +82,7 @@ for label, color, ls, mk, xs, ys in series:
         py = np.concatenate(([y_edge], py))
         added = True
     inset.plot(px, py, color=color, linestyle=ls, marker=mk, markersize=6, linewidth=1.6,
+               markerfacecolor=face(label, color), markeredgewidth=1.5, zorder=z(label),
                markevery=slice(1, None) if added else None)
     tail.extend(ys[m].tolist())
 inset.set_xlim(lo_x, hi_x)

@@ -3,3 +3,6 @@
 
 # Keep LF in the dataset manifests so the script and file hashes recorded in their READMEs hold on every platform.
 datasets/manifests/** text=auto eol=lf
+
+# Keep LF in the accuracy follow-up results so results/SHA256SUMS holds on every platform.
+experiments/token-selection/followups/accuracy/results/** text=auto eol=lf
